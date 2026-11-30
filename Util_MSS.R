@@ -237,7 +237,13 @@ Part_dets_summ <- Part_dets_summ %>%
   bind_rows(SRR20240205_combined)
 
 
-
+Part_dets_summ %>%
+  filter(
+    sample_type == "river water",
+    sample_or_blank == "sample",
+    material_simple == "plastic"
+  ) %>%
+  summarise(total_extrap_count = sum(extrap_count, na.rm = TRUE))
 
 
 #refine dataset for what's needed here

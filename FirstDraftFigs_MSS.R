@@ -1085,51 +1085,197 @@ ggsave(
 
 
 
-### Fig 5B----
-### Season 1 microplastic transport estimates ----
+
+
+
+# Code for Fig 5B bootstrapping mean and 95% CI method ----
+
+# Fig 5B: Mean concentration and bootstrap 95% CI method ----
 
 library(dplyr)
 library(lubridate)
+library(ggplot2)
+
+set.seed(123)
+n_boot <- 10000L
+
+river_levels <- c(
+  "San Lorenzo",
+  "Pajaro",
+  "Salinas",
+  "Carmel"
+)
+
 
 # ------------------------------------------------------------
 # 1. Get Season 1 plastic concentrations by river
-#    Use ALL measurements within each river
+#
+# Each row must represent one sample-level plastic concentration.
 # ------------------------------------------------------------
 
-season1_conc_stats <- Part_dets_summ_river2 %>%
+season1_conc <- Part_dets_summ_river2 %>%
   filter(
     material_simple == "plastic",
     sampling_season == "Season 1",
     Client_ID_MSSupdate != "CRR20240124_WaterBlank"
   ) %>%
-  group_by(river) %>%
-  summarise(
-    conc_med = median(particles_per_L, na.rm = TRUE),
-    conc_p25 = quantile(particles_per_L, 0.25, na.rm = TRUE),
-    conc_p75 = quantile(particles_per_L, 0.75, na.rm = TRUE),
-    n_measurements = sum(!is.na(particles_per_L)),
-    .groups = "drop"
-  ) %>%
   mutate(
-    river = factor(
-      river,
-      levels = c(
-        "San Lorenzo",
-        "Pajaro",
-        "Salinas",
-        "Carmel"
-      )
+    river = as.character(river),
+    sampling_date = ymd(
+      stringr::str_extract(Client_ID_MSSupdate, "\\d{8}")
     )
   )
 
-season1_conc_stats
+if (anyDuplicated(
+  season1_conc[c("river", "Client_ID_MSSupdate")]
+) > 0) {
+  stop(
+    "Multiple plastic rows per sample: aggregate to one ",
+    "sample-level concentration before bootstrapping."
+  )
+}
+
+if (anyNA(season1_conc$sampling_date)) {
+  stop("Some sample IDs could not be converted to sampling dates.")
+}
+
+if (anyNA(season1_conc$river) ||
+    any(!season1_conc$river %in% river_levels)) {
+  stop("Missing or unexpected river names.")
+}
+
+n_excluded <- sum(!is.finite(season1_conc$particles_per_L))
+
+if (n_excluded > 0) {
+  warning(
+    n_excluded,
+    " missing/nonfinite concentrations excluded.",
+    call. = FALSE
+  )
+}
+
+season1_conc <- season1_conc %>%
+  filter(is.finite(particles_per_L))
+
+if (any(season1_conc$particles_per_L < 0)) {
+  stop("Negative concentrations found; review before proceeding.")
+}
+
+if (!all(river_levels %in% season1_conc$river)) {
+  stop("At least one river has no valid Season 1 concentrations.")
+}
 
 
 # ------------------------------------------------------------
-# 2. Build hourly flow dataset
+# 2. Bootstrap mean concentrations
+#
+# Resample sampling dates within each river.
+# Keep all measurements from each selected date together.
+#
+# Calculate the mean across the resampled measurements.
 # ------------------------------------------------------------
 
-all_FF_flow_hourly <- bind_rows(
+# CHANGED: function now bootstraps the mean instead of the median
+bootstrap_river_mean <- function(dat, n_boot) {
+  
+  concentrations_by_date <- split(
+    dat$particles_per_L,
+    dat$sampling_date
+  )
+  
+  n_dates <- length(concentrations_by_date)
+  
+  if (n_dates < 2L) {
+    stop("At least two sampling dates per river are required.")
+  }
+  
+  if (n_dates < 10L) {
+    warning(
+      unique(dat$river),
+      ": only ", n_dates,
+      " sampling dates; interpret bootstrap intervals cautiously.",
+      call. = FALSE
+    )
+  }
+  
+  boot_means <- replicate(n_boot, {
+    
+    selected_dates <- sample.int(
+      n_dates,
+      size = n_dates,
+      replace = TRUE
+    )
+    
+    resampled_concentrations <- unlist(
+      concentrations_by_date[selected_dates],
+      use.names = FALSE
+    )
+    
+    # CHANGED: mean() replaces median()
+    mean(resampled_concentrations)
+  })
+  
+  tibble(
+    river = unique(dat$river),
+    replicate_id = seq_len(n_boot),
+    conc_boot = boot_means
+  )
+}
+
+season1_conc_boot <- bind_rows(
+  lapply(river_levels, function(r) {
+    bootstrap_river_mean(
+      dat = filter(season1_conc, river == r),
+      n_boot = n_boot
+    )
+  })
+)
+
+season1_conc_stats <- season1_conc %>%
+  group_by(river) %>%
+  summarise(
+    # CHANGED: point estimate is now the arithmetic mean
+    conc_mean = mean(particles_per_L),
+    n_measurements = n(),
+    n_sampling_dates = n_distinct(sampling_date),
+    .groups = "drop"
+  ) %>%
+  left_join(
+    season1_conc_boot %>%
+      group_by(river) %>%
+      summarise(
+        conc_low95 = quantile(
+          conc_boot,
+          0.025,
+          names = FALSE
+        ),
+        conc_high95 = quantile(
+          conc_boot,
+          0.975,
+          names = FALSE
+        ),
+        .groups = "drop"
+      ),
+    by = "river"
+  ) %>%
+  mutate(
+    river = factor(river, levels = river_levels)
+  )
+
+print(season1_conc_stats, n = Inf, width = Inf)
+
+
+# ------------------------------------------------------------
+# 3. Build hourly flow dataset
+#
+# IMPORTANT:
+# Input datasets must already be restricted to the intended
+# storm windows. This code does not identify storm boundaries.
+#
+# Each hourly mean is assumed to represent one complete hour.
+# ------------------------------------------------------------
+
+flow_hourly_observed <- bind_rows(
   
   flow_hourly_SanLorenzo_clean %>%
     mutate(river = "San Lorenzo"),
@@ -1146,26 +1292,104 @@ all_FF_flow_hourly <- bind_rows(
 ) %>%
   mutate(
     date_hour = floor_date(date_time, unit = "hour"),
-    river = factor(
-      river,
-      levels = c(
-        "San Lorenzo",
-        "Pajaro",
-        "Salinas",
-        "Carmel"
-      )
-    )
+    river = factor(river, levels = river_levels)
   ) %>%
   group_by(river, date_hour) %>%
   summarise(
     Flow_m3s = mean(Flow_m3s, na.rm = TRUE),
     .groups = "drop"
+  ) %>%
+  arrange(river, date_hour)
+
+if (anyNA(flow_hourly_observed$date_hour)) {
+  stop("Missing flow timestamps: correct these before proceeding.")
+}
+
+if (!all(river_levels %in% flow_hourly_observed$river)) {
+  stop("Flow data are missing for at least one river.")
+}
+
+
+# ------------------------------------------------------------
+# 4. Make missing hours explicit
+#
+# Missing/invalid discharge remains NA.
+# No interpolation is applied.
+#
+# Coverage is checked between the first and last input
+# timestamps, not against independently specified event bounds.
+# ------------------------------------------------------------
+
+all_FF_flow_hourly <- flow_hourly_observed %>%
+  group_by(river) %>%
+  tidyr::complete(
+    date_hour = seq(
+      min(date_hour),
+      max(date_hour),
+      by = "hour"
+    )
+  ) %>%
+  ungroup() %>%
+  mutate(
+    Flow_m3s = if_else(
+      is.finite(Flow_m3s) & Flow_m3s >= 0,
+      Flow_m3s,
+      NA_real_
+    )
+  ) %>%
+  arrange(river, date_hour)
+
+flow_coverage <- all_FF_flow_hourly %>%
+  group_by(river) %>%
+  summarise(
+    first_hour = min(date_hour),
+    last_hour = max(date_hour),
+    n_expected_hours = n(),
+    n_available_hours = sum(!is.na(Flow_m3s)),
+    n_missing_hours = sum(is.na(Flow_m3s)),
+    coverage_percent =
+      100 * n_available_hours / n_expected_hours,
+    .groups = "drop"
   )
 
+print(flow_coverage, n = Inf, width = Inf)
+
+if (any(flow_coverage$n_available_hours == 0)) {
+  stop("At least one river has no usable discharge data.")
+}
+
+has_flow_gaps <- any(flow_coverage$n_missing_hours > 0)
+
+if (has_flow_gaps) {
+  warning(
+    "Missing discharge hours detected. Results cover available ",
+    "hours only and are incomplete storm totals. See flow_coverage.",
+    call. = FALSE
+  )
+}
+
 
 # ------------------------------------------------------------
-# 3. Add Season 1 concentration estimates and calculate flux
+# 5. Calculate hourly and cumulative transport
+#
+# Accumulate only available hourly estimates.
+# Leave gaps in the plot where discharge is missing.
+# Include the final available hour in totals.
+#
+# For a fixed nonnegative discharge volume, multiplying the
+# concentration CI by that volume gives the corresponding
+# percentile-bootstrap transport CI.
 # ------------------------------------------------------------
+
+cumsum_available <- function(x) {
+  
+  result <- rep(NA_real_, length(x))
+  available <- which(is.finite(x))
+  
+  result[available] <- cumsum(x[available])
+  
+  result
+}
 
 all_FF_flow_hourly <- all_FF_flow_hourly %>%
   left_join(
@@ -1173,80 +1397,150 @@ all_FF_flow_hourly <- all_FF_flow_hourly %>%
     by = "river"
   ) %>%
   mutate(
-    MP_flux_per_hr_med =
-      Flow_m3s * conc_med * 1000 * 3600,
+    water_volume_L = Flow_m3s * 1000 * 3600,
     
-    MP_flux_per_hr_p25 =
-      Flow_m3s * conc_p25 * 1000 * 3600,
+    # CHANGED: mean concentration is the point estimate
+    MP_flux_per_hr_mean =
+      water_volume_L * conc_mean,
     
-    MP_flux_per_hr_p75 =
-      Flow_m3s * conc_p75 * 1000 * 3600
-  )
-
-
-# ------------------------------------------------------------
-# 4. Calculate cumulative transported microplastics
-# ------------------------------------------------------------
-
-all_FF_flow_hourly <- all_FF_flow_hourly %>%
+    MP_flux_per_hr_low95 =
+      water_volume_L * conc_low95,
+    
+    MP_flux_per_hr_high95 =
+      water_volume_L * conc_high95,
+    
+    # Cumulative values include the hour just completed
+    hour_end = date_hour + hours(1)
+  ) %>%
   arrange(river, date_hour) %>%
   group_by(river) %>%
   mutate(
-    MP_flux_cumulative_med =
-      lag(
-        cumsum(MP_flux_per_hr_med),
-        default = 0
-      ),
+    # CHANGED: cumulative point estimate now uses mean-based flux
+    MP_flux_cumulative_mean =
+      cumsum_available(MP_flux_per_hr_mean),
     
-    MP_flux_cumulative_p25 =
-      lag(
-        cumsum(MP_flux_per_hr_p25),
-        default = 0
-      ),
+    MP_flux_cumulative_low95 =
+      cumsum_available(MP_flux_per_hr_low95),
     
-    MP_flux_cumulative_p75 =
-      lag(
-        cumsum(MP_flux_per_hr_p75),
-        default = 0
-      )
+    MP_flux_cumulative_high95 =
+      cumsum_available(MP_flux_per_hr_high95),
+    
+    # Prevent lines from connecting across missing intervals
+    flow_segment = cumsum(is.na(Flow_m3s))
   ) %>%
   ungroup()
 
 
+# ------------------------------------------------------------
+# 6. River-specific transport totals and confidence intervals
+# ------------------------------------------------------------
 
 final_MP_flux <- all_FF_flow_hourly %>%
   group_by(river) %>%
-  slice_max(
-    order_by = date_hour,
-    n = 1,
-    with_ties = FALSE
-  ) %>%
-  ungroup() %>%
-  select(
-    river,
-    MP_flux_cumulative_med,
-    MP_flux_cumulative_p25,
-    MP_flux_cumulative_p75
-  )
-
-final_MP_flux
-
-
-total_MP_flux <- final_MP_flux %>%
   summarise(
-    total_med = sum(MP_flux_cumulative_med, na.rm = TRUE),
-    total_p25 = sum(MP_flux_cumulative_p25, na.rm = TRUE),
-    total_p75 = sum(MP_flux_cumulative_p75, na.rm = TRUE)
+    # CHANGED: mean-based point estimate
+    MP_flux_cumulative_mean =
+      sum(MP_flux_per_hr_mean, na.rm = TRUE),
+    
+    MP_flux_cumulative_low95 =
+      sum(MP_flux_per_hr_low95, na.rm = TRUE),
+    
+    MP_flux_cumulative_high95 =
+      sum(MP_flux_per_hr_high95, na.rm = TRUE),
+    
+    .groups = "drop"
+  ) %>%
+  left_join(
+    flow_coverage,
+    by = "river"
+  ) %>%
+  mutate(
+    coverage_status = if_else(
+      n_missing_hours == 0,
+      "Complete within input time window",
+      "Incomplete: available hours only"
+    )
   )
 
-total_MP_flux
+print(final_MP_flux, n = Inf, width = Inf)
+
 
 # ------------------------------------------------------------
-# Calculate ONE common scaling factor for river flow
+# 7. Combined transport across rivers
+#
+# Point estimate: sum of river-specific mean-based estimates.
+#
+# CI: sum transport within each bootstrap replicate, then
+# take the 2.5th and 97.5th percentiles of those totals.
+#
+# Do not sum individual river confidence limits.
+# Resampling is independent among rivers.
 # ------------------------------------------------------------
 
+storm_volumes <- all_FF_flow_hourly %>%
+  group_by(river) %>%
+  summarise(
+    available_volume_L =
+      sum(water_volume_L, na.rm = TRUE),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    river = as.character(river)
+  )
+
+total_MP_flux_boot <- season1_conc_boot %>%
+  left_join(
+    storm_volumes,
+    by = "river"
+  ) %>%
+  mutate(
+    MP_transport_boot =
+      conc_boot * available_volume_L
+  ) %>%
+  group_by(replicate_id) %>%
+  summarise(
+    total_boot = sum(MP_transport_boot),
+    .groups = "drop"
+  )
+
+total_MP_flux <- tibble(
+  
+  # CHANGED: point estimate sums river-specific mean estimates
+  total_mean_based =
+    sum(final_MP_flux$MP_flux_cumulative_mean),
+  
+  total_low95 = quantile(
+    total_MP_flux_boot$total_boot,
+    0.025,
+    names = FALSE
+  ),
+  
+  total_high95 = quantile(
+    total_MP_flux_boot$total_boot,
+    0.975,
+    names = FALSE
+  ),
+  
+  coverage_status = if (has_flow_gaps) {
+    "Incomplete: available hours only"
+  } else {
+    "Complete within input time windows"
+  }
+)
+
+print(total_MP_flux, width = Inf)
+
+
+
+
+
+# ------------------------------------------------------------
+# 8. Common scaling factor for discharge
+# ------------------------------------------------------------
+
+# CHANGED: use mean-based cumulative transport
 scale_factor <- max(
-  all_FF_flow_hourly$MP_flux_cumulative_med,
+  all_FF_flow_hourly$MP_flux_cumulative_mean,
   na.rm = TRUE
 ) /
   max(
@@ -1254,84 +1548,100 @@ scale_factor <- max(
     na.rm = TRUE
   )
 
+# Fallback if all mean-based estimates are zero but
+# bootstrap upper bounds are positive
+if (!is.finite(scale_factor) || scale_factor <= 0) {
+  
+  scale_factor <- max(
+    all_FF_flow_hourly$MP_flux_cumulative_high95,
+    na.rm = TRUE
+  ) /
+    max(
+      all_FF_flow_hourly$Flow_m3s,
+      na.rm = TRUE
+    )
+}
 
-# Scale flow using the common factor
+if (!is.finite(scale_factor) || scale_factor <= 0) {
+  scale_factor <- 1
+}
+
 plot_flux <- all_FF_flow_hourly %>%
   mutate(
     Flow_scaled = Flow_m3s * scale_factor
-  )
+  ) %>%
+  filter(!is.na(Flow_m3s))
 
 
-### Cumulative microplastic flux - Season 1
+# ------------------------------------------------------------
+# 9. Figure
+#
+# Solid maroon: mean-based cumulative transport
+# Dashed maroon: bootstrap 95% confidence limits
+# Steel blue: discharge
+# ------------------------------------------------------------
 
 First_flush_flux <- ggplot(
   plot_flux,
-  aes(x = date_hour)
+  aes(
+    x = hour_end,
+    group = interaction(river, flow_segment)
+  )
 ) +
-  
-  # Median cumulative MP flux
   geom_line(
-    aes(y = MP_flux_cumulative_med),
+    aes(y = MP_flux_cumulative_mean),
     color = "maroon",
     linewidth = 0.6
   ) +
-  
-  # P25 cumulative MP flux
   geom_line(
-    aes(y = MP_flux_cumulative_p25),
+    aes(y = MP_flux_cumulative_low95),
     color = "maroon",
     linewidth = 0.4,
     linetype = "dashed"
   ) +
-  
-  # P75 cumulative MP flux
   geom_line(
-    aes(y = MP_flux_cumulative_p75),
+    aes(y = MP_flux_cumulative_high95),
     color = "maroon",
     linewidth = 0.4,
     linetype = "dashed"
   ) +
-  
-  # River flow
   geom_line(
     aes(y = Flow_scaled),
     color = "steelblue",
     linewidth = 0.5
   ) +
-  
   facet_wrap(
     ~ river,
     scales = "free",
     ncol = 1
   ) +
-  
   scale_y_continuous(
-    name = "Cumulative microplastic flux (50–500 µm)",
+    name = paste0(
+      "Cumulative microplastic transport ",
+      "(50–500 µm; particles)"
+    ),
     labels = scales::comma,
     sec.axis = sec_axis(
       ~ . / scale_factor,
-      name = expression(
-        River~flow~(m^3~s^-1)
-      ),
+      name = expression(River~flow~(m^3~s^-1)),
       labels = scales::comma
     )
   ) +
-  
-  
   theme_minimal(base_size = 12) +
   theme(
-    #axis.text.x = element_text(angle = 45, hjust = 1),
     strip.text = element_text(face = "bold", size = 10),
     axis.title.x = element_blank(),
     axis.title.y.left = element_text(color = "maroon"),
-    axis.text.y.left  = element_text(color = "maroon"),
+    axis.text.y.left = element_text(color = "maroon"),
     axis.title.y.right = element_text(color = "steelblue"),
-    axis.text.y.right  = element_text(color = "steelblue"),
+    axis.text.y.right = element_text(color = "steelblue"),
     panel.background = element_rect(fill = "white", color = NA),
-    plot.background  = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
     legend.position = "none"
   )
-First_flush_flux
+
+print(First_flush_flux)
+
 
 
 
@@ -1344,7 +1654,7 @@ First_flush_flux
 
 
 ggsave(
-  filename = "First flush flux_comb.pdf",
+  filename = "First flush flux_comb_v2.pdf",
   device = "pdf",
   width = 12,
   height = 7,
@@ -1356,8 +1666,189 @@ ggsave(
 
 
 
+# Extra code below----
 
-# Code for Fig 5B bootstrapping median and 95% CI method ----
+# Now for the individual plots, MPs only for particles
+
+
+q = ggplot() +
+  
+  
+  geom_line(
+    data = flow_scaled,
+    aes(x = date, y = flow_scaled),
+    color = "steelblue2",
+    linewidth = 0.6
+  ) +
+  
+  
+  facet_wrap(~ river, nrow = 1)+
+  
+  scale_y_continuous(name = "River flow rate (m³/s)"
+  ) +
+  
+  scale_x_date(
+    limits = c(ymd("2023-10-01"), ymd("2025-06-01")),
+    date_breaks = "2 months",
+    date_labels = "%b %Y"
+  ) +
+  
+  labs(x = "Date") +
+  
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold", size = 12),
+    axis.title.y.right = element_text(color = "steelblue3"),
+    axis.text.y.right = element_text(color = "steelblue3"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background  = element_rect(fill = "white", color = NA),
+    legend.position = "bottom"
+  )
+
+q
+
+
+r = ggplot() +
+  geom_col(
+    data = Part_dets_summ_river2 %>% 
+      filter(material_simple == "plastic"),
+    aes(x = date, y = particles_per_L),
+    fill = "mediumorchid",
+    alpha = 0.85
+  ) +
+  facet_wrap(~ river, nrow = 1) +
+  scale_y_continuous(
+    name = "Particle count per L (50–500 µm)"
+  ) +
+  scale_x_date(
+    limits = c(ymd("2023-10-01"), ymd("2025-06-01")),
+    date_breaks = "2 months",
+    date_labels = "%b %Y"
+  ) +
+  labs(x = "Date") +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold", size = 12),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background  = element_rect(fill = "white", color = NA),
+    legend.position = "none"
+  )
+
+r
+
+
+
+
+
+
+
+s = ggplot(
+  river_MPs_summ,
+  aes(x = date, y = MPs_L)
+) +
+  geom_col(
+    fill = "orchid",
+    alpha = 0.85
+  ) +
+  facet_wrap(
+    ~ sample_location,
+    nrow = 1,
+    scales = "free_y"
+  ) +
+  scale_x_date(
+    limits = c(ymd("2023-10-01"), ymd("2025-06-01")),
+    date_breaks = "2 months",
+    date_labels = "%b %Y"
+  ) +
+  labs(
+    x = "Date",
+    y = "Particle count per L (500–5000 µm)",
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold", size = 12),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background  = element_rect(fill = "white", color = NA)
+  )
+
+s
+
+
+# Now plot together:
+
+q <- q +
+  labs(x = NULL) +
+  theme(
+    axis.text.x  = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+
+r <- r +
+  labs(x = NULL) +
+  theme(
+    axis.text.x  = element_blank(),
+    axis.ticks.x = element_blank()
+  )
+
+combined_plot <- q / r / s +
+  plot_layout(
+    heights = c(1, 1, 1.1)   # slightly more space for bottom axis labels
+  )
+combined_plot
+
+
+all_rivers_flow_MPs <- all_rivers_flow %>%
+  mutate(
+    MP_Flow_m3s = case_when(
+      river == "San Lorenzo" ~ Flow_m3s * 1000 * 0.615,
+      river == "Pajaro"      ~ Flow_m3s * 1000 * 0.402,
+      river == "Salinas"     ~ Flow_m3s * 1000 * 0.315,
+      river == "Carmel"      ~ Flow_m3s * 1000 * 0.355,
+      TRUE ~ NA_real_
+    )
+  )
+
+
+
+
+p_MP_flux <- ggplot() +
+  geom_line(
+    data = all_rivers_flow_MPs,
+    aes(x = date, y = MP_Flow_m3s * 86400),
+    color = "mediumorchid",
+    linewidth = 0.6
+  ) +
+  
+  facet_wrap(~ river, scales = "free_y", ncol = 1) +
+  
+  scale_y_continuous(
+    name   = "Total estimated MP flux (50–5000 µm)\nper day",
+    labels = scales::comma
+  ) +
+  
+  scale_x_date(
+    limits = c(ymd("2023-10-01"), ymd("2025-06-01")),
+    date_breaks = "2 months",
+    date_labels = "%b %Y"
+  ) +
+  
+  labs(x = "Date") +
+  
+  theme_minimal(base_size = 13) +
+  theme(
+    axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold", size = 12),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background  = element_rect(fill = "white", color = NA),
+    legend.position = "none"
+  )
+
+p_MP_flux
+
+
 
 
 ### Fig 5B ----
@@ -1946,204 +2437,253 @@ print(First_flush_flux)
 
 
 
+### Fig 5B----
+### Season 1 microplastic transport estimates ----
 
+library(dplyr)
+library(lubridate)
 
+# ------------------------------------------------------------
+# 1. Get Season 1 plastic concentrations by river
+#    Use ALL measurements within each river
+# ------------------------------------------------------------
 
-
-
-
-
-
-
-# Extra code below----
-
-# Now for the individual plots, MPs only for particles
-
-
-q = ggplot() +
-  
-  
-  geom_line(
-    data = flow_scaled,
-    aes(x = date, y = flow_scaled),
-    color = "steelblue2",
-    linewidth = 0.6
-  ) +
-  
-  
-  facet_wrap(~ river, nrow = 1)+
-  
-  scale_y_continuous(name = "River flow rate (m³/s)"
-  ) +
-  
-  scale_x_date(
-    limits = c(ymd("2023-10-01"), ymd("2025-06-01")),
-    date_breaks = "2 months",
-    date_labels = "%b %Y"
-  ) +
-  
-  labs(x = "Date") +
-  
-  theme_minimal() +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    strip.text = element_text(face = "bold", size = 12),
-    axis.title.y.right = element_text(color = "steelblue3"),
-    axis.text.y.right = element_text(color = "steelblue3"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background  = element_rect(fill = "white", color = NA),
-    legend.position = "bottom"
-  )
-
-q
-
-
-r = ggplot() +
-  geom_col(
-    data = Part_dets_summ_river2 %>% 
-      filter(material_simple == "plastic"),
-    aes(x = date, y = particles_per_L),
-    fill = "mediumorchid",
-    alpha = 0.85
-  ) +
-  facet_wrap(~ river, nrow = 1) +
-  scale_y_continuous(
-    name = "Particle count per L (50–500 µm)"
-  ) +
-  scale_x_date(
-    limits = c(ymd("2023-10-01"), ymd("2025-06-01")),
-    date_breaks = "2 months",
-    date_labels = "%b %Y"
-  ) +
-  labs(x = "Date") +
-  theme_minimal() +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    strip.text = element_text(face = "bold", size = 12),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background  = element_rect(fill = "white", color = NA),
-    legend.position = "none"
-  )
-
-r
-
-
-
-
-
-
-
-s = ggplot(
-  river_MPs_summ,
-  aes(x = date, y = MPs_L)
-) +
-  geom_col(
-    fill = "orchid",
-    alpha = 0.85
-  ) +
-  facet_wrap(
-    ~ sample_location,
-    nrow = 1,
-    scales = "free_y"
-  ) +
-  scale_x_date(
-    limits = c(ymd("2023-10-01"), ymd("2025-06-01")),
-    date_breaks = "2 months",
-    date_labels = "%b %Y"
-  ) +
-  labs(
-    x = "Date",
-    y = "Particle count per L (500–5000 µm)",
-  ) +
-  theme_minimal() +
-  theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    strip.text = element_text(face = "bold", size = 12),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background  = element_rect(fill = "white", color = NA)
-  )
-
-s
-
-
-# Now plot together:
-
-q <- q +
-  labs(x = NULL) +
-  theme(
-    axis.text.x  = element_blank(),
-    axis.ticks.x = element_blank()
-  )
-
-r <- r +
-  labs(x = NULL) +
-  theme(
-    axis.text.x  = element_blank(),
-    axis.ticks.x = element_blank()
-  )
-
-combined_plot <- q / r / s +
-  plot_layout(
-    heights = c(1, 1, 1.1)   # slightly more space for bottom axis labels
-  )
-combined_plot
-
-
-all_rivers_flow_MPs <- all_rivers_flow %>%
+season1_conc_stats <- Part_dets_summ_river2 %>%
+  filter(
+    material_simple == "plastic",
+    sampling_season == "Season 1",
+    Client_ID_MSSupdate != "CRR20240124_WaterBlank"
+  ) %>%
+  group_by(river) %>%
+  summarise(
+    conc_med = median(particles_per_L, na.rm = TRUE),
+    conc_p25 = quantile(particles_per_L, 0.25, na.rm = TRUE),
+    conc_p75 = quantile(particles_per_L, 0.75, na.rm = TRUE),
+    n_measurements = sum(!is.na(particles_per_L)),
+    .groups = "drop"
+  ) %>%
   mutate(
-    MP_Flow_m3s = case_when(
-      river == "San Lorenzo" ~ Flow_m3s * 1000 * 0.615,
-      river == "Pajaro"      ~ Flow_m3s * 1000 * 0.402,
-      river == "Salinas"     ~ Flow_m3s * 1000 * 0.315,
-      river == "Carmel"      ~ Flow_m3s * 1000 * 0.355,
-      TRUE ~ NA_real_
+    river = factor(
+      river,
+      levels = c(
+        "San Lorenzo",
+        "Pajaro",
+        "Salinas",
+        "Carmel"
+      )
     )
   )
 
+season1_conc_stats
+
+
+# ------------------------------------------------------------
+# 2. Build hourly flow dataset
+# ------------------------------------------------------------
+
+all_FF_flow_hourly <- bind_rows(
+  
+  flow_hourly_SanLorenzo_clean %>%
+    mutate(river = "San Lorenzo"),
+  
+  flow_hourly_Pajaro_clean %>%
+    mutate(river = "Pajaro"),
+  
+  flow_hourly_Salinas_clean %>%
+    mutate(river = "Salinas"),
+  
+  flow_hourly_Carmel_clean %>%
+    mutate(river = "Carmel")
+  
+) %>%
+  mutate(
+    date_hour = floor_date(date_time, unit = "hour"),
+    river = factor(
+      river,
+      levels = c(
+        "San Lorenzo",
+        "Pajaro",
+        "Salinas",
+        "Carmel"
+      )
+    )
+  ) %>%
+  group_by(river, date_hour) %>%
+  summarise(
+    Flow_m3s = mean(Flow_m3s, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+
+# ------------------------------------------------------------
+# 3. Add Season 1 concentration estimates and calculate flux
+# ------------------------------------------------------------
+
+all_FF_flow_hourly <- all_FF_flow_hourly %>%
+  left_join(
+    season1_conc_stats,
+    by = "river"
+  ) %>%
+  mutate(
+    MP_flux_per_hr_med =
+      Flow_m3s * conc_med * 1000 * 3600,
+    
+    MP_flux_per_hr_p25 =
+      Flow_m3s * conc_p25 * 1000 * 3600,
+    
+    MP_flux_per_hr_p75 =
+      Flow_m3s * conc_p75 * 1000 * 3600
+  )
+
+
+# ------------------------------------------------------------
+# 4. Calculate cumulative transported microplastics
+# ------------------------------------------------------------
+
+all_FF_flow_hourly <- all_FF_flow_hourly %>%
+  arrange(river, date_hour) %>%
+  group_by(river) %>%
+  mutate(
+    MP_flux_cumulative_med =
+      lag(
+        cumsum(MP_flux_per_hr_med),
+        default = 0
+      ),
+    
+    MP_flux_cumulative_p25 =
+      lag(
+        cumsum(MP_flux_per_hr_p25),
+        default = 0
+      ),
+    
+    MP_flux_cumulative_p75 =
+      lag(
+        cumsum(MP_flux_per_hr_p75),
+        default = 0
+      )
+  ) %>%
+  ungroup()
 
 
 
-p_MP_flux <- ggplot() +
+final_MP_flux <- all_FF_flow_hourly %>%
+  group_by(river) %>%
+  slice_max(
+    order_by = date_hour,
+    n = 1,
+    with_ties = FALSE
+  ) %>%
+  ungroup() %>%
+  select(
+    river,
+    MP_flux_cumulative_med,
+    MP_flux_cumulative_p25,
+    MP_flux_cumulative_p75
+  )
+
+final_MP_flux
+
+
+total_MP_flux <- final_MP_flux %>%
+  summarise(
+    total_med = sum(MP_flux_cumulative_med, na.rm = TRUE),
+    total_p25 = sum(MP_flux_cumulative_p25, na.rm = TRUE),
+    total_p75 = sum(MP_flux_cumulative_p75, na.rm = TRUE)
+  )
+
+total_MP_flux
+
+# ------------------------------------------------------------
+# Calculate ONE common scaling factor for river flow
+# ------------------------------------------------------------
+
+scale_factor <- max(
+  all_FF_flow_hourly$MP_flux_cumulative_med,
+  na.rm = TRUE
+) /
+  max(
+    all_FF_flow_hourly$Flow_m3s,
+    na.rm = TRUE
+  )
+
+
+# Scale flow using the common factor
+plot_flux <- all_FF_flow_hourly %>%
+  mutate(
+    Flow_scaled = Flow_m3s * scale_factor
+  )
+
+
+### Cumulative microplastic flux - Season 1
+
+First_flush_flux <- ggplot(
+  plot_flux,
+  aes(x = date_hour)
+) +
+  
+  # Median cumulative MP flux
   geom_line(
-    data = all_rivers_flow_MPs,
-    aes(x = date, y = MP_Flow_m3s * 86400),
-    color = "mediumorchid",
+    aes(y = MP_flux_cumulative_med),
+    color = "maroon",
     linewidth = 0.6
   ) +
   
-  facet_wrap(~ river, scales = "free_y", ncol = 1) +
+  # P25 cumulative MP flux
+  geom_line(
+    aes(y = MP_flux_cumulative_p25),
+    color = "maroon",
+    linewidth = 0.4,
+    linetype = "dashed"
+  ) +
+  
+  # P75 cumulative MP flux
+  geom_line(
+    aes(y = MP_flux_cumulative_p75),
+    color = "maroon",
+    linewidth = 0.4,
+    linetype = "dashed"
+  ) +
+  
+  # River flow
+  geom_line(
+    aes(y = Flow_scaled),
+    color = "steelblue",
+    linewidth = 0.5
+  ) +
+  
+  facet_wrap(
+    ~ river,
+    scales = "free",
+    ncol = 1
+  ) +
   
   scale_y_continuous(
-    name   = "Total estimated MP flux (50–5000 µm)\nper day",
-    labels = scales::comma
+    name = "Cumulative microplastic flux (50–500 µm)",
+    labels = scales::comma,
+    sec.axis = sec_axis(
+      ~ . / scale_factor,
+      name = expression(
+        River~flow~(m^3~s^-1)
+      ),
+      labels = scales::comma
+    )
   ) +
   
-  scale_x_date(
-    limits = c(ymd("2023-10-01"), ymd("2025-06-01")),
-    date_breaks = "2 months",
-    date_labels = "%b %Y"
-  ) +
   
-  labs(x = "Date") +
-  
-  theme_minimal(base_size = 13) +
+  theme_minimal(base_size = 12) +
   theme(
-    axis.text.x = element_text(angle = 45, hjust = 1),
-    strip.text = element_text(face = "bold", size = 12),
+    #axis.text.x = element_text(angle = 45, hjust = 1),
+    strip.text = element_text(face = "bold", size = 10),
+    axis.title.x = element_blank(),
+    axis.title.y.left = element_text(color = "maroon"),
+    axis.text.y.left  = element_text(color = "maroon"),
+    axis.title.y.right = element_text(color = "steelblue"),
+    axis.text.y.right  = element_text(color = "steelblue"),
     panel.background = element_rect(fill = "white", color = NA),
     plot.background  = element_rect(fill = "white", color = NA),
     legend.position = "none"
   )
-
-p_MP_flux
-
-
-
-
-
-
-
-
+First_flush_flux
 
 
 
