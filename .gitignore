@@ -25,3 +25,6 @@ manuscript/Savoca et al._W2W river plastics_SI_v1_sc_MSS.docx
 
 # Manuscript drafts (unpublished; not for the repository)
 manuscript/*.docx
+
+# Local agent memory and working notes (never published)
+.claude/
