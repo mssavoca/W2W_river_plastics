@@ -37,14 +37,24 @@ OKABE_ITO <- c("#E69F00", "#56B4E9", "#009E73", "#F0E442",
 # This study's benchmark uses each river's own headline slope (fixed-window MLE since 2026-10-15).
 RIVM_OURS_PRIMARY <- "river"
 RIVM_DATASET_COLS <- c("Dutch rivers" = "#0072B2", "This study" = "#D55E00")
-RIVM_TECH_SHAPES  <- c("FTIR" = 21, "LDIR" = 24, "µFTIR" = 22)
+RIVM_TECH_SHAPES  <- c("µFTIR" = 22, "LDIR" = 24)
 
-# Target windows. W2 is primary (interior to every measured range); W1 is the
-# Koelmans et al. (2020) default and a long extrapolation for all datasets.
+# Target windows. The `window` codes "W2" (50–500 µm, primary: interior to every
+# measured range) and "W1" (1–5000 µm, the Koelmans et al. 2020 default and a long
+# extrapolation for all datasets) are INTERNAL data keys only. Readers only ever
+# see the size range (window_label); see AGENTS.md.
 rivm_windows <- function() {
   tibble::tibble(window = c("W2", "W1"), LLd = c(50, 1), ULd = c(500, 5000),
-                 window_label = c("W2: 50–500 µm", "W1: 1–5000 µm"))
+                 window_label = c("50–500 µm", "1–5000 µm"))
 }
+
+# Display labels. RIVM's files label the Mintenig et al. data "FTIR"; those
+# data are FPA-based µFTIR imaging, like this study's, so every figure, caption
+# and table shows "µFTIR". The raw "FTIR" value is kept in the data so joins
+# with the RIVM inputs and the regression targets are unchanged.
+rivm_technique_label <- function(x) ifelse(x == "FTIR", "µFTIR", x)
+rivm_display_group <- function(x) sub("(FTIR)", "(µFTIR)", x, fixed = TRUE)
+rivm_display_facet <- function(x) sub("^Dutch FTIR$", "Dutch rivers, µFTIR", sub("^Dutch LDIR$", "Dutch rivers, LDIR", x))
 
 # Prototype regression targets (Section 7 of the task spec): median across
 # samples of per-sample median, particles m^-3, Mintenig 2020 / Mughini-Gras
@@ -399,8 +409,9 @@ ours_sample_totals <- function(monitoring, conc_col = "C_measured_pL") {
 #'
 #' @param totals ours_sample_totals() output.
 #' @param river_fits Named list (river -> fit_cpsd_segur_r() output for "all").
-#' @param L_meas Measured window (default: the 50/500 um sampling sieves, the
-#'   analogue of RIVM's sampling limits LLm/ULm).
+#' @param L_meas Window of the supplied concentration. The benchmark passes the
+#'   headline fit window (100-500 um) with the headline concentration, so this
+#'   study's rescaled values share the headline exposure basis.
 rescale_ours <- function(totals, river_fits, L_meas = c(50, 500), n_mc = 20000,
                          structural_sd = 0.25, seed = 2027, windows = rivm_windows()) {
   base <- totals |>
@@ -430,7 +441,7 @@ rescale_ours <- function(totals, river_fits, L_meas = c(50, 500), n_mc = 20000,
     dplyr::mutate(conc_p05 = .data$reported_conc_m3 * .data$cf_p05,
                   conc_p50 = .data$reported_conc_m3 * .data$cf_p50,
                   conc_p95 = .data$reported_conc_m3 * .data$cf_p95,
-                  # W2 equals our measured sieve window: CF = 1, value is the measurement.
+                  # A target window equal to the measured window gives CF = 1: the value is the measurement.
                   value_type = ifelse(abs(.data$cf_p50 - 1) < 1e-9, "measured", "reconstructed"))
 }
 
@@ -596,15 +607,19 @@ rivm_theme <- function(base_size = 10) {
 
 #' Figure 7: rescaled concentrations, Dutch rivers vs this study
 #'
-#' Panel (a) W2, panel (b) W1. Open symbols = per-sample medians (jittered on a
-#' discrete y); thin bars = per-sample 5-95%; thick pointrange = group median
-#' and IQR of the per-sample medians; "+" = RIVM's own published per-sample
-#' median (W1 only).
+#' Panel (a) 50–500 µm, panel (b) 1–5000 µm. Open symbols + thin bars =
+#' per-sample median and 5–95% Monte Carlo interval (jittered on a discrete y);
+#' black-outlined filled symbol + thick bar = water-body median and IQR of the
+#' per-sample medians. Both are keyed in the legend ("Summary"). RIVM's own
+#' published per-sample medians are NOT plotted: they duplicate our
+#' reconstruction of the same Dutch samples (agreement is reported in the SI
+#' via rivm_published_vs_reconstructed()).
 plot_rivm_fig7 <- function(samples_tbl, base_size = 10) {
   prim <- samples_tbl |>
     dplyr::filter(.data$scenario == "primary",
-                  (.data$dataset == "Dutch rivers" & .data$method_variant %in% c("published", "published_rivm")) |
-                    (.data$dataset == "This study" & .data$method_variant == RIVM_OURS_PRIMARY))
+                  (.data$dataset == "Dutch rivers" & .data$method_variant == "published") |
+                    (.data$dataset == "This study" & .data$method_variant == RIVM_OURS_PRIMARY)) |>
+    dplyr::mutate(technique = rivm_technique_label(.data$technique))
   n_tbl <- prim |> dplyr::distinct(.data$group, .data$sample_id) |> dplyr::count(.data$group)
   lvl <- .rivm_row_order(unique(prim$group[prim$dataset == "Dutch rivers"]),
                          unique(prim$group[prim$dataset == "This study"]))
@@ -613,51 +628,45 @@ plot_rivm_fig7 <- function(samples_tbl, base_size = 10) {
   prim <- prim |>
     dplyr::left_join(n_tbl, by = "group") |>
     dplyr::mutate(
-      row = paste0(.data$group, " (a = ", fs(.data$a_psd), ", n = ", .data$n, ")"),
+      row = paste0(rivm_display_group(.data$group), " (a = ", fs(.data$a_psd), ", n = ", .data$n, ")"),
       group = factor(.data$group, levels = lvl))
+  key_samp <- "Sample median (5–95% interval)"
+  key_grp <- "Water-body median (IQR of sample medians)"
 
   one_panel <- function(win, title) {
     d <- dplyr::filter(prim, .data$window == win)
-    row_lvls <- d |> dplyr::distinct(.data$group, .data$method_variant, .data$row) |>
-      dplyr::arrange(.data$group, .data$method_variant != RIVM_OURS_PRIMARY) |> dplyr::pull(.data$row) |> unique()
+    row_lvls <- d |> dplyr::distinct(.data$group, .data$row) |>
+      dplyr::arrange(.data$group) |> dplyr::pull(.data$row) |> unique()
     d <- dplyr::mutate(d, row = factor(.data$row, levels = rev(row_lvls)))
-    samp <- dplyr::filter(d, .data$value_type != "published")
-    pubr <- dplyr::filter(d, .data$value_type == "published")
-    grp <- samp |>
+    grp <- d |>
       dplyr::group_by(.data$dataset, .data$row, .data$technique) |>
       dplyr::summarise(med = stats::median(.data$conc_p50), q25 = stats::quantile(.data$conc_p50, .25),
                        q75 = stats::quantile(.data$conc_p50, .75), .groups = "drop")
     jit <- ggplot2::position_jitter(width = 0, height = 0.22, seed = 11)
-    p <- ggplot2::ggplot(samp, ggplot2::aes(y = .data$row, colour = .data$dataset)) +
+    ggplot2::ggplot(d, ggplot2::aes(y = .data$row, colour = .data$dataset)) +
       # x is mapped (unused by the line) so position_jitter() can operate on this layer.
       ggplot2::geom_linerange(ggplot2::aes(x = .data$conc_p50, xmin = .data$conc_p05, xmax = .data$conc_p95),
                               position = jit, linewidth = 0.25, alpha = 0.45) +
-      ggplot2::geom_point(ggplot2::aes(x = .data$conc_p50, shape = .data$technique),
-                          position = jit, size = 1.4, stroke = 0.4, fill = NA, alpha = 0.8) +
+      ggplot2::geom_point(ggplot2::aes(x = .data$conc_p50, shape = .data$technique, size = key_samp),
+                          position = jit, stroke = 0.4, fill = NA, alpha = 0.8) +
       ggplot2::geom_pointrange(data = grp,
                                ggplot2::aes(x = .data$med, xmin = .data$q25, xmax = .data$q75,
-                                            shape = .data$technique, fill = .data$dataset),
-                               colour = "black", linewidth = 1.1, size = 0.45, stroke = 0.5)
-    if (nrow(pubr)) {
-      p <- p + ggplot2::geom_point(data = pubr, ggplot2::aes(x = .data$conc_p50, alpha = "RIVM published"),
-                                   shape = 3, colour = "black", size = 1.2, stroke = 0.4,
-                                   position = ggplot2::position_jitter(width = 0, height = 0.22, seed = 12)) +
-        ggplot2::scale_alpha_manual(NULL, values = c("RIVM published" = 1))
-    }
-    p +
+                                            shape = .data$technique, fill = .data$dataset, size = key_grp),
+                               colour = "black", linewidth = 1.1, stroke = 0.5) +
       ggplot2::facet_grid(dataset ~ ., scales = "free_y", space = "free_y") +
       .rivm_log_x(expression("Concentration (particles m"^-3*")")) +
       ggplot2::scale_colour_manual("Dataset", values = RIVM_DATASET_COLS) +
       ggplot2::scale_fill_manual("Dataset", values = RIVM_DATASET_COLS) +
       ggplot2::scale_shape_manual("Technique", values = RIVM_TECH_SHAPES) +
+      ggplot2::scale_size_manual("Summary", values = stats::setNames(c(1.4, 0.45), c(key_samp, key_grp)),
+                                 breaks = c(key_samp, key_grp)) +
       ggplot2::labs(y = NULL, title = title) +
       rivm_theme(base_size) +
-      ggplot2::guides(alpha = ggplot2::guide_legend(override.aes = list(shape = 3, size = 2)),
-                      fill = "none")
+      ggplot2::guides(fill = "none")
   }
   wl <- rivm_windows()
-  pa <- one_panel("W2", paste0("(a) ", wl$window_label[1], " (primary)"))
-  pb <- one_panel("W1", paste0("(b) ", wl$window_label[2], " (extrapolated)"))
+  pa <- one_panel("W2", paste0("(a) Rescaled to ", wl$window_label[1], " (inside every study's measured size range)"))
+  pb <- one_panel("W1", paste0("(b) Extrapolated to ", wl$window_label[2]))
   patchwork::wrap_plots(pa, pb, ncol = 1, heights = c(1, 1.35)) +
     patchwork::plot_layout(guides = "collect") &
     ggplot2::theme(legend.position = "bottom", legend.box = "vertical",
@@ -667,14 +676,21 @@ plot_rivm_fig7 <- function(samples_tbl, base_size = 10) {
                    legend.title = ggplot2::element_text(size = base_size),
                    legend.text = ggplot2::element_text(size = base_size - 1),
                    legend.box.spacing = ggplot2::unit(2, "pt")) &
-    ggplot2::guides(shape = ggplot2::guide_legend(override.aes = list(linewidth = 0, fill = "white")),
-                    colour = ggplot2::guide_legend(override.aes = list(shape = 16, linewidth = 0)))
+    ggplot2::guides(colour = ggplot2::guide_legend(override.aes = list(shape = 16, linewidth = 0, size = 2), order = 1),
+                    shape = ggplot2::guide_legend(override.aes = list(linewidth = 0, fill = "white", size = 0.45), order = 2),
+                    size = ggplot2::guide_legend(override.aes = list(shape = 22, fill = c(NA, "grey40"),
+                                                                     colour = c("grey40", "black"),
+                                                                     linewidth = c(0.25, 1.1), alpha = 1),
+                                                 order = 3))
 }
 
 #' Figure 8: differential PSD slopes, Dutch rivers vs this study
 plot_rivm_fig8 <- function(slopes_tbl, mpsize_ref = rivm_mpsizebase_ref(), base_size = 10) {
   d <- slopes_tbl |>
-    dplyr::mutate(row = paste0(.data$label, "  [", .data$fit_window, "]"))
+    dplyr::mutate(row = paste0(.data$label, "  [", .data$fit_window, "]"),
+                  technique = rivm_technique_label(.data$technique),
+                  facet = factor(rivm_display_facet(as.character(.data$facet)),
+                                 levels = rivm_display_facet(levels(factor(.data$facet)))))
   # Table order top-to-bottom within each facet.
   d$row <- factor(d$row, levels = rev(unique(d$row)))
   ggplot2::ggplot(d, ggplot2::aes(x = .data$a, y = .data$row, colour = .data$dataset)) +
@@ -717,7 +733,8 @@ plot_rivm_ecdf <- function(samples_tbl, base_size = 10) {
       .data$method_variant == "published" ~ "RIVM method (published)",
       .data$method_variant == "harmonised" ~ "This study's method (harmonised)",
       TRUE ~ "This study (river-specific slopes)"),
-      window = factor(.data$window, levels = c("W2", "W1"), labels = rivm_windows()$window_label))
+      window = factor(.data$window, levels = c("W2", "W1"), labels = rivm_windows()$window_label),
+      group = rivm_display_group(.data$group))
   ggplot2::ggplot(d, ggplot2::aes(x = .data$conc_p50, colour = .data$group, linetype = .data$uncertainty)) +
     ggplot2::stat_ecdf(geom = "step", linewidth = 0.5) +
     ggplot2::facet_wrap(~ window, ncol = 2, scales = "free_x") +
@@ -736,7 +753,8 @@ plot_rivm_ecdf <- function(samples_tbl, base_size = 10) {
 plot_rivm_sensitivity <- function(groups_tbl, base_size = 10) {
   wl <- rivm_windows()
   pr <- function(d, title, colour_var, xlab = expression("Concentration (particles m"^-3*")")) {
-    d <- dplyr::mutate(d, window = factor(.data$window, levels = wl$window, labels = wl$window_label))
+    d <- dplyr::mutate(d, window = factor(.data$window, levels = wl$window, labels = wl$window_label),
+                       group = rivm_display_group(.data$group))
     ggplot2::ggplot(d, ggplot2::aes(x = .data$median, xmin = .data$q25, xmax = .data$q75,
                                     y = .data$group, colour = .data[[colour_var]])) +
       ggplot2::geom_pointrange(position = ggplot2::position_dodge(width = 0.6), size = 0.3, linewidth = 0.6) +
@@ -775,7 +793,8 @@ plot_rivm_cf_alpha <- function(samples_tbl, base_size = 10) {
                   .data$method_variant %in% c("published", "river")) |>
     dplyr::mutate(label = dplyr::case_when(
       .data$method_variant == "river" ~ paste0(.data$group, " (river slope)"),
-      TRUE ~ .data$group)) |>
+      TRUE ~ rivm_display_group(.data$group)),
+      technique = rivm_technique_label(.data$technique)) |>
     dplyr::group_by(.data$dataset, .data$technique, .data$label, .data$a_psd) |>
     dplyr::summarise(cf_p50 = stats::median(.data$cf_p50), cf_p05 = min(.data$cf_p05),
                      cf_p95 = max(.data$cf_p95), n = dplyr::n(), .groups = "drop")
@@ -816,7 +835,7 @@ save_rivm_figure <- function(plot, name, data, width = 7, height = 6, dir = "fig
            "5" = "⁵", "6" = "⁶", "7" = "⁷", "8" = "⁸", "9" = "⁹")
   vapply(x, function(v) {
     if (is.na(v)) return(NA_character_)
-    if (v < 1e5) return(formatC(signif(v, 2), format = "d", big.mark = ","))
+    if (v < 1e5) return(formatC(signif(v, 2), format = "fg", big.mark = ","))
     k <- floor(log10(signif(v, 2)))
     paste0(sprintf("%.1f", signif(v, 2) / 10^k), " × 10",
            paste(sup[strsplit(as.character(k), "")[[1]]], collapse = ""))
@@ -903,9 +922,12 @@ rivm_bootstrap_pipeline_objects <- function(proj_root, n_mc = 20000, slope_struc
                          .data$sample_or_blank == "sample") |>
            dplyr::group_by(sample_id = .data$Client_ID_MSSupdate, river = .data$sample_location) |>
            dplyr::summarise(C_reported_pL = sum(.data$extrap_conc_PPL), .groups = "drop") |>
+           # Standalone approximation: the summary concentration stands in for the headline
+           # 100-500 um concentration (its counts match QC-passed particles >= ~100 um).
            dplyr::mutate(C_measured_pL = .data$C_reported_pL),
          envir = envir)
   assign("n_mc", n_mc, envir = envir)
+  if (!exists("headline_length_window", envir = envir)) assign("headline_length_window", c(100, 500), envir = envir)
   assign("slope_structural_sd", slope_structural_sd, envir = envir)
   invisible(TRUE)
 }
@@ -917,7 +939,7 @@ rivm_caption_common <- function() {
   paste(
     "Slope convention: differential PSD slope a (dN/dL ∝ L^a); RIVM's positive PDF exponent α is converted as a = −α.",
     "Fitting methods differ: Dutch slopes are poweRlaw maximum-likelihood fits above an estimated xmin to particles ≤ 5000 µm, aggregated per water body and technique (Quik et al. 2026); this study's slopes are maximum-likelihood fits of a power law truncated at both ends of a fixed 100–500 µm window (the closest like-for-like estimator; the former C-PSD slopes were 0.45–0.9 steeper for three rivers).",
-    "Systems differ: large perennial Dutch rivers and a canal (FTIR, Mintenig et al. 2020, 2025; LDIR, Mughini-Gras et al. 2021) versus discrete pumped samples from small, episodic Central Coast rivers (µFTIR).",
+    "Systems differ: large perennial Dutch rivers and a canal (µFTIR, Mintenig et al. 2020, 2025; LDIR, Mughini-Gras et al. 2021) versus discrete pumped samples from small, episodic Central Coast rivers (µFTIR).",
     "Dutch concentrations are study-reported totals (authors' blank and subsampling corrections), not recomputed from particles."
   )
 }
@@ -928,28 +950,29 @@ rivm_figure_captions <- function(vals) {
   v <- function(k) vals$formatted[vals$key == k]
   list(
     fig7 = paste(
-      "Rescaled microplastic concentrations in Dutch rivers and the four Monterey Bay rivers, (a) rescaled to 50–500 µm (W2, primary: interior to every measured range) and (b) extrapolated to 1–5000 µm (W1).",
-      "Open symbols, per-sample median; thin bars, per-sample 5–95% Monte Carlo interval; thick point ranges, median and interquartile range of the per-sample medians for each water body; symbol shape, analytical technique; colour, dataset. Row labels give the differential slope a used to rescale that row and the number of samples; this study's W2 rows are measurements, so the river-specific fitted slope is shown there for reference.",
-      "Value types: Dutch W2 and W1, reconstructed here with the RIVM uncertainty method (triangular α and ±10% size limits); “+”, RIVM's own published per-sample medians (W1 only); this study W2, measured (50–500 µm sieve fraction, CF = 1); this study W1, reconstructed from each river's own single slope.",
-      "Dutch FTIR slopes were fitted above xmin ≈ 170–270 µm but are applied down to 20 µm; W1 differences are dominated by slope and should be read as secondary.",
+      "Microplastic concentrations in Dutch rivers and the four Monterey Bay rivers compared over a common size range.",
+      "(a) Concentrations rescaled to 50–500 µm, the size range of this study's sampling sieves. This range lies inside every Dutch study's measured range (µFTIR, 20–5000 µm; LDIR, 10–500 µm), so Dutch values are only narrowed, never extrapolated. This study's values are rescaled from the 100–500 µm window in which particles are reliably detected, a short extrapolation from 100 to 50 µm.",
+      "(b) The same samples extrapolated to 1–5000 µm, the default range for microplastic risk assessment. Every dataset is extrapolated far below its smallest measured particle, so differences in (b) mainly reflect differences in the fitted size-distribution slope and should be read as model-based.",
+      "Open symbols and thin bars, each sample's median and 5–95% Monte Carlo interval; black-outlined filled symbols and thick bars, median and interquartile range of the sample medians for each water body; symbol shape, analytical technique; colour, dataset.",
+      "Row labels give the differential slope a used to rescale that water body and its number of samples. Dutch values were rescaled from each study's reported total with RIVM's power-law exponents and uncertainty method (triangular α, ±10% size limits); our reconstruction reproduces RIVM's own published 1–5000 µm values (SI Table S-A). This study's values use each river's own fitted slope and the same concentrations as the main exposure estimate, so panel (b) matches the 1–5000 µm concentrations reported in the text.",
       "Dommel combines Mintenig et al. (2020) and Mintenig et al. (2025).",
       rivm_caption_common()),
     fig8 = paste(
-      "Differential particle-length PSD slopes (a) for Dutch water bodies (FTIR and LDIR; RIVM 2026-0069) and this study (by river).",
+      "Differential particle-length PSD slopes (a) for Dutch water bodies (µFTIR and LDIR; RIVM 2026-0069) and this study (by river).",
       "Points, estimate; thick bars, 95% CI (Dutch: RIVM bootstrap CI as published; this study: ±1.96 SE); thin bars, 95% interval after adding the structural slope SD (0.25) used in this study's Monte Carlo.",
-      "Bracketed text gives each fit window (Dutch: estimated xmin, fit extends to 5000 µm; this study: LOD window).",
+      "Bracketed text gives each fit window (Dutch: estimated xmin, fit extends to 5000 µm; this study: fixed 100–500 µm window).",
       "Shaded bands, MPSizeBase morphology means ± SD (Segur et al. 2026). Value types: Dutch, published; this study, measured.",
       rivm_caption_common()),
     figSA = paste(
-      "Empirical cumulative distributions of per-sample median rescaled concentrations by water body for W2 (50–500 µm) and W1 (1–5000 µm).",
-      "Dutch: solid, RIVM uncertainty method; dashed, this study's harmonised method (truncated-normal slope with structural SD, fixed size limits); both reconstructed. This study: river-specific single slopes (W2 measured; W1 reconstructed).",
+      "Empirical cumulative distributions of per-sample median rescaled concentrations by water body, rescaled to 50–500 µm and extrapolated to 1–5000 µm.",
+      "Dutch: solid, RIVM uncertainty method; dashed, this study's harmonised method (truncated-normal slope with structural SD, fixed size limits); both reconstructed. This study: river-specific single slopes, both ranges rescaled from the 100–500 µm fit window.",
       rivm_caption_common()),
     figSB = paste(
       "Sensitivity of Dutch water-body medians (points) and interquartile ranges (bars) of per-sample medians: (1) totals as reported versus excluding rubber (Mintenig: “Rubbers”; Mughini-Gras: isoprene; Mintenig 2025: EPDM rubber), since this study's polymer library has no rubber class;",
       "(2) LDIR lower size limit 10 µm (sample metadata) versus 20 µm (RIVM report text); (3) RIVM versus harmonised uncertainty method. All Dutch values reconstructed.",
       rivm_caption_common()),
     figSC = paste(
-      sprintf("Correction factors to 1–5000 µm (median and 5–95%%) versus differential slope. Dutch per-sample factors span %s–%s (RIVM report: 46–440; shaded band); this study's factors (50–500 µm sieve window) use each river's own slope and are labelled by river.",
+      sprintf("Correction factors to 1–5000 µm (median and 5–95%%) versus differential slope. Dutch per-sample factors span %s–%s (RIVM report: 46–440; shaded band); this study's factors (from the 100–500 µm fit window) use each river's own slope and are labelled by river.",
               v("cf_dutch_W1_min"), v("cf_dutch_W1_max")),
       "All values reconstructed.",
       rivm_caption_common())
@@ -994,9 +1017,9 @@ rivm_si_table <- function(samples_tbl, slopes_tbl) {
     dplyr::left_join(resc, by = c("dataset", "study", "river", "technique"))
   out |>
     dplyr::transmute(Study = .data$study, `Water body` = .data$river, n = .data$n,
-                     Technique = .data$technique,
+                     Technique = rivm_technique_label(.data$technique),
                      `Measured range (µm)` = sprintf("%g–%g", .data$LLm, .data$ULm),
                      `a [95% CI]` = .data$slope, `Fit window` = .data$fit_window,
                      `Reported (particles m⁻³)` = .data$reported,
-                     `W2 50–500 µm` = .data$W2, `W1 1–5000 µm` = .data$W1)
+                     `Rescaled to 50–500 µm` = .data$W2, `Extrapolated to 1–5000 µm` = .data$W1)
 }

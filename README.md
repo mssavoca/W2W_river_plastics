@@ -27,7 +27,7 @@ All reusable computational functions are documented with roxygen2-style headers 
 - **Pooled-slope exposures use only the pooled-slope hazard** (`haz_pooled`). Sensitivities that change the slope or its uncertainty (structural-SD grid, depth strata) re-derive the hazard with the changed slopes.
 - **Enforced in code.** `aligned_freshwater_hazard()` builds the hazard from the exposure's own fits and tags it with a `psd_key`. `draw_rq_aligned()` refuses to pair an exposure and a hazard with different keys. `mc2d_risk()` refuses group-specific CFs without group-aligned hazards (`haz_by_group`).
 - **Documented exceptions** (labelled as such where they occur):
-  - The two-segment (piecewise) and lognormal/MLE exposure comparators are paired with the single-slope hazard, because PSSDplusplus cannot represent a two-segment or lognormal PSD.
+  - The lognormal/MLE exposure comparator, and the exploratory two-segment comparison (Section 13.3; never used for headline values or extrapolation, see AGENTS.md), are paired with the single-slope hazard, because PSSDplusplus cannot represent a two-segment or lognormal PSD.
   - The `spec1b-legacy-*` runs deliberately reproduce historical convention errors for before/after comparison.
 
 Any new analysis that pairs an exposure with a hazard must follow this rule, or be listed here as an exception with its justification.
@@ -35,6 +35,10 @@ Any new analysis that pairs an exposure with a hazard must follow this rule, or 
 ## Canonical monitoring data
 
 `data_input/Part_dets_summ_final.rds` is the data owner's final QC'd per-sample summary. It reproduces manuscript Table 1 exactly (57 river samples, 3,777 particles), and the pipeline asserts this. `monitoring` is collapsed to one row per sample (the sum over polymer classes). Before rescaling, `lod_scope_monitoring_concentrations()` uses the QC-passing particle-level data to calculate each sample's fraction inside the applicable C-PSD fit window, applies that fraction to the reported concentration, and sets the correction-factor denominator to the same window. The canonical river manifest preserves the reported 50–500 µm data and is written to `data_output/sample_manifest_river_v1.csv`. The earlier `Part_dets_summ.rds` is kept only to list the samples excluded from the canonical set. Render budget: `quarto render R/probabilistic_risk_characterization.qmd -P budget:quick` for fast iteration (n_boot = 100); the default `production` budget uses n_boot = 1000.
+
+## Manuscript provenance
+
+Every number, table and figure in the Savoca et al. main text and SI is traced by `docs/provenance/main_text.qmd` and `docs/provenance/SI.qmd`. After rendering the analysis report, render these two documents: they regenerate the pipeline figures into `figures/manuscript/{main,si}/` (with the data behind each figure and a `MANIFEST.csv`) and flag every sentence in the Word drafts whose number no longer matches the pipeline. Conventions and standing decisions (differential slopes only, no two-segment extrapolation, size ranges instead of W1/W2, µFTIR labels) are in `AGENTS.md`.
 
 ---
 

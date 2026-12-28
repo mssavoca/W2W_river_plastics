@@ -30,7 +30,7 @@ bn_psd_slope <- function(x, lo, hi, bw = 5) {
 }
 ```
 
-```{r slope-methods-river, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r slope-methods-river, cache=TRUE, cache.extra=fit_cache_key}
 blank_qc_len <- parts_all_ids |>
   dplyr::filter(sample_type == "field blank", !material_class %in% c("mineral", "organic matter"), !is.na(material_class))
 blank_qc_len <- blank_qc_len[spectra_qc_pass(blank_qc_len), ]
@@ -93,7 +93,7 @@ The table answers three questions.
 
 A synthetic check, so the comparison does not rest on our data alone. Particle lengths are drawn from a power law with a known differential slope (−2.4, close to San Lorenzo) between 50 and 5000 µm, 2,500 particles per replicate. Three scenarios: complete detection; large particles undercounted (above 500 µm kept with probability 0.4, as seen in three rivers); and small particles undercounted (detection rising linearly from 50% at 50 µm to complete at 100 µm). Each estimator is applied exactly as above.
 
-```{r slope-methods-simulation, cache=TRUE, cache.extra=list(raw_data_cache_key, n_boot)}
+```{r slope-methods-simulation, cache=TRUE, cache.extra=list(fit_cache_key, n_boot)}
 sim_true <- -2.4
 r_tpl <- function(n, a, lo, hi) { al <- -a; u <- stats::runif(n); (lo^(1 - al) + u * (hi^(1 - al) - lo^(1 - al)))^(1 / (1 - al)) }
 sim_cases <- c("complete detection", "large particles undercounted", "small particles undercounted")
@@ -136,7 +136,7 @@ Results:
 
 Since 2026-10-15 the headline uses the fixed-window MLE slopes. Here the river assessment is rerun with the former production setup. Each river's C-PSD slope is used with its own Segur LOD window, monitoring concentrations are re-scoped to those windows, and the C-PSD area and volume slopes are used for hazard alignment. Under the ALIGNMENT RULE, each river's hazard is re-derived with the same C-PSD slope draws that rescale its exposure. The structural slope uncertainty (`slope_structural_sd`), concentration basis and Monte Carlo budget are unchanged.
 
-```{r slope-methods-sensitivity, cache=TRUE, cache.extra=list(n_boot, n_mc, slope_structural_sd, raw_data_cache_key)}
+```{r slope-methods-sensitivity, cache=TRUE, cache.extra=list(n_boot, n_mc, slope_structural_sd, risk_cache_key())}
 monitoring_cpsd_alt <- lod_scope_monitoring_concentrations(
   monitoring = dplyr::select(monitoring, -dplyr::any_of(lod_scope_added_cols)),
   raw_particles = raw_particles_river, reported_conc_col = "C_reported_pL", output_conc_col = "C_measured_pL",
@@ -253,7 +253,7 @@ To show this dependence, the river assessment is rerun with the upper size limit
 
 **Package requirement.** This sensitivity needs PSSDplusplus 0.3.5 or later (installed: `r as.character(packageVersion("PSSDplusplus"))`). Earlier versions did not pass `x1D_set`/`x2D_set` from `MC_sim_align_parallel()` to `align_data()`, so the hazard was always aligned over 1–5000 µm and this run returned the headline hazards unchanged ([ToMEx2.0_EcoToxRisk#5](https://github.com/ScottCoffin/ToMEx2.0_EcoToxRisk/issues/5), fixed 2026-10-16). The same fix applies the hazard-alignment floor in the M1.2 floor sensitivity and the M2 decomposition.
 
-```{r slope-methods-upper-500, cache=TRUE, cache.extra=list(n_boot, n_mc, slope_structural_sd, raw_data_cache_key, rlang::hash(deparse(run_pssd_pipeline)), as.character(packageVersion("PSSDplusplus")))}
+```{r slope-methods-upper-500, cache=TRUE, cache.extra=list(n_boot, n_mc, slope_structural_sd, risk_cache_key(), rlang::hash(deparse(run_pssd_pipeline)), as.character(packageVersion("PSSDplusplus")))}
 invisible(gc())   # long production sessions run close to the memory limit
 upper_alt_um <- 500
 up500_corr <- withr::with_seed(9101, correct_and_bootstrap_eed(

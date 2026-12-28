@@ -37,9 +37,9 @@
       "PSD_ID": "W2W_ocean_fiber",
       "Matrix": "Ocean water",
       "Shape": "fiber",
-      "a_cpsd": 0.7247356075,
-      "a_psd": -0.2752643925,
-      "lod_low_um": 100,
+      "a_cpsd": 0.3843915418,
+      "a_psd": -0.6156084582,
+      "lod_low_um": 200,
       "lod_high_um": 500,
       "n_bins": 123
     },
@@ -67,9 +67,9 @@
       "PSD_ID": "W2W_river_fiber",
       "Matrix": "River water",
       "Shape": "fiber",
-      "a_cpsd": 0.0477063132,
-      "a_psd": -0.9522936868,
-      "lod_low_um": 100,
+      "a_cpsd": -0.98508863,
+      "a_psd": -1.98508863,
+      "lod_low_um": 200,
       "lod_high_um": 500,
       "n_bins": 85
     },
@@ -97,9 +97,9 @@
       "PSD_ID": "W2W_sediment_fiber",
       "Matrix": "Sediment",
       "Shape": "fiber",
-      "a_cpsd": 0.8839118017000001,
-      "a_psd": -0.1160881983,
-      "lod_low_um": 100,
+      "a_cpsd": 0.0512620907,
+      "a_psd": -0.9487379093,
+      "lod_low_um": 200,
       "lod_high_um": 500,
       "n_bins": 208
     },
@@ -119,88 +119,88 @@
     {
       "ERM": "Food Dilution",
       "structural_sd": 0,
-      "P_exceed_med": 0.651,
-      "RQ_p50_med": 1.7945354698,
-      "RQ_p95_med": 19.632746407900001
+      "P_exceed_med": 0.71,
+      "RQ_p50_med": 2.4629494784,
+      "RQ_p95_med": 26.948739077399999
     },
     {
       "ERM": "Tissue Translocation",
       "structural_sd": 0,
-      "P_exceed_med": 0.127,
-      "RQ_p50_med": 0.1652837046,
-      "RQ_p95_med": 1.784955312
+      "P_exceed_med": 0.271,
+      "RQ_p50_med": 0.4721644448,
+      "RQ_p95_med": 5.0251712158
     },
     {
       "ERM": "Food Dilution",
       "structural_sd": 0.25,
-      "P_exceed_med": 0.632,
-      "RQ_p50_med": 1.7306045472,
-      "RQ_p95_med": 18.5369507857
+      "P_exceed_med": 0.75,
+      "RQ_p50_med": 2.7237007889,
+      "RQ_p95_med": 29.500444026899999
     },
     {
       "ERM": "Tissue Translocation",
       "structural_sd": 0.25,
-      "P_exceed_med": 0.133,
-      "RQ_p50_med": 0.1589953584,
-      "RQ_p95_med": 1.7465915315
+      "P_exceed_med": 0.168,
+      "RQ_p50_med": 0.2023734336,
+      "RQ_p95_med": 2.2862185531
     },
     {
       "ERM": "Food Dilution",
       "structural_sd": 0.5,
-      "P_exceed_med": 0.724,
-      "RQ_p50_med": 2.7534585951,
-      "RQ_p95_med": 29.7814674213
+      "P_exceed_med": 0.86,
+      "RQ_p50_med": 3.9023294367,
+      "RQ_p95_med": 43.906559439500001
     },
     {
       "ERM": "Tissue Translocation",
       "structural_sd": 0.5,
-      "P_exceed_med": 0.142,
-      "RQ_p50_med": 0.1809659779,
-      "RQ_p95_med": 1.9266976117
+      "P_exceed_med": 0.203,
+      "RQ_p50_med": 0.2659199944,
+      "RQ_p95_med": 2.9150628373
     },
     {
       "ERM": "Food Dilution",
       "structural_sd": 1,
-      "P_exceed_med": 0.96,
-      "RQ_p50_med": 9.567649017300001,
-      "RQ_p95_med": 101.7156472834
+      "P_exceed_med": 1,
+      "RQ_p50_med": 17.853349269100001,
+      "RQ_p95_med": 194.85012238460001
     },
     {
       "ERM": "Tissue Translocation",
       "structural_sd": 1,
-      "P_exceed_med": 0.647,
-      "RQ_p50_med": 1.7924050942,
-      "RQ_p95_med": 19.434521265499999
+      "P_exceed_med": 0.371,
+      "RQ_p50_med": 0.781705124,
+      "RQ_p95_med": 8.719565337500001
     }
   ],
   "rq_1d_river": [
     {
       "ERM": "Food Dilution",
       "HCx": 5,
-      "P_exceed": 0.6705,
-      "RQ_p50": 2.1217643102,
-      "RQ_p95": 453.45261380260001
+      "P_exceed": 0.75325,
+      "RQ_p50": 3.9341143444,
+      "RQ_p95": 390.49758642670002
     },
     {
       "ERM": "Food Dilution",
       "HCx": 10,
-      "P_exceed": 0.6695,
-      "RQ_p50": 2.1268847594,
-      "RQ_p95": 501.19167648920001
+      "P_exceed": 0.5745,
+      "RQ_p50": 1.3878969759,
+      "RQ_p95": 32.097154872399997
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 5,
-      "P_exceed": 0.24275,
-      "RQ_p50": 0.1439347541,
-      "RQ_p95": 19.563102988699999
+      "P_exceed": 0.26925,
+      "RQ_p50": 0.1890713413,
+      "RQ_p95": 38.198064157899999
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 10,
-      "P_exceed": 0.07049999999999999,
-      "RQ_p50": 0.0583612463,
-      "RQ_p95": 1.4562754193
+      "P_exceed": 0.083,
+      "RQ_p50": 0.0476943364,
+      "RQ_p95": 1.8907004674
     }
   ],
   "rq_1d_sed": [
@@ -216,15 +216,15 @@
       "ERM": "Tissue Translocation",
       "HCx": 5,
       "P_exceed": 1,
-      "RQ_p50": 230.32138899629999,
-      "RQ_p95": 1036.1966524987999
+      "RQ_p50": 220.24372517169999,
+      "RQ_p95": 1009.3275113919
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 10,
       "P_exceed": 1,
-      "RQ_p50": 222.9873758871,
-      "RQ_p95": 994.10782458870005
+      "RQ_p50": 216.0489623565,
+      "RQ_p95": 902.48467347739995
     }
   ],
   "rq_1d_ocean": [
@@ -232,59 +232,59 @@
       "ERM": "Food Dilution",
       "HCx": 5,
       "P_exceed": 1,
-      "RQ_p50": 2671.7749247083002,
-      "RQ_p95": 98629.223221952896
+      "RQ_p50": 951.59211885449997,
+      "RQ_p95": 35754.803974544498
     },
     {
       "ERM": "Food Dilution",
       "HCx": 10,
       "P_exceed": 1,
-      "RQ_p50": 522.10005984209999,
-      "RQ_p95": 8129.4334492807002
+      "RQ_p50": 257.9309750713,
+      "RQ_p95": 3525.6696735805999
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 5,
-      "P_exceed": 0.385,
-      "RQ_p50": 0.6675757623,
-      "RQ_p95": 8.995748503
+      "P_exceed": 0.398,
+      "RQ_p50": 0.6693793047,
+      "RQ_p95": 23.930346400800001
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 10,
-      "P_exceed": 0.133,
-      "RQ_p50": 0.3090681451,
-      "RQ_p95": 1.8415872644
+      "P_exceed": 0.107,
+      "RQ_p50": 0.2139837118,
+      "RQ_p95": 1.8587976596
     }
   ],
   "mc2d_river": [
     {
       "ERM": "Food Dilution",
       "HCx": 5,
-      "P_exceed_med": 0.648,
-      "RQ_p50_med": 2.7529369822,
-      "RQ_p95_med": 236.26554682150001
+      "P_exceed_med": 0.674,
+      "RQ_p50_med": 3.6149919812,
+      "RQ_p95_med": 225.6708243114
     },
     {
       "ERM": "Food Dilution",
       "HCx": 10,
-      "P_exceed_med": 0.6445,
-      "RQ_p50_med": 2.4900389031,
-      "RQ_p95_med": 201.3448454041
+      "P_exceed_med": 0.5525,
+      "RQ_p50_med": 1.3577524131,
+      "RQ_p95_med": 55.281955533999998
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 5,
-      "P_exceed_med": 0.276,
-      "RQ_p50_med": 0.1831780243,
-      "RQ_p95_med": 19.927434249200001
+      "P_exceed_med": 0.3075,
+      "RQ_p50_med": 0.1880860645,
+      "RQ_p95_med": 26.8347888395
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 10,
-      "P_exceed_med": 0.1155,
-      "RQ_p50_med": 0.056761156,
-      "RQ_p95_med": 2.6168238859
+      "P_exceed_med": 0.095,
+      "RQ_p50_med": 0.0506792542,
+      "RQ_p95_med": 2.0977155599
     }
   ],
   "mc2d_ocean": [
@@ -292,29 +292,29 @@
       "ERM": "Food Dilution",
       "HCx": 5,
       "P_exceed_med": 1,
-      "RQ_p50_med": 2219.8663355866001,
-      "RQ_p95_med": 8798.1214319912997
+      "RQ_p50_med": 923.10471136640001,
+      "RQ_p95_med": 3855.3737338391002
     },
     {
       "ERM": "Food Dilution",
       "HCx": 10,
       "P_exceed_med": 1,
-      "RQ_p50_med": 535.76591220559999,
-      "RQ_p95_med": 2167.8773856000998
+      "RQ_p50_med": 290.89288181199998,
+      "RQ_p95_med": 1123.3120335496999
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 5,
-      "P_exceed_med": 0.4855,
-      "RQ_p50_med": 0.8806209119,
-      "RQ_p95_med": 3.4456678096
+      "P_exceed_med": 0.3305,
+      "RQ_p50_med": 0.7230693493,
+      "RQ_p95_med": 2.7478453419
     },
     {
       "ERM": "Tissue Translocation",
       "HCx": 10,
-      "P_exceed_med": 0.1505,
-      "RQ_p50_med": 0.2841443903,
-      "RQ_p95_med": 1.0981589243
+      "P_exceed_med": 0,
+      "RQ_p50_med": 0.2010953966,
+      "RQ_p95_med": 0.7528860051
     }
   ]
 }

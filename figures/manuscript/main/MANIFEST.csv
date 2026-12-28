@@ -1,0 +1,7 @@
+"item","file","producer"
+"Fig. 6","figures/manuscript/main/Fig6_length_psd.png","docs/provenance/main_text.qmd -> plot_length_psd_differential() (R/manuscript_figures.R)"
+"Fig. 7","figures/manuscript/main/Fig7_dutch_concentrations.png","docs/provenance/main_text.qmd -> plot_rivm_fig7() (R/rivm_utils.R)"
+"Fig. 8","figures/manuscript/main/Fig8_dutch_slopes.png","docs/provenance/main_text.qmd -> plot_rivm_fig8() (R/rivm_utils.R)"
+"Table 1 (50–500 µm)","data_input/Part_dets_summ_final.rds","docs/provenance/main_text.qmd, chunk table1"
+"PSD, rescaling, QC numbers","data_output/psd_rescaling_params.json","R/probabilistic_risk_characterization.qmd, Appendix M"
+"Dutch benchmark numbers and captions","data_output/rivm_benchmark_text_values_v1.csv, rivm_benchmark_captions_v1.csv","R/rivm_benchmark.qmd"

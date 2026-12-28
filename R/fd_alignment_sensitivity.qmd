@@ -25,7 +25,7 @@ fda_params$mouth_coverage <- fda_cov
 
 ### Volume slope
 
-```{r fda-av-scan, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r fda-av-scan, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 # Food Dilution HC5 as a function of the volume slope, with the length slope tied to it
 # for isometric particles (a.v = (alpha + 2) / 3) and all other parameters at package defaults.
 fda_n <- min(n_boot, 200)
@@ -92,7 +92,7 @@ The package's marine default length slope (2.07) is itself a pooled-shape value,
 
 **Why it matters here.** In our data, fibers have nearly flat length distributions between 100 and 500 µm (river `r sprintf("%.2f", cpsd_fit_fiber$a_psd)`, ocean `r sprintf("%.2f", cpsd_fit_ocean_fiber$a_psd)`), so they make the pooled slopes shallower than the fragment slopes (river `r sprintf("%.2f", cpsd_fit_frag$a_psd)`, ocean `r sprintf("%.2f", cpsd_fit_ocean_frag$a_psd)`). Food dilution is a gut-filling mechanism, and fibers are only about 10% of the particles in the toxicity tests (Koelmans et al. 2023). So we also align with fragment-only slopes as a sensitivity: the fragment length, area and volume slopes on both the exposure and hazard sides, applied to the same concentrations.
 
-```{r fda-fragment, cache=TRUE, cache.extra=list(n_boot, n_mc, slope_structural_sd, raw_data_cache_key)}
+```{r fda-fragment, cache=TRUE, cache.extra=list(n_boot, n_mc, slope_structural_sd, risk_cache_key())}
 invisible(gc())
 # River (pooled): fragment slopes for exposure and hazard
 alpha_frag_river <- withr::with_seed(8301, alpha_dist(mu = cpsd_fit_frag$a_psd, sd = cpsd_fit_frag$se_a_psd, n = n_mc, structural_sd = slope_structural_sd))

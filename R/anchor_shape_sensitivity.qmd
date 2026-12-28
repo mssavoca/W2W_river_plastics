@@ -180,7 +180,7 @@ anchor_params$S_D <- anchor_sd_tbl
 
 The headline slope SEs come from the observed Fisher information of the truncated power-law likelihood. As a check, each river's particles are resampled and the fixed-window MLE is refit (`r if (is_production_budget) 1000 else 100` replicates; 1,000 at the production budget). Cochran's Q and I² are recomputed with the bootstrap SEs.
 
-```{r slope-bootstrap-se, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r slope-bootstrap-se, cache=TRUE, cache.extra=list(n_boot, fit_cache_key)}
 slope_boot_reps <- if (is_production_budget) 1000 else 100
 slope_boot <- dplyr::bind_rows(lapply(names(cpsd_fits_by_loc), function(r) {
   x <- raw_particles_river$length_um[raw_particles_river$sample_location == r]

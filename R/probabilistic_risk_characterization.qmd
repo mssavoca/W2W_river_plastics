@@ -84,11 +84,8 @@ is_production_budget <- n_boot >= 1000
 # length/width-consistent bounds rather than left to auto-detection for volume.
 vol_bin_um <- 2e4
 
-# Cache-invalidation key for the C-PSD fitting chunks below (cache=TRUE): any
-# change to the underlying raw particle-measurement file bumps this value,
-# which is included in each cached chunk's cache.extra, so every cached
-# C-PSD fit is invalidated together on a real data change without needing
-# per-chunk dependson wiring across river/sediment/ocean/per-location fits.
+# Cached chunks are invalidated by two keys defined below: fit_cache_key (fit
+# chunks) and risk_cache_key() (hazard, exposure and risk chunks). See AGENTS.md.
 # Canonical per-sample monitoring table: the data owner's final QC'd summary
 # (Part_dets_summ_final.rds; reproduces manuscript Table 1 exactly: 57 river
 # samples, 3,777 particles). Sample-ID corrections follow Util_MSS.R.
@@ -103,6 +100,14 @@ monitoring_raw  <- readRDS(monitoring_file) |>
 source(file.path(proj_root, "R", "mp_risk_utils.R"))
 source(file.path(proj_root, "R", "cpsd_plotting.R"))
 source(file.path(proj_root, "R", "risk_plotting.R"))    # matrix-aware risk plotting helpers
+source(file.path(proj_root, "R", "manuscript_figures.R"))  # figures shared with docs/provenance/*.qmd
+
+# Two-segment (piecewise) PSD: an in-window model-form DIAGNOSTIC only. It is never
+# used for headline values or for extrapolating concentrations to 1-5000 um (no
+# literature precedent or physical justification for extrapolating a breakpoint
+# model; decision recorded in AGENTS.md). The exploratory CF/RQ comparison in
+# Section 13.3 is kept for transparency and is labelled with this string.
+TWO_SEGMENT_LABEL <- "Two-segment (exploratory; not used)"
 
 # Concentration basis for the C-PSD-window exposure concentration (see
 # lod_scope_monitoring_concentrations()): "particle_rebuild" (production since
@@ -127,16 +132,75 @@ concentration_basis <- "particle_rebuild"
 # are undercounted). Area and volume windows are implied by the length window.
 slope_estimator <- "tpl_mle"
 headline_length_window <- c(100, 500)
+# Fibers: 200-500 um. Fibers shorter than ~200 um are under-detected and
+# under-classified at 25 um pixels (aspect ratio >= 3 needs >= 3 pixels of length
+# per pixel of width), so fiber abundance is flat over 100-200 um and a 100 um
+# floor biases the fiber slope shallow (a = -0.95 vs -1.99 at 200-500 um). Set
+# from detection, like the 100 um floor; applies to fiber-only fits. All-shapes
+# and fragment fits keep 100-500 um (AGENTS.md).
+fiber_length_window <- c(200, 500)
+length_window_for <- function(shape) if (identical(shape, "fiber")) fiber_length_window else headline_length_window
+headline_length_windows <- list(all = headline_length_window, fragment = headline_length_window, fiber = fiber_length_window)
 
-raw_data_cache_key <- list(
+# ── Cache keys (two levels; see AGENTS.md "Caching") ──
+# fit_cache_key: everything that determines the power-law FITS (data, QC rule,
+# estimator, windows, fitting code). Used by the fit chunks. It deliberately
+# excludes PSSDplusplus, so a hazard-package update does not refit.
+fit_cache_key <- list(
   particle_file = unname(tools::md5sum(file.path(proj_root, "data_input", "Part_dets_comb.rds"))),
   monitoring_file = unname(tools::md5sum(monitoring_file)),
   qc_filter = rlang::hash(deparse(spectra_qc_pass)),
   concentration_basis = concentration_basis,
   slope_estimator = slope_estimator,
   headline_length_window = headline_length_window,
-  estimator_code = rlang::hash(list(deparse(tpl_mle), deparse(as_headline_fit))),
-  pssdplusplus = as.character(packageVersion("PSSDplusplus")))
+  fiber_length_window = fiber_length_window,
+  estimator_code = rlang::hash(lapply(list(tpl_mle, as_headline_fit, fit_cpsd_segur_r, fit_cpsd_by_shape,
+                                           area_window_from_length, volume_lod_bounds),
+                                      function(f) deparse(utils::removeSource(f)))))
+
+# risk_cache_key(): for hazard, exposure and risk chunks. Evaluated when each
+# chunk runs, it fingerprints (1) the fitted slopes actually in memory at that
+# point (slope, SE, window and n of every headline fit, except fiber-only fits,
+# which no hazard or risk uses), (2) the input data and exposure settings,
+# (3) the installed PSSDplusplus code and bundled ToMEx data (file hashes, so a
+# local rebuild without a version bump still invalidates), and (4) every
+# function in R/mp_risk_utils.R (comments ignored). A fiber-window change
+# therefore leaves hazards cached; any change to a used slope, the package or
+# the risk code re-runs them.
+pssd_fingerprint <- local({
+  d <- find.package("PSSDplusplus")
+  f <- list.files(file.path(d, c("R", "data")), full.names = TRUE)
+  rlang::hash(list(as.character(packageVersion("PSSDplusplus")), unname(tools::md5sum(f))))
+})
+risk_code_fingerprint <- local({
+  e <- new.env()
+  sys.source(file.path(proj_root, "R", "mp_risk_utils.R"), envir = e)
+  fns <- Filter(function(n) is.function(e[[n]]), sort(ls(e)))
+  rlang::hash(lapply(fns, function(n) deparse(utils::removeSource(e[[n]]))))
+})
+slope_state <- function(env = knitr::knit_global()) {
+  is_fit <- function(x) is.list(x) && !is.null(x$a_psd) && !is.null(x$se_a_psd)
+  out <- list()
+  walk <- function(x, path) {
+    if (grepl("fiber", path)) return(invisible())
+    if (is_fit(x)) {
+      out[[path]] <<- unlist(x[c("a_psd", "se_a_psd", "lower_lod_um", "upper_lod_um", "n_window")])
+    } else if (is.list(x) && !is.data.frame(x) && !is.null(names(x)) && length(x) < 200) {
+      for (n in names(x)) walk(x[[n]], paste0(path, "$", n))
+    }
+  }
+  for (nm in sort(grep("^cpsd_(fit|fits|loc)", ls(env), value = TRUE))) walk(get(nm, envir = env), nm)
+  rlang::hash(out)
+}
+risk_cache_key <- function(env = knitr::knit_global()) {
+  list(slopes = slope_state(env),
+       # Global exposure/hazard settings defined in setup (read when the chunk runs).
+       settings = mget(c("slope_structural_sd", "slope_application", "hoffman_delta_m", "hoffman_K_m2_s", "n_mc"),
+                       envir = env, ifnotfound = list(NULL)),
+       data = fit_cache_key[c("particle_file", "monitoring_file", "qc_filter", "concentration_basis", "particle_set")],
+       pssdplusplus = pssd_fingerprint,
+       risk_code = risk_code_fingerprint)
+}
 
 # Hoffman et al. (2026)-motivated sensitivity controls. These are explicit
 # assumptions so they can be changed without editing hidden model logic.
@@ -172,7 +236,7 @@ This document presents an **end-to-end, fully probabilistic** environmental risk
 
 All custom R functions (`fit_cpsd_segur_r`, `correction_factor`, `bootstrap_eed`, `mc2d_risk`, etc.) live in `R/mp_risk_utils.R` and `R/cpsd_plotting.R` for reuse and eventual integration into **PSSDplusplus**. The Segur et al. (2026) LOD-detection algorithm is implemented directly in `R/mp_risk_utils.R` as pure R.
 
-**Methodological basis.** This assessment treats the C-PSD slope convention, transport-induced slope structure, sampling depth, polymer density, and water-sediment PSD coherence as explicit, quantified uncertainty sources. Both the exposure-side correction factor and the hazard-side particle-trait alignment inside pSSD++ (length, area, volume, mass) integrate the **differential** PSD slope (*a*~psd~ = *a*~cpsd~ − 1), locked by a rendered worked-example assertion in Section 5.1.0 (Koelmans et al. 2020: CF = 8.32 for 30–2000 µm → 1–5000 µm at α = 1.6). Sediment (beach sand) is retained as an illustrative/methods demonstration only and excluded from the headline risk conclusion: its exposure concentration is a per-liter water value with no dry-mass basis, not a genuine particles/kg-dry-weight measurement (Section 11). Sediment is additionally framed as a time-dependent, accumulating compartment in which deposited microplastics continue to fragment in place, so any single-time-point sediment metric is a lower-bound snapshot ([Thuy-Dung, Groenenberg & Koelmans 2026](https://doi.org/10.1186/s43591-026-00210-8); Section 11) — a framing/sensitivity addition, not a re-introduction of sediment into the headline conclusion. The full revision history behind these corrections (prior convention errors and their quantified before/after effect) is in Appendix A and `docs/CHANGELOG_hoffman_revisions.md`. **Results at a glance** (river/ocean headline RQ, piecewise bound, sediment exclusion) follows Section 12; the fully quantified executive summary is in Key Findings.
+**Methodological basis.** This assessment treats the C-PSD slope convention, transport-induced slope structure, sampling depth, polymer density, and water-sediment PSD coherence as explicit, quantified uncertainty sources. Both the exposure-side correction factor and the hazard-side particle-trait alignment inside pSSD++ (length, area, volume, mass) integrate the **differential** PSD slope (*a*~psd~ = *a*~cpsd~ − 1), locked by a rendered worked-example assertion in Section 5.1.0 (Koelmans et al. 2020: CF = 8.32 for 30–2000 µm → 1–5000 µm at α = 1.6). Sediment (beach sand) is retained as an illustrative/methods demonstration only and excluded from the headline risk conclusion: its exposure concentration is a per-liter water value with no dry-mass basis, not a genuine particles/kg-dry-weight measurement (Section 11). Sediment is additionally framed as a time-dependent, accumulating compartment in which deposited microplastics continue to fragment in place, so any single-time-point sediment metric is a lower-bound snapshot ([Thuy-Dung, Groenenberg & Koelmans 2026](https://doi.org/10.1186/s43591-026-00210-8); Section 11) — a framing/sensitivity addition, not a re-introduction of sediment into the headline conclusion. The full revision history behind these corrections (prior convention errors and their quantified before/after effect) is in Appendix A and `docs/CHANGELOG_hoffman_revisions.md`. **Results at a glance** (river/ocean headline RQ, sediment exclusion) follows Section 12; the fully quantified executive summary is in Key Findings.
 
 # 2. Packages
 
@@ -229,7 +293,7 @@ raw_particles <- raw_particles |>
   dplyr::filter(Client_ID_MSSupdate %in% unique(monitoring_raw$Client_ID_MSSupdate))
 
 # Cache key: append a hash of the retained particle set itself (Section 1 setup).
-raw_data_cache_key$particle_set <- rlang::hash(
+fit_cache_key$particle_set <- rlang::hash(
   raw_particles[, c("Client_ID_MSSupdate", "sample_id", "particle_id", "length_um", "width_um", "area_um2", "material_class")])
 
 # subset by matrix for downstream analysis
@@ -463,7 +527,7 @@ in pure R in `R/mp_risk_utils.R` as `fit_cpsd_segur_r()`.
 
 ### 4.2.1 Particle Length
 
-```{r cpsd-fits-by-shape, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r cpsd-fits-by-shape, cache=TRUE, cache.extra=fit_cache_key}
 # Pooled C-PSD fits across all river locations, bin_um = 5 µm
 cpsd_fits_river_length <- fit_cpsd_by_shape(
   raw_particles_river, value_col = "length_um",
@@ -480,7 +544,7 @@ cpsd_fit_all   <- cpsd_fits_river_length$all
 
 The Segur et al. (2026) algorithm fitted power-law slopes of α_CPSD = `r round(cpsd_fit_frag$a_cpsd, 2)` ± `r round(cpsd_fit_frag$se_a_cpsd, 2)` for fragments (LOD `r round(cpsd_fit_frag$lower_lod_used_um)` – `r round(cpsd_fit_frag$upper_lod_um)` µm), α_CPSD = `r round(cpsd_fit_fiber$a_cpsd, 2)` ± `r round(cpsd_fit_fiber$se_a_cpsd, 2)` for fibers (LOD `r round(cpsd_fit_fiber$lower_lod_used_um)` – `r round(cpsd_fit_fiber$upper_lod_um)` µm), and α_CPSD = `r round(cpsd_fit_all$a_cpsd, 2)` ± `r round(cpsd_fit_all$se_a_cpsd, 2)` for all particles pooled (LOD `r round(cpsd_fit_all$lower_lod_used_um)` – `r round(cpsd_fit_all$upper_lod_um)` µm, R² = `r round(cpsd_fit_all$r2, 3)`). The corresponding differential BN-PSD slopes (a = α_CPSD − 1) are `r round(cpsd_fit_frag$a_psd, 2)` (fragment), `r round(cpsd_fit_fiber$a_psd, 2)` (fiber), and `r round(cpsd_fit_all$a_psd, 2)` (all). For comparison, [Segur et al. (2026)](https://doi.org/10.1186/s43591-026-00205-5) report a mean BN-PSD slope of −2.66 ± 0.68 for fragments across ocean and atmosphere samples.
 
-```{r cpsd-fits-by-location, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r cpsd-fits-by-location, cache=TRUE, cache.extra=fit_cache_key}
 # Per-location fits (Carmel, Pajaro, Salinas, San Lorenzo) — all particles pooled by site
 locations <- sort(unique(raw_particles_river$sample_location))
 
@@ -524,7 +588,7 @@ cpsd_fits_by_loc_cpsd <- cpsd_fits_by_loc
 if (identical(slope_estimator, "tpl_mle")) {
   cpsd_fit_all   <- as_headline_fit(cpsd_fit_all, raw_particles_river$length_um, headline_length_window)
   cpsd_fit_frag  <- as_headline_fit(cpsd_fit_frag, raw_particles_river$length_um[raw_particles_river$shape == "fragment"], headline_length_window)
-  cpsd_fit_fiber <- as_headline_fit(cpsd_fit_fiber, raw_particles_river$length_um[raw_particles_river$shape == "fiber"], headline_length_window)
+  cpsd_fit_fiber <- as_headline_fit(cpsd_fit_fiber, raw_particles_river$length_um[raw_particles_river$shape == "fiber"], fiber_length_window)
   cpsd_fits_by_loc <- lapply(stats::setNames(names(cpsd_fits_by_loc), names(cpsd_fits_by_loc)), function(loc) {
     as_headline_fit(cpsd_fits_by_loc[[loc]], raw_particles_river$length_um[raw_particles_river$sample_location == loc], headline_length_window)
   })
@@ -892,7 +956,7 @@ alpha_comparison_plot
 
 ### 4.2.2 Fit C-PSD model to Particle Surface Area
 
-```{r cpsd-fits-surface-area, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r cpsd-fits-surface-area, cache=TRUE, cache.extra=fit_cache_key}
 cpsd_fits_river_area <- fit_cpsd_by_shape(
   raw_particles_river, value_col = "area_um2",
   config = list(
@@ -909,7 +973,7 @@ cpsd_fit_area          <- cpsd_fits_river_area$all
 ```{r headline-slopes-river-area}
 # Headline area slopes: fixed-window MLE on the area window implied by the
 # headline length window (area ~ c * L^2 per shape, c = median area/length^2).
-alb_river <- area_window_from_length(raw_particles_river, headline_length_window)
+alb_river <- area_window_from_length(raw_particles_river, headline_length_windows)
 cpsd_fit_area_cpsd <- cpsd_fit_area
 if (identical(slope_estimator, "tpl_mle")) {
   cpsd_fit_area_fragment <- as_headline_fit(cpsd_fit_area_fragment, raw_particles_river$area_um2[raw_particles_river$shape == "fragment"], alb_river$fragment)
@@ -982,14 +1046,15 @@ using the same shape-dependent geometry as the particle volume calculation in se
 # the union of the fragment and fiber ranges.
 r_med_frag_river  <- ratio_tbl$r_med[ratio_tbl$shape == "fragment"]
 r_med_fiber_river <- ratio_tbl$r_med[ratio_tbl$shape == "fiber"]
-vlb_river <- volume_lod_bounds(cpsd_fit_frag, cpsd_fit_fiber, r_med_frag_river, r_med_fiber_river)
+vlb_river <- volume_lod_bounds(cpsd_fit_frag, cpsd_fit_fiber, r_med_frag_river, r_med_fiber_river,
+                               all_length_window = headline_length_window)
 cat("Fragment volume LOD: [", signif(vlb_river$fragment[1], 2), ",", signif(vlb_river$fragment[2], 2), "] µm³\n")
 cat("Fiber    volume LOD: [", signif(vlb_river$fiber[1],    2), ",", signif(vlb_river$fiber[2],    2), "] µm³\n")
 cat("All      volume LOD: [", signif(vlb_river$all[1],      2), ",", signif(vlb_river$all[2],      2), "] µm³\n")
 ```
 
 
-```{r cpsd-fits-volume, cache=TRUE, cache.extra=list(raw_data_cache_key, vlb_river)}
+```{r cpsd-fits-volume, cache=TRUE, cache.extra=list(fit_cache_key, vlb_river)}
 cpsd_fits_river_volume <- fit_cpsd_by_shape(
   raw_particles_river, value_col = "V_um3",
   config = list(
@@ -1037,7 +1102,7 @@ volume_cpsd_plot
 
 ### 4.2.4 Per-river C-PSD fits (length, surface area, and volume — faceted)
 
-```{r cpsd-per-river-fits, message=FALSE, warning=FALSE, cache=TRUE, cache.extra=list(raw_data_cache_key, vlb_river)}
+```{r cpsd-per-river-fits, message=FALSE, warning=FALSE, cache=TRUE, cache.extra=list(fit_cache_key, vlb_river)}
 # Fit C-PSD per river × shape for all three metrics.
 # Uses tryCatch to handle sparse data combinations gracefully.
 safe_cpsd <- function(data, ...) {
@@ -1181,7 +1246,7 @@ if (identical(slope_estimator, "tpl_mle")) {
       })
     })
   }
-  length_windows <- list(fragment = headline_length_window, fiber = headline_length_window, all = headline_length_window)
+  length_windows <- headline_length_windows
   cpsd_loc_shape_length <- convert_loc(cpsd_loc_shape_length, "length_um", length_windows)
   cpsd_loc_shape_area   <- convert_loc(cpsd_loc_shape_area, "area_um2", alb_river)
   cpsd_loc_shape_vol    <- convert_loc(cpsd_loc_shape_vol, "V_um3", vlb_river)
@@ -1207,55 +1272,20 @@ if (identical(slope_estimator, "tpl_mle")) {
 The three-metric (length/area/volume) x shape x location faceted comparison, combined with ocean, is deferred to Section 12.0.1 (after the ocean C-PSD fits complete), where river and ocean are shown together on shared axes. A river-only length facet is shown here, since the length fits (`cpsd_loc_shape_length`) are already available at this point in the document.
 
 ```{r cpsd-per-river-length-facet-plot, fig.width=10, fig.height=7, echo=FALSE}
-cpsd_loc_lines_length  <- dplyr::filter(cpsd_loc_lines,  metric == "Length (µm)")
-cpsd_loc_points_length <- dplyr::filter(cpsd_loc_points, metric == "Length (µm)")
-
-# Shape as color (not a facet row) so the three shape fits are directly
-# comparable within each river's own panel.
-shape_palette <- c("Fragment" = "#0072B2", "Fiber" = "#D55E00", "All shapes" = "#009E73")
-
-cpsd_river_length_facet_plot <- ggplot2::ggplot() +
-  ggplot2::geom_point(
-    data = dplyr::filter(cpsd_loc_points_length, !in_lod),
-    ggplot2::aes(x = log10(L_low), y = logN, color = shape),
-    size = 0.7, alpha = 0.08, shape = 16
-  ) +
-  ggplot2::geom_point(
-    data = dplyr::filter(cpsd_loc_points_length, in_lod),
-    ggplot2::aes(x = log10(L_low), y = logN, color = shape),
-    size = 1.3, alpha = 0.75, shape = 16
-  ) +
-  ggplot2::geom_ribbon(
-    data = cpsd_loc_lines_length,
-    ggplot2::aes(x = log10(L_low), ymin = logN_lo, ymax = logN_hi, fill = shape),
-    alpha = 0.15
-  ) +
-  ggplot2::geom_line(
-    data = cpsd_loc_lines_length,
-    ggplot2::aes(x = log10(L_low), y = logN_fit, color = shape),
-    linewidth = 0.9
-  ) +
-  ggplot2::facet_wrap(~location, nrow = 1) +
-  ggplot2::scale_color_manual(values = shape_palette, name = NULL) +
-  ggplot2::scale_fill_manual(values = shape_palette, guide = "none") +
-  ggplot2::guides(color = ggplot2::guide_legend(override.aes = list(alpha = 1, size = 3))) +
-  ggplot2::labs(
-    x        = expression(log[10] * "(Length, µm)"),
-    y        = expression(log[10] * (N("">=L))),
-    title    = "Particle-length fits by shape and river location (headline fixed-window MLE)",
-    subtitle = "Solid line + ribbon = fit ± 95% CI within the fit window. Faded points = outside the window.",
-    caption  = "Columns: river location; color: shape. River-only; see Section 12.0.1 for the combined river + ocean, all-metric version."
-  ) +
-  ggplot2::theme_minimal(base_size = 16) +
-  ggplot2::theme(
-    legend.position = "bottom",
-    panel.border = ggplot2::element_rect(color = "gray80", fill = NA, linewidth = 0.4),
-    strip.text   = ggplot2::element_text(face = "bold", size = 10),
-    plot.caption = ggplot2::element_text(size = 8, color = "gray50", hjust = 0)
-  )
+# Manuscript Figure 6 (docs/provenance/main_text.qmd draws the same figure with the same function).
+# Differential (bin-normalised) PSD: a power law is a straight line here with slope a.
+fig6 <- plot_length_psd_differential(raw_particles_river, windows = headline_length_windows)
+# The figure refits with tpl_mle(); it must reproduce the headline per-river x shape fits exactly.
+stopifnot(all(vapply(seq_len(nrow(fig6$fits)), function(i) {
+  f <- fig6$fits[i, ]
+  abs(f$a_psd - cpsd_loc_shape_length[[f$river]][[f$shape]]$a_psd) < 1e-8
+}, logical(1))))
+cpsd_river_length_facet_plot <- fig6$plot +
+  ggplot2::labs(title = "Particle-length size distributions by river and shape (headline fixed-window MLE)",
+                subtitle = "Straight lines = power-law fits (± 95% CI) inside the 100–500 µm window (dotted); dashed = same fit outside it; faded points = outside the window.")
 
 ggsave(cpsd_river_length_facet_plot, filename = "figures/cpsd_river_length_facet_plot.png",
-       width = 10, height = 7, dpi = 300)
+       width = 9, height = 7.5, dpi = 300)
 cpsd_river_length_facet_plot
 ```
 
@@ -1484,7 +1514,7 @@ Coffin et al. (2022) describe two additional multiplicative correction terms tha
 1. *Sampling method:* The present monitoring data are from µFTIR analysis of membrane-filtered whole-water grab samples (pump collection), not mesh net trawls. Zhao et al. (2026) demonstrate that the dramatic fiber under-capture they quantify (0.7% efficiency at 330 µm mesh) arises specifically from the geometric interaction of elongated particles with woven mesh apertures. Membrane pore filtration retains particles primarily by size, so this mechanism does not apply.
 2. *Power-law extrapolation already corrects for sub-LOD fibers:* The `correction_factor()` function in Step 2 uses the fitted power-law slope to integrate particle counts from the measured size range (50–500 µm) to the target range (1–5000 µm). This extrapolation already accounts for undetected small fibers in a self-consistent way. Applying an additional fiber CF on top would double-count this adjustment.
 
-The fiber slope ($a_\text{psd}$ = `r round(cpsd_fit_fiber$a_cpsd - 1, 2)`) is shallower than the fragment slope (`r round(cpsd_fit_frag$a_cpsd - 1, 2)`), which may reflect residual under-retention of the finest fibers through nominal 50 µm filter pores, but this cannot be corrected without fiber-specific filter efficiency data. Fiber lengths are not power-law distributed between 100 and 500 µm: their counts decline far more slowly there than at longer lengths (fixed-window slope `r round(cpsd_fit_fiber$a_psd, 2)`), so the fixed-window fiber slope describes the shape of that range rather than a power-law tail. The C-PSD fiber fit (`r round(cpsd_fit_fiber_cpsd$a_psd, 2)`, window `r round(cpsd_fit_fiber_cpsd$lower_lod_um)`–`r round(cpsd_fit_fiber_cpsd$upper_lod_um)` µm) is the better guide to the fiber tail. Fiber slopes do not enter the headline, which uses all particles per river. See Section 4.2.1.2 for the literature comparison.
+The fiber slope ($a_\text{psd}$ = `r round(cpsd_fit_fiber$a_psd, 2)`, fitted on `r fiber_length_window[1]`–`r fiber_length_window[2]` µm) is shallower than the fragment slope (`r round(cpsd_fit_frag$a_psd, 2)`). Fibers use a higher floor than the other fits because fiber abundance per µm is nearly flat between 100 and about 200 µm: with 25 µm pixels, short fibers are under-detected and cannot be classified as fibers (aspect ratio ≥ 3 needs at least three pixels of length per pixel of width). On 100–500 µm the fiber slope would be `r round(tpl_mle(raw_particles_river$length_um[raw_particles_river$shape == 'fiber'], headline_length_window[1], headline_length_window[2])[['a_psd']], 2)`, a detection artifact rather than a size distribution (window sensitivity: `fiber_window_sensitivity()`, docs/provenance/main_text.qmd). The C-PSD fiber fit (`r round(cpsd_fit_fiber_cpsd$a_psd, 2)`, window `r round(cpsd_fit_fiber_cpsd$lower_lod_um)`–`r round(cpsd_fit_fiber_cpsd$upper_lod_um)` µm) is given for comparison. Fiber slopes do not enter the headline, which uses all particles per river. See Section 4.2.1.2 for the literature comparison.
 
 ```{r combined-cf}
 # combined_cf was already computed above (Section 5.1, via correct_and_bootstrap_eed());
@@ -1638,7 +1668,7 @@ alpha_combined_plot_river
 
 The output `MC_sim_df` is a long data frame with one row per toxicological endpoint per Monte Carlo replicate, with columns for the aligned dose (`particles_L_food_dilution`, `particles_L_ox_stress`), bioaccessibility group (`ingestible`, `translocatable`), and quality tier (`risk.13`, `bio_f`). It is then split by ERM and filtered to the relevant endpoints before SSD fitting in Section 7.4.
 
-```{r run-pssd-pipeline, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r run-pssd-pipeline, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 # run_pssd_pipeline() (sourced from R/mp_risk_utils.R) bundles MC_sim_align_parallel(),
 # the ERM-specific results_df filtering, erm_registry construction, and make_all_pSSDs()
 # into one step used identically across river/sediment/ocean.
@@ -1729,7 +1759,7 @@ attr(haz_pooled, "psd_key") <- "river:pooled"
 
 **Alignment rule.** Hazard thresholds are always aligned with the same power-law slopes and environment-specific particle parameters as the concentrations they are compared with. Because river exposures are rescaled with each river's own length slope (Section 5.1), each river also gets its own pSSD++ hazard. These are built from that river's length-slope draws (`alpha_by_river`, identical to the exposure draws), its own surface-area and volume/mass C-PSD fits (Section 4.2.5) and its own width:length ratios. HC5/HC10 are then re-derived per river. The pooled hazard above is used only with pooled-slope exposures.
 
-```{r river-aligned-hazards, cache=TRUE, cache.extra=list(n_boot, n_mc, slope_structural_sd, raw_data_cache_key)}
+```{r river-aligned-hazards, cache=TRUE, cache.extra=list(n_boot, n_mc, slope_structural_sd, risk_cache_key())}
 river_names <- sort(names(cpsd_fits_by_loc))
 river_hazards <- {
   stats::setNames(lapply(seq_along(river_names), function(i) {
@@ -1950,7 +1980,7 @@ mc2d_rq_density_plot
 
 Hoffman et al. (2026) show that vertical transport can make a sampled PSD deviate from a single power law, with apparent slopes differing from the underlying PSD by about two exponent units across a critical size. The following diagnostics are model-based sensitivities. They do not replace the production CF, but they show how much the Food Dilution and Tissue Translocation risk summaries move when the slope uncertainty is widened beyond OLS fit error and when surface/subsurface samples are analyzed separately.
 
-```{r hoffman-slope-uncertainty-sensitivity, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r hoffman-slope-uncertainty-sensitivity, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 summarize_mc2d_hc5 <- function(x) {
   x |>
     dplyr::filter(HCx == 5) |>
@@ -2004,7 +2034,7 @@ knitr::kable(
 
 The `structural_sd = 0` row isolates the corrected differential-slope convention with fit uncertainty only. Wider rows are assumptions motivated by Hoffman et al. (2026) and the RIVM (2025) precedent for deliberately broad slope priors; they are sampled in the MC2D outer uncertainty loop through the CF, not in the inner exposure-variability loop. This sensitivity uses the pooled slope on both sides. Following the alignment rule, the hazard (HC5) is re-derived at each structural SD from the same widened slope draws as the exposure, so the rows show the joint effect of slope uncertainty on exposure and hazard.
 
-```{r hoffman-depth-stratified-sensitivity, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r hoffman-depth-stratified-sensitivity, cache=TRUE, cache.extra=list(n_boot, risk_cache_key(), fit_cache_key)}
 depth_levels <- levels(monitoring$sample_depth_general)
 
 depth_shape_fits <- dplyr::bind_rows(lapply(depth_levels, function(depth_i) {
@@ -2013,7 +2043,7 @@ depth_shape_fits <- dplyr::bind_rows(lapply(depth_levels, function(depth_i) {
     if (shape_i != "all") dat_i <- dat_i |> dplyr::filter(shape == shape_i)
     vals <- dat_i |> dplyr::pull(length_um)
     fit_i <- fit_cpsd_segur_r(vals, bin_um = 5)
-    if (identical(slope_estimator, "tpl_mle")) fit_i <- as_headline_fit(fit_i, vals, headline_length_window)
+    if (identical(slope_estimator, "tpl_mle")) fit_i <- as_headline_fit(fit_i, vals, length_window_for(shape_i))
     tibble::tibble(
       sample_depth_general = depth_i,
       shape = shape_i,
@@ -2121,7 +2151,7 @@ Surface and subsurface strata are both large enough to fit slopes and bootstrap 
 
 With `slope_application = "river"` (the default), the headline river assessment (Sections 5-9) already rescales each river's samples with its own slope and divides by that river's own aligned hazard, so this section is the per-river view of the headline result. It runs the full workflow for each river independently: C-PSD fit, the identical differential-slope draws (`alpha_by_river`), correction factor, EED bootstrap, and Food Dilution/Tissue Translocation risk. Each river uses its own aligned hazard (`haz_by_river`, Section 7.5), never the pooled hazard, per the alignment rule.
 
-```{r river-stratified-risk, message=FALSE, warning=FALSE, cache=TRUE, cache.extra=list(n_boot, n_mc, raw_data_cache_key)}
+```{r river-stratified-risk, message=FALSE, warning=FALSE, cache=TRUE, cache.extra=list(n_boot, n_mc, risk_cache_key())}
 river_hc5_risk <- dplyr::bind_rows(lapply(locations, function(loc) {
   fit_i     <- cpsd_fits_by_loc[[loc]]
   seed_base <- 41000 + match(loc, locations) * 10
@@ -2332,7 +2362,7 @@ raw_particles_sed <- raw_particles_sed |>
 ```
 
 ### Particle length
-```{r cpsd-fits-sed-length, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r cpsd-fits-sed-length, cache=TRUE, cache.extra=fit_cache_key}
 cpsd_fits_sed_length <- fit_cpsd_by_shape(
   raw_particles_sed, value_col = "length_um",
   config = list(
@@ -2354,7 +2384,7 @@ cpsd_fit_sed_fiber_cpsd <- cpsd_fit_sed_fiber
 if (identical(slope_estimator, "tpl_mle")) {
   cpsd_fit_sed_all   <- as_headline_fit(cpsd_fit_sed_all, raw_particles_sed$length_um, headline_length_window)
   cpsd_fit_sed_frag  <- as_headline_fit(cpsd_fit_sed_frag, raw_particles_sed$length_um[raw_particles_sed$shape == "fragment"], headline_length_window)
-  cpsd_fit_sed_fiber <- as_headline_fit(cpsd_fit_sed_fiber, raw_particles_sed$length_um[raw_particles_sed$shape == "fiber"], headline_length_window)
+  cpsd_fit_sed_fiber <- as_headline_fit(cpsd_fit_sed_fiber, raw_particles_sed$length_um[raw_particles_sed$shape == "fiber"], fiber_length_window)
 }
 set.seed(8002)
 alpha_sed <- alpha_dist(
@@ -2387,7 +2417,7 @@ sed_length_cpsd_plot
 ```
 
 ### Particle surface area
-```{r cpsd-fits-sed-area, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r cpsd-fits-sed-area, cache=TRUE, cache.extra=fit_cache_key}
 cpsd_fits_sed_area <- fit_cpsd_by_shape(
   raw_particles_sed, value_col = "area_um2",
   config = list(
@@ -2402,7 +2432,7 @@ cpsd_fit_area_sed          <- cpsd_fits_sed_area$all
 ```
 
 ```{r headline-slopes-sed-area}
-alb_sed <- area_window_from_length(raw_particles_sed, headline_length_window)
+alb_sed <- area_window_from_length(raw_particles_sed, headline_length_windows)
 cpsd_fit_area_sed_cpsd <- cpsd_fit_area_sed
 if (identical(slope_estimator, "tpl_mle")) {
   cpsd_fit_area_sed_fragment <- as_headline_fit(cpsd_fit_area_sed_fragment, raw_particles_sed$area_um2[raw_particles_sed$shape == "fragment"], alb_sed$fragment)
@@ -2440,13 +2470,14 @@ fits rather than one flat `bin_um` with no LOD-bounds constraint.
 # r_med ratio, rather than an isotropic (L=W=H) assumption.
 r_med_frag_sed  <- ratio_tbl_sed$r_med[ratio_tbl_sed$shape == "fragment"]
 r_med_fiber_sed <- ratio_tbl_sed$r_med[ratio_tbl_sed$shape == "fiber"]
-vlb_sed <- volume_lod_bounds(cpsd_fit_sed_frag, cpsd_fit_sed_fiber, r_med_frag_sed, r_med_fiber_sed)
+vlb_sed <- volume_lod_bounds(cpsd_fit_sed_frag, cpsd_fit_sed_fiber, r_med_frag_sed, r_med_fiber_sed,
+                             all_length_window = headline_length_window)
 cat("Sediment fragment volume LOD: [", signif(vlb_sed$fragment[1], 2), ",", signif(vlb_sed$fragment[2], 2), "] µm³\n")
 cat("Sediment fiber    volume LOD: [", signif(vlb_sed$fiber[1],    2), ",", signif(vlb_sed$fiber[2],    2), "] µm³\n")
 cat("Sediment all      volume LOD: [", signif(vlb_sed$all[1],      2), ",", signif(vlb_sed$all[2],      2), "] µm³\n")
 ```
 
-```{r cpsd-fits-sed-volume, cache=TRUE, cache.extra=list(raw_data_cache_key, vlb_sed)}
+```{r cpsd-fits-sed-volume, cache=TRUE, cache.extra=list(fit_cache_key, vlb_sed)}
 cpsd_fits_sed_volume <- fit_cpsd_by_shape(
   raw_particles_sed, value_col = "V_um3",
   config = list(
@@ -2712,7 +2743,7 @@ alpha_combined_plot_sed
 ```
 
 #### Align Toxicity Data
-```{r align-tox-sed, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r align-tox-sed, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 # run_pssd_pipeline() (sourced from R/mp_risk_utils.R) bundles MC_sim_align_parallel(),
 # the ERM-specific results_df filtering, erm_registry construction, and make_all_pSSDs()
 # into one step used identically across river/sediment/ocean. Sediment is mass-based
@@ -2940,7 +2971,7 @@ cat("Ocean particles: n =", nrow(raw_particles_ocean),
 
 ### Particle length
 
-```{r cpsd-fits-ocean-length, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r cpsd-fits-ocean-length, cache=TRUE, cache.extra=fit_cache_key}
 cpsd_fits_ocean_length <- fit_cpsd_by_shape(
   raw_particles_ocean, value_col = "length_um",
   config = list(
@@ -2954,7 +2985,7 @@ cpsd_fit_ocean_fiber <- cpsd_fits_ocean_length$fiber
 cpsd_fit_ocean_all   <- cpsd_fits_ocean_length$all
 ```
 
-```{r cpsd-fits-ocean-by-location, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r cpsd-fits-ocean-by-location, cache=TRUE, cache.extra=fit_cache_key}
 # Ocean-water sample_location carries the same four river-mouth-adjacent
 # coastal site names as raw_particles_river (Carmel, Pajaro, Salinas, San
 # Lorenzo) -- ocean water was collected adjacent to each river's discharge,
@@ -3016,7 +3047,7 @@ cpsd_fits_ocean_by_loc_cpsd <- cpsd_fits_ocean_by_loc
 if (identical(slope_estimator, "tpl_mle")) {
   cpsd_fit_ocean_all   <- as_headline_fit(cpsd_fit_ocean_all, raw_particles_ocean$length_um, headline_length_window)
   cpsd_fit_ocean_frag  <- as_headline_fit(cpsd_fit_ocean_frag, raw_particles_ocean$length_um[raw_particles_ocean$shape == "fragment"], headline_length_window)
-  cpsd_fit_ocean_fiber <- as_headline_fit(cpsd_fit_ocean_fiber, raw_particles_ocean$length_um[raw_particles_ocean$shape == "fiber"], headline_length_window)
+  cpsd_fit_ocean_fiber <- as_headline_fit(cpsd_fit_ocean_fiber, raw_particles_ocean$length_um[raw_particles_ocean$shape == "fiber"], fiber_length_window)
   cpsd_fits_ocean_by_loc <- lapply(stats::setNames(names(cpsd_fits_ocean_by_loc), names(cpsd_fits_ocean_by_loc)), function(loc) {
     as_headline_fit(cpsd_fits_ocean_by_loc[[loc]], raw_particles_ocean$length_um[raw_particles_ocean$sample_location == loc], headline_length_window)
   })
@@ -3100,7 +3131,7 @@ ocean_length_cpsd_plot
 
 ### Particle surface area
 
-```{r cpsd-fits-ocean-area, cache=TRUE, cache.extra=raw_data_cache_key}
+```{r cpsd-fits-ocean-area, cache=TRUE, cache.extra=fit_cache_key}
 cpsd_fits_ocean_area <- fit_cpsd_by_shape(
   raw_particles_ocean, value_col = "area_um2",
   config = list(
@@ -3115,7 +3146,7 @@ cpsd_fit_area_ocean       <- cpsd_fits_ocean_area$all
 ```
 
 ```{r headline-slopes-ocean-area}
-alb_ocean <- area_window_from_length(raw_particles_ocean, headline_length_window)
+alb_ocean <- area_window_from_length(raw_particles_ocean, headline_length_windows)
 cpsd_fit_area_ocean_cpsd <- cpsd_fit_area_ocean
 if (identical(slope_estimator, "tpl_mle")) {
   cpsd_fit_area_ocean_frag  <- as_headline_fit(cpsd_fit_area_ocean_frag, raw_particles_ocean$area_um2[raw_particles_ocean$shape == "fragment"], alb_ocean$fragment)
@@ -3150,13 +3181,14 @@ is the more defensible choice here).
 ```{r ocean-volume-lod-bounds}
 r_med_frag_ocean  <- ratio_tbl_ocean$r_med[ratio_tbl_ocean$shape == "fragment"]
 r_med_fiber_ocean <- ratio_tbl_ocean$r_med[ratio_tbl_ocean$shape == "fiber"]
-vlb_ocean <- volume_lod_bounds(cpsd_fit_ocean_frag, cpsd_fit_ocean_fiber, r_med_frag_ocean, r_med_fiber_ocean)
+vlb_ocean <- volume_lod_bounds(cpsd_fit_ocean_frag, cpsd_fit_ocean_fiber, r_med_frag_ocean, r_med_fiber_ocean,
+                               all_length_window = headline_length_window)
 cat("Ocean fragment volume LOD: [", signif(vlb_ocean$fragment[1], 2), ",", signif(vlb_ocean$fragment[2], 2), "] µm³\n")
 cat("Ocean fiber    volume LOD (informational only — too few particles to use as a fit constraint): [",
     signif(vlb_ocean$fiber[1], 2), ",", signif(vlb_ocean$fiber[2], 2), "] µm³\n")
 ```
 
-```{r cpsd-fits-ocean-volume, cache=TRUE, cache.extra=list(raw_data_cache_key, vlb_ocean)}
+```{r cpsd-fits-ocean-volume, cache=TRUE, cache.extra=list(fit_cache_key, vlb_ocean)}
 # fragment and all use the same uniform vol_bin_um as river/sediment. fiber is the one
 # documented exception (see note above): with only 4 particles inside its physically-
 # derived window, no fixed window is viable, so it falls back to auto-detection
@@ -3378,25 +3410,30 @@ matrix_slopes_all_metrics <- dplyr::bind_rows(
   dplyr::mutate(
     metric = factor(metric, levels = c("Length (µm)", "Surface Area (µm²)", "Volume (µm³)")),
     group  = factor(group, levels = c(as.character(locations), "Sediment", "Ocean")),
-    matrix = factor(matrix, levels = c("River", "Sediment", "Ocean"))
+    matrix = factor(matrix, levels = c("River", "Sediment", "Ocean")),
+    # Plot and export the differential slope only (a = a_cpsd - 1); see AGENTS.md.
+    a_psd  = a_cpsd - 1,
+    se     = se_a_cpsd
   )
+utils::write.csv(dplyr::select(matrix_slopes_all_metrics, matrix, group, metric, a_psd, se),
+                 "data_output/manuscript_slopes_by_metric_v1.csv", row.names = FALSE, fileEncoding = "UTF-8")
 
 matrix_pal_slopes <- c("River" = "#0072B2", "Sediment" = "#E69F00", "Ocean" = "#009E73")
 
 cpsd_slopes_all_metrics_plot <- ggplot2::ggplot(matrix_slopes_all_metrics,
-    ggplot2::aes(x = group, y = a_cpsd, color = matrix)) +
+    ggplot2::aes(x = group, y = a_psd, color = matrix)) +
   ggplot2::geom_point(size = 4) +
   ggplot2::geom_errorbar(
-    ggplot2::aes(ymin = a_cpsd - se_a_cpsd, ymax = a_cpsd + se_a_cpsd),
+    ggplot2::aes(ymin = a_psd - 1.96 * se, ymax = a_psd + 1.96 * se),
     width = 0.2, linewidth = 0.8
   ) +
   ggplot2::facet_wrap(~ metric, nrow = 1) +
   ggplot2::scale_color_manual(values = matrix_pal_slopes, name = "Matrix") +
   ggplot2::labs(
     x        = "Location (river) / matrix (sediment, ocean)",
-    y        = expression(italic(a)[cpsd]),
-    title    = "Headline slope (as a_cpsd = a_psd + 1) by location/matrix and size metric",
-    subtitle = "Error bars = ±1 SE. River shown per location; sediment and ocean are pooled matrix-level fits."
+    y        = expression("Differential PSD slope, " * italic(a)),
+    title    = "Headline differential slope by location/matrix and size metric",
+    subtitle = "Error bars = 95% CI (±1.96 SE). River shown per location; sediment and ocean are pooled matrix-level fits."
   ) +
   ggplot2::theme_minimal(base_size = 20) +
   ggplot2::theme(
@@ -3737,6 +3774,9 @@ alpha_forest_df <- dplyr::bind_rows(
     ci_mult = dplyr::if_else(se_kind == "SE", 1.96, 1)
   )
 
+utils::write.csv(dplyr::mutate(alpha_forest_df, dplyr::across(where(is.factor), as.character)),
+                 "data_output/slope_literature_comparison_v1.csv", row.names = FALSE, fileEncoding = "UTF-8")
+
 matrix_pal_forest <- c(
   "Freshwater"            = "#0072B2",
   "Marine"                = "#009E73",
@@ -4022,7 +4062,7 @@ tryCatch(
 
 ### Align toxicity data
 
-```{r ocean-mc-sim, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r ocean-mc-sim, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 # run_pssd_pipeline() (sourced from R/mp_risk_utils.R) bundles MC_sim_align_parallel(),
 # the ERM-specific results_df filtering, erm_registry construction, and make_all_pSSDs()
 # into one step used identically across river/sediment/ocean.
@@ -4159,7 +4199,7 @@ rb_river_tt <- dplyr::filter(mc2d_summary, ERM == "Tissue Translocation", HCx ==
 rb_sed_fd   <- dplyr::filter(risk_summary_sed, ERM == "Food Dilution", HCx == 5)
 ```
 
-> **River and ocean water (the quantitative headline result).** At HC5, river water Food Dilution median RQ = `r round(rb_river_fd$RQ_p50_med, 2)` (P(RQ>1) = `r round(rb_river_fd$P_exceed_med*100,1)`%) and Tissue Translocation median RQ = `r round(rb_river_tt$RQ_p50_med, 3)` (P(RQ>1) = `r round(rb_river_tt$P_exceed_med*100,1)`%); ocean water Food Dilution median RQ = `r round(rs_ocean_food_hc5$RQ_p50_med, 2)` (P(RQ>1) = `r round(rs_ocean_food_hc5$P_exceed_med*100,1)`%) and Tissue Translocation median RQ = `r round(rs_ocean_tissue_hc5$RQ_p50_med, 3)` (P(RQ>1) = `r round(rs_ocean_tissue_hc5$P_exceed_med*100,1)`%). **A food-dilution threshold exceedance cannot be excluded, but it is method-conditional** (floor-sensitive and driven by which toxicity studies enter the food-dilution SSD, not by exposure extrapolation alone -- Section 12.5.1.3.1); **Tissue Translocation is below threshold at the median for both matrices.** The single-slope exposure correction (used above), a piecewise (dual-slope) bounding sensitivity, and an MLE/lognormal extrapolation-model comparison (Section 12.5.2) together bracket the sub-detection-limit extrapolation; all are quantified in the Sensitivity & structural uncertainty section below. **Sediment is excluded from this conclusion**: its exposure concentration is a per-liter water value with no dry-mass basis, not a genuine particles/kg-dry-weight measurement, and its nominal Food Dilution RQ (`r formatC(round(rb_sed_fd$RQ_p50), format = "d", big.mark = ",")`, P = `r round(rb_sed_fd$P_exceed*100)`%) fails a benthic-plausibility guard by roughly eleven orders of magnitude (Section 11). A fully quantified executive summary, including the RQ decomposition that separates the exposure/length-slope/area-slope/volume-slope contributions, follows in Key Findings below.
+> **River and ocean water (the quantitative headline result).** At HC5, river water Food Dilution median RQ = `r round(rb_river_fd$RQ_p50_med, 2)` (P(RQ>1) = `r round(rb_river_fd$P_exceed_med*100,1)`%) and Tissue Translocation median RQ = `r round(rb_river_tt$RQ_p50_med, 3)` (P(RQ>1) = `r round(rb_river_tt$P_exceed_med*100,1)`%); ocean water Food Dilution median RQ = `r round(rs_ocean_food_hc5$RQ_p50_med, 2)` (P(RQ>1) = `r round(rs_ocean_food_hc5$P_exceed_med*100,1)`%) and Tissue Translocation median RQ = `r round(rs_ocean_tissue_hc5$RQ_p50_med, 3)` (P(RQ>1) = `r round(rs_ocean_tissue_hc5$P_exceed_med*100,1)`%). **A food-dilution threshold exceedance cannot be excluded, but it is method-conditional** (floor-sensitive and driven by which toxicity studies enter the food-dilution SSD, not by exposure extrapolation alone -- Section 12.5.1.3.1); **Tissue Translocation is below threshold at the median for both matrices.** The single-slope exposure correction (used above) is the only extrapolation model used for headline values; the MLE/lognormal extrapolation-model comparison (Section 12.5.2) is a labelled sensitivity. The two-segment fit (Section 13.2) is an in-window diagnostic only and is not used to extrapolate (AGENTS.md). **Sediment is excluded from this conclusion**: its exposure concentration is a per-liter water value with no dry-mass basis, not a genuine particles/kg-dry-weight measurement, and its nominal Food Dilution RQ (`r formatC(round(rb_sed_fd$RQ_p50), format = "d", big.mark = ",")`, P = `r round(rb_sed_fd$P_exceed*100)`%) fails a benthic-plausibility guard by roughly eleven orders of magnitude (Section 11). A fully quantified executive summary, including the RQ decomposition that separates the exposure/length-slope/area-slope/volume-slope contributions, follows in Key Findings below.
 
 ---
 
@@ -4172,7 +4212,7 @@ param_values_legacy_sed    <- legacy_cumulative_av_params(param_values_sed,  "se
 param_values_legacy_ocean  <- legacy_cumulative_av_params(param_values_ocean,"marine",                cpsd_fit_volume_ocean, cpsd_fit_area_ocean)
 ```
 
-```{r spec1b-legacy-river-pipeline, include=FALSE, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r spec1b-legacy-river-pipeline, include=FALSE, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 set.seed(7004)
 param_matrix_legacy_river <- matrix_function(
   n = n_boot,
@@ -4204,7 +4244,7 @@ risk_draws_legacy_river  <- draw_rq_mc1d(haz_legacy_river, eed_boot_pooled$q50, 
 risk_summary_legacy_river <- summarize_rq(risk_draws_legacy_river)
 ```
 
-```{r spec1b-legacy-sed-pipeline, include=FALSE, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r spec1b-legacy-sed-pipeline, include=FALSE, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 set.seed(7005)
 param_matrix_legacy_sed <- matrix_function(
   n = n_boot,
@@ -4240,7 +4280,7 @@ risk_draws_legacy_sed  <- draw_rq_mc1d(haz_legacy_sed, eed_boot_sed$q50, n_risk 
 risk_summary_legacy_sed <- summarize_rq(risk_draws_legacy_sed)
 ```
 
-```{r spec1b-legacy-ocean-pipeline, include=FALSE, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r spec1b-legacy-ocean-pipeline, include=FALSE, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 set.seed(7006)
 param_matrix_legacy_ocean <- matrix_function(
   n = n_boot,
@@ -4326,7 +4366,7 @@ The piecewise fits are diagnostic only. A fit window that straddles the assumed 
 
 ### 13.2.1 Single-slope vs. two-segment fits with binned data (particle length only)
 
-Visualizes the two competing exposure-side models directly against the binned C-PSD data, using the same visual grammar as `plot_cpsd_multi()` (Section 4.2.1.1/Figure `river_length_cpsd_plot`): points outside the fitted LOD window shown at reduced opacity, dotted vertical lines marking the LOD window boundaries, and a 95% CI ribbon around each regression line. Restricted to particle length (the metric the piecewise bounding sensitivity, Section 13.3, actually uses); the analogous area/volume comparison is not produced, since the piecewise model is not fit for those metrics. Colors distinguish matrix (river/sediment/ocean); the two-segment panel's break point for each matrix (Section 13.2 table above) is visible directly as the bend in that matrix's line rather than marked separately, since the gap between the two fitted panels already makes the two-segment shape distinguishable from the single-slope one.
+Visualizes the two competing exposure-side models directly against the binned C-PSD data, using the same visual grammar as `plot_cpsd_multi()` (Section 4.2.1.1/Figure `river_length_cpsd_plot`): points outside the fitted LOD window shown at reduced opacity, dotted vertical lines marking the LOD window boundaries, and a 95% CI ribbon around each regression line. Restricted to particle length (the metric the exploratory two-segment comparison, Section 13.3, uses); the analogous area/volume comparison is not produced, since the piecewise model is not fit for those metrics. Colors distinguish matrix (river/sediment/ocean); the two-segment panel's break point for each matrix (Section 13.2 table above) is visible directly as the bend in that matrix's line rather than marked separately, since the gap between the two fitted panels already makes the two-segment shape distinguishable from the single-slope one.
 
 ```{r cpsd-single-vs-piecewise-plot, fig.width=13, fig.height=7}
 # Reuses the already-computed pooled "all"-shape length fits (no new fitting):
@@ -4388,7 +4428,7 @@ lod_bounds_ms <- dplyr::bind_rows(lapply(names(cpsd_length_fits_by_matrix), func
   tibble::tibble(Matrix = mat, xval = log10(c(fo$lower_lod_used_um, fo$upper_lod_um)))
 }))
 
-model_levels <- c("Single-slope (production)", "Two-segment (piecewise)")
+model_levels <- c("Single-slope (production)", "Two-segment (diagnostic only)")
 
 df_both_ms <- dplyr::bind_rows(
   dplyr::mutate(df_all_ms, Model = model_levels[1]),
@@ -4470,11 +4510,13 @@ ggsave(cpsd_single_vs_piecewise_plot, filename = "figures/cpsd_single_vs_piecewi
 cpsd_single_vs_piecewise_plot
 ```
 
-## 13.3 Piecewise (dual-slope) PSD as a bounding exposure case
+## 13.3 Two-segment PSD: exploratory comparison only (not used for extrapolation)
+
+> **Status (decision recorded in AGENTS.md).** The two-segment model is **not** used for any headline value, default, or manuscript extrapolation. Extrapolating a breakpoint model fitted inside 100–500 µm down to 1 µm has no precedent or physical justification in the literature, and the fitted breakpoint is not constrained outside the window. The comparison below is retained only to document the model-form question; its CF, EED and RQ values must not be quoted as results or as bounds.
 
 The production `correction_factor()` extrapolates a single fitted power-law slope from the measured LOD window down to the 1 um target floor. The two-segment diagnostic above (§13.2) shows the data themselves often prefer a shallower fine-size slope below a break point and a steeper coarse-size slope above it (river ΔAIC in the diagnostic table strongly favors the two-segment model; sediment likewise). Because the sub-floor extrapolation zone (1 um to the fitted LOD) can straddle or sit near that break — and because the fitted critical size `d_c` for river (~36 um) falls inside that 1-50 um extrapolation zone rather than inside the fit window itself — a single coarse slope may not be the right model to extrapolate through that zone. Independent evidence that single power laws mis-extrapolate to small, unmeasured sizes: in the St Louis Estuary, a single power law extrapolated to 1.3-12 particles/L for 5-5000 um while flow cytometry directly measured 600-1,600 particles/L in the same system ([Thomas et al. 2024](https://doi.org/10.1021/acs.est.3c10776)), and [Segur et al. (2026)](https://doi.org/10.21203/rs.3.rs-8524083/v1) find size-aligned 1-5000 um concentrations average ~600x higher than reported values based on single-slope extrapolation. Both are cited as **evidence that single-power-law extrapolation to small sizes is unreliable in general**, not as a validated correction for this dataset.
 
-`correction_factor_piecewise()` (`R/mp_risk_utils.R`, SPEC 2b) implements the two-segment alternative: it integrates dN/dL = k*L^a using the fine-segment differential slope over [1, break_um] and the coarse-segment differential slope over [break_um, 5000], with the coarse segment's density scaled so the two segments meet exactly (are continuous) at `break_um`. The piecewise cumulative slopes from the §13.2 diagnostic are converted to the differential convention (a_psd = a_cpsd - 1) internally via `slope_convention = "cumulative"`, consistent with the SPEC 1c guard. **This is a labeled bounding sensitivity, not a replacement for the single-slope production CF** — the production exposure pipeline (Sections 5-6, 9-10, 12) is unchanged. The 1 um-LOD_low sub-window is unconstrained by data in *both* the single-slope and piecewise case; the piecewise result quantifies structural (model-form) uncertainty in how that unconstrained sub-window is extrapolated, which is not captured by the Gaussian `slope_structural_sd` already added to the fit-uncertainty propagation.
+`correction_factor_piecewise()` (`R/mp_risk_utils.R`, SPEC 2b) implements the two-segment alternative: it integrates dN/dL = k*L^a using the fine-segment differential slope over [1, break_um] and the coarse-segment differential slope over [break_um, 5000], with the coarse segment's density scaled so the two segments meet exactly (are continuous) at `break_um`. The piecewise cumulative slopes from the §13.2 diagnostic are converted to the differential convention (a_psd = a_cpsd - 1) internally via `slope_convention = "cumulative"`, consistent with the SPEC 1c guard. **This is an exploratory comparison only: not a bound, not a sensitivity result and not a replacement for the single-slope production CF** — the production exposure pipeline (Sections 5-6, 9-10, 12) is unchanged. The 1 um-LOD_low sub-window is unconstrained by data in *both* the single-slope and piecewise case; the piecewise result quantifies structural (model-form) uncertainty in how that unconstrained sub-window is extrapolated, which is not captured by the Gaussian `slope_structural_sd` already added to the fit-uncertainty propagation.
 
 ```{r spec2b-piecewise-cf}
 piecewise_cf_row <- function(matrix_label, piecewise_row, L_meas_min, L_meas_max) {
@@ -4553,22 +4595,22 @@ cf_bounding_tbl <- dplyr::bind_rows(
 
 knitr::kable(
   cf_bounding_tbl, digits = 3,
-  caption = "SPEC 2b: single-slope (production) vs. piecewise (bounding sensitivity) correction factor and EED, by matrix"
+  caption = "SPEC 2b: single-slope (production) vs. two-segment (exploratory; not used for extrapolation) correction factor and EED, by matrix"
 )
 ```
 
 ```{r spec2b-cf-bounding-plot, fig.width=9, fig.height=5}
 cf_bounding_plot <- cf_bounding_tbl |>
-  dplyr::select(Matrix, `Single-slope (production)` = CF_single_slope_p50, `Piecewise (bounding)` = CF_piecewise) |>
+  dplyr::select(Matrix, `Single-slope (production)` = CF_single_slope_p50, !!TWO_SEGMENT_LABEL := CF_piecewise) |>
   tidyr::pivot_longer(-Matrix, names_to = "Case", values_to = "CF") |>
   ggplot2::ggplot(ggplot2::aes(x = Matrix, y = CF, color = Case, group = Case)) +
   ggplot2::geom_point(size = 3.5, position = ggplot2::position_dodge(width = 0.3)) +
   ggplot2::geom_line(ggplot2::aes(group = Matrix), color = "gray70", linewidth = 0.6) +
   ggplot2::scale_y_log10(labels = scales::label_number()) +
-  ggplot2::scale_color_manual(values = c("Single-slope (production)" = "#009E73", "Piecewise (bounding)" = "#D55E00"), name = NULL) +
+  ggplot2::scale_color_manual(values = stats::setNames(c("#009E73", "#D55E00"), c("Single-slope (production)", TWO_SEGMENT_LABEL)), name = NULL) +
   ggplot2::labs(
     x = NULL, y = "Correction factor (median) [log10 scale]",
-    title = "Single-slope (production) vs. piecewise (bounding) correction factor, by matrix"
+    title = "Single-slope (production) vs. two-segment (exploratory) correction factor, by matrix"
   ) +
   ggplot2::theme_minimal(base_size = 15) +
   ggplot2::theme(legend.position = "bottom", panel.border = ggplot2::element_rect(color = "gray80", fill = NA, linewidth = 0.4))
@@ -4580,11 +4622,11 @@ cf_bounding_plot
 ```{r spec2b-rq-bounding-table}
 rq_bounding_tbl <- dplyr::bind_rows(
   dplyr::mutate(risk_summary,                                     Matrix = "River water", Case = "Single-slope (production)"),
-  if (!is.null(risk_summary_piecewise_river)) dplyr::mutate(risk_summary_piecewise_river, Matrix = "River water", Case = "Piecewise (bounding)"),
+  if (!is.null(risk_summary_piecewise_river)) dplyr::mutate(risk_summary_piecewise_river, Matrix = "River water", Case = TWO_SEGMENT_LABEL),
   dplyr::mutate(risk_summary_sed,                                 Matrix = "Sediment",    Case = "Single-slope (production)"),
-  if (!is.null(risk_summary_piecewise_sed)) dplyr::mutate(risk_summary_piecewise_sed, Matrix = "Sediment",    Case = "Piecewise (bounding)"),
+  if (!is.null(risk_summary_piecewise_sed)) dplyr::mutate(risk_summary_piecewise_sed, Matrix = "Sediment",    Case = TWO_SEGMENT_LABEL),
   dplyr::mutate(risk_summary_ocean,                               Matrix = "Ocean water", Case = "Single-slope (production)"),
-  if (!is.null(risk_summary_piecewise_ocean)) dplyr::mutate(risk_summary_piecewise_ocean, Matrix = "Ocean water", Case = "Piecewise (bounding)")
+  if (!is.null(risk_summary_piecewise_ocean)) dplyr::mutate(risk_summary_piecewise_ocean, Matrix = "Ocean water", Case = TWO_SEGMENT_LABEL)
 ) |>
   dplyr::filter(ERM %in% c("Food Dilution", "Tissue Translocation"), HCx == 5) |>
   dplyr::select(Matrix, Case, ERM, RQ_p50, RQ_p95, P_exceed) |>
@@ -4608,9 +4650,9 @@ rq_ci_from_draws <- function(draws, matrix_label, case_label) {
 
 rq_bounding_ci <- dplyr::bind_rows(
   rq_ci_from_draws(risk_draws,                 "River water", "Single-slope (production)"),
-  rq_ci_from_draws(risk_draws_piecewise_river,  "River water", "Piecewise (bounding)"),
+  rq_ci_from_draws(risk_draws_piecewise_river,  "River water", TWO_SEGMENT_LABEL),
   rq_ci_from_draws(risk_draws_ocean,            "Ocean water", "Single-slope (production)"),
-  rq_ci_from_draws(risk_draws_piecewise_ocean,  "Ocean water", "Piecewise (bounding)")
+  rq_ci_from_draws(risk_draws_piecewise_ocean,  "Ocean water", TWO_SEGMENT_LABEL)
 )
 
 rq_bounding_tbl <- rq_bounding_tbl |> dplyr::left_join(rq_bounding_ci, by = c("Matrix", "Case", "ERM"))
@@ -4618,8 +4660,8 @@ rq_bounding_tbl <- rq_bounding_tbl |> dplyr::left_join(rq_bounding_ci, by = c("M
 knitr::kable(
   rq_bounding_tbl, digits = 3,
   caption = paste0(
-    "SPEC 2b: Food Dilution / Tissue Translocation HC5 RQ bounding range, single-slope (production) vs. piecewise ",
-    "(bounding sensitivity). RQ_p025/RQ_p975 = 95% CI (2.5th-97.5th percentile of the 1D risk draws); not available ",
+    "SPEC 2b: Food Dilution / Tissue Translocation HC5 RQ, single-slope (production) vs. two-segment ",
+    "(exploratory comparison; not used for extrapolation). RQ_p025/RQ_p975 = 95% CI (2.5th-97.5th percentile of the 1D risk draws); not available ",
     "for Sediment (illustrative only, no comparable raw-draws object retained)."
   )
 )
@@ -4640,10 +4682,10 @@ rq_bounding_plot <- rq_bounding_tbl |>
   ggplot2::geom_point(size = 3.5, position = rq_bounding_dodge) +
   ggplot2::scale_y_log10(labels = scales::label_number()) +
   ggplot2::scale_color_manual(values = ERM_PALETTE, name = "ERM") +
-  ggplot2::scale_shape_manual(values = c("Single-slope (production)" = 16, "Piecewise (bounding)" = 17), name = NULL) +
+  ggplot2::scale_shape_manual(values = stats::setNames(c(16, 17), c("Single-slope (production)", TWO_SEGMENT_LABEL)), name = NULL) +
   ggplot2::labs(
     x = NULL, y = "HC5 median RQ [log10 scale]",
-    title = "Food Dilution / Tissue Translocation HC5 RQ: single-slope vs. piecewise bounding sensitivity",
+    title = "Food Dilution / Tissue Translocation HC5 RQ: single-slope vs. two-segment (exploratory comparison)",
     subtitle = "Dashed line = RQ = 1. Bars = 95% CI (2.5th-97.5th percentile of the 1D risk draws). Sediment excluded (illustrative only, SPEC 1d; see Section 13.3 table for its non-comparable value)."
   ) +
   ggplot2::theme_minimal(base_size = 15) +
@@ -4653,7 +4695,7 @@ ggsave(rq_bounding_plot, filename = "figures/rq_bounding_plot.png", width = 11, 
 rq_bounding_plot
 ```
 
-**Bounding range interpretation.** The table above states, per matrix, the single-slope production RQ alongside the piecewise-sensitivity RQ; whichever is larger sets the upper bound of the sensitivity range and whichever is smaller sets the lower bound. Because the fine-size (sub-break) slope from the §13.2 diagnostic is shallower than the coarse-size slope for the matrices where the two-segment model is favored, the piecewise CF is expected to sit *below* the single-slope CF (less extrapolated mass assigned to the unconstrained 1 um-LOD_low zone) — i.e., the piecewise bound is expected to **narrow** the exposure (and therefore RQ) estimate relative to the single-slope production value, not widen it, for this dataset. This is stated as an expectation to be read against the rendered numbers above, not assumed; if a matrix's piecewise CF instead exceeds the single-slope CF, that reversal is itself informative about how sensitive the conclusion is to the extrapolation model and should be flagged rather than averaged away. Regardless of direction, the single-slope CF remains the production default per the guardrails in the corrective-revision spec; the piecewise result is reported here strictly as a labeled sensitivity bound. **Sediment caveat (SPEC 1d):** the Sediment column/row above is illustrative only, for the same reason noted in Section 13.1/11.3.0 — its exposure concentration is not a genuine particles/kg-dry-weight value.
+**Reading the exploratory table (not a bounding range).** The table above sets the single-slope production RQ beside the RQ obtained by extrapolating the two-segment fit. The two-segment values are not an upper or lower bound and are not quoted as results: the breakpoint is fitted inside 100–500 µm and nothing constrains it, or the fine-size slope, between 1 µm and the window. In this dataset the fine-size slope is shallower than the coarse-size slope, so the two-segment CF is not necessarily smaller than the pooled single-slope CF; the direction depends on the window and is itself a reason not to use the model for extrapolation. The single-slope CF is the production default (AGENTS.md). **Sediment caveat (SPEC 1d):** the Sediment rows are illustrative only, because its exposure concentration is not a genuine particles/kg-dry-weight value.
 
 ```{r rivm-benchmark-child, child = file.path(proj_root, "R", "rivm_benchmark.qmd")}
 ```
@@ -4694,7 +4736,7 @@ rq_comparison_all_matrices_plot
 ```
 
 
-```{r spec3b-decomp-length-alpha-legacy, include=FALSE, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r spec3b-decomp-length-alpha-legacy, include=FALSE, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 # (ii) Hazard-side length-slope alignment reverted to legacy (cumulative-as-
 # differential); a.v/a.sa/a.m and exposure stay at their corrected values.
 # Requires one additional pSSD rerun (river only, for compute budget).
@@ -4737,7 +4779,7 @@ risk_draws_legacy_alpha_river <- draw_rq_mc1d(haz_legacy_alpha_river, eed_boot_p
 risk_summary_legacy_alpha_river <- summarize_rq(risk_draws_legacy_alpha_river)
 ```
 
-```{r spec3c-decomp-asa-legacy, include=FALSE, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r spec3c-decomp-asa-legacy, include=FALSE, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 # (iv) Hazard surface-area-slope alignment ONLY reverted to legacy
 # (cumulative-as-differential); a.v/a.m, length alpha, and exposure all stay
 # at their corrected values. This isolates a.sa alone, separate from the
@@ -4818,7 +4860,7 @@ The production correction factor extrapolates the measured particle count down t
 
 At each floor, three things move together: (1) the exposure-side correction factor and EED are recomputed over `[L_tar_min, 5000]` µm; (2) the pSSD++ integration floor (`x1M_set` in `matrix_function()`, `x1D_set` in `run_pssd_pipeline()`) is set to the same `L_tar_min`; and (3) the Food Dilution toxicity records are filtered as above before the hazard alignment is re-derived. The `L_tar_min = 1` µm row reuses the already-computed production CF/EED/hazard objects rather than recomputing an identical result under a new seed (relocate-don't-recompute).
 
-```{r m12-floor-sensitivity, message=FALSE, warning=FALSE, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key, as.character(packageVersion("PSSDplusplus")))}
+```{r m12-floor-sensitivity, message=FALSE, warning=FALSE, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 m12_floors <- c(1, 2.5, 5, 7.5, 10, 20)
 
 m12_run_one_floor <- function(L_tar_min, matrix_label, monitoring_df, cpsd_fit, alpha_draws,
@@ -5306,7 +5348,7 @@ m2_run_one <- function(compartment, arm, L_tar_min, seed_exposure, seed_hazard, 
 }
 ```
 
-```{r m2-grid-run, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key, as.character(packageVersion("PSSDplusplus"))), message=FALSE, warning=FALSE}
+```{r m2-grid-run, cache=TRUE, cache.extra=list(n_boot, risk_cache_key()), message=FALSE, warning=FALSE}
 invisible(gc())   # long production sessions run close to the memory limit
 arm_a_haz_cache <- list(
   river = m2_compute_hazard(m2_get_cfg("river"), tox_fixed_river, TOX_FIXED_FLOOR, "m2_armA_haz_river", seed_hazard = 81011),
@@ -5986,7 +6028,7 @@ m13_bounding_word <- if (nrow(m13_river_fd_logn) == 1 && nrow(m13_ocean_fd_logn)
     paste0(
       "At least one matrix's Food Dilution RQ falls below 1 under the lognormal small-end model, so the exceedance is ",
       "not robust to this defensible small-end roll-off; read this alongside the sub-2.5 µm floor collapse (Section ",
-      "12.5.1) and the piecewise river Food Dilution RQ (Section 13.3) as convergent evidence that the food-dilution ",
+      "12.5.1) as evidence that the food-dilution ",
       "exceedance sits on the unconstrained sub-floor extrapolation zone."
     )
   }
@@ -6359,7 +6401,7 @@ This section restates the executive summary with the corrected numbers now that 
 
 **(c) Tissue Translocation shift after both the length-slope and surface-area-slope fixes (revised, SPEC 3c).** Reverting only the hazard-side length-slope alignment to its legacy cumulative-as-differential form, the river-water Tissue Translocation HC5 P(RQ>1) is `r round(tt_legacy$P_exceed*100,1)`%, versus `r round(tt_now$P_exceed*100,1)`% under the corrected alignment (Section 14.1). This is a material driver, but so is the surface-area slope: reverting `a.v`/`a.sa`/`a.m` together gives `r round(tt_legacy_av$P_exceed*100,1)`%, and isolating `a.sa` alone gives `r round(tt_legacy_asa$P_exceed*100,1)`% — both far from the `r round(tt_now$P_exceed*100,1)`% corrected value, because Tissue Translocation/oxidative-stress alignment is surface-area-weighted and therefore directly sensitive to the `a.sa` correction, unlike its (correctly) minimal sensitivity to the volume slope alone. A prior version of this narrative incorrectly called the volume/area effect on Tissue Translocation "essentially unchanged"; that claim is retracted here (Section 14.1 has the corrected attribution and the full one-at-a-time decomposition table, now covering both ERMs).
 
-**(d) Exposure as a single-slope-vs-piecewise bounding range (SPEC 2b).** The production single-slope correction factor and its piecewise (dual-slope) bounding alternative are compared per matrix in Section 13.3 (Tables: single-slope vs. piecewise CF/EED, and the resulting Food Dilution/Tissue Translocation HC5 RQ range). The single-slope CF remains the production default; the piecewise result is a labeled sensitivity bound quantifying structural (model-form) uncertainty in the unconstrained 1 µm-to-LOD sub-window, per the guardrails in the corrective-revision spec.
+**(d) Exposure model form.** The single-slope correction factor is the only extrapolation model used for headline and default values. The two-segment fit is an in-window diagnostic (Section 13.2); its exploratory CF/RQ comparison (Section 13.3) is not a bound and is not used for extrapolation (AGENTS.md). Structural slope uncertainty is carried by `slope_structural_sd` instead.
 
 **(e) Sediment pathway excluded from the headline conclusion (SPEC 1d).** The sediment (beach sand) risk characterization in Section 11 is retained in this report as a methods/illustrative demonstration only. Its exposure concentration is not a genuine particles/kg-dry-weight value (Section 11.3.0), its hazard-side dose_unit = "kg" pathway was traced and found unit-consistent on its own terms with no discrete conversion bug identified (Section 11.4.0), and its sediment-specific ERM alignment slopes were independently verified correct and ruled out as the cause (Section 11.2, SPEC 1d-iv). The resulting sediment Food Dilution HC5 fails a rendered plausibility guard anchored on Redondo-Hasselerharm et al. (2023) by roughly eleven orders of magnitude. Until a genuine dry-weight sediment concentration is available, no sediment RQ in this report should be treated as a risk finding.
 
@@ -6423,10 +6465,10 @@ n3_summary_m2 <- if (n3_have_m2 && is_production_budget) {
   )
 } else ""
 
+# The two-segment model is diagnostic only and is deliberately NOT quoted here (AGENTS.md).
 n3_summary_bracket <- paste0(
-  " The exceedance's magnitude is further bracketed by two exposure-model sensitivities: the two-segment (piecewise) ",
-  "fit (Section 13.2/13.3", if (!is.null(n3_piecewise_fd_river)) paste0(", river Food Dilution RQ ", round(n3_piecewise_fd_river$RQ_p50, 2)) else "",
-  ") and the MLE/lognormal small-end extrapolation model (Section 12.5.2), both reported in the sensitivity sections above."
+  " The exceedance's sensitivity to the extrapolation model is examined with the MLE/lognormal small-end model ",
+  "(Section 12.5.2), reported in the sensitivity sections above."
 )
 
 n3_summary_text <- paste0(n3_summary_core, n3_summary_m2, n3_summary_bracket)
@@ -6917,7 +6959,7 @@ This subsection implements `sediment_psd_shift_sensitivity()` (`R/mp_risk_utils.
 
 **What is *not* transplanted.** Thuy-Dung et al.'s *k*~frag~/shell-geometry fragmentation model is calibrated to polymer-coated-fertilizer prills with 7-year field data — a single, known-age, known-geometry polymer system — not the heterogeneous mixed-polymer sediment microplastics of unknown age sampled here. Rather than fit a kinetic rate that would not transfer to this dataset, the size-shift below is parameterized as an explicit, cited scenario grid: an added shift to the differential length/area/volume/mass slopes (`alpha`/`a.v`/`a.sa`/`a.m.sediment.freshwater`, positive-alpha convention — larger values are steeper/finer), applied identically across all four size metrics as a simplifying assumption (fragmentation is assumed to shift all size metrics proportionally).
 
-```{r sediment-psd-shift-sensitivity, cache=TRUE, cache.extra=list(n_boot, raw_data_cache_key)}
+```{r sediment-psd-shift-sensitivity, cache=TRUE, cache.extra=list(n_boot, risk_cache_key())}
 # 0 = no shift (baseline -- an internal consistency check against
 # Section 11.4's production sediment HC5, subject to Monte Carlo/parallel RNG
 # noise since no fixed seed is threaded through PSSDplusplus's parallel
@@ -7259,7 +7301,7 @@ si_depth_headline_a <- function(d, shp) {
   if (!identical(slope_estimator, "tpl_mle")) return(f$a_cpsd)
   sub <- raw_particles_river[raw_particles_river$sample_depth_general == d, ]
   vals <- if (shp == "all") sub$length_um else sub$length_um[sub$shape == shp]
-  as_headline_fit(f, vals, headline_length_window)$a_cpsd
+  as_headline_fit(f, vals, length_window_for(shp))$a_cpsd
 }
 depth_check <- dplyr::bind_rows(lapply(names(si_depth_fits), function(d)
   tibble::tibble(sample_depth_general = d, shape = names(si_depth_fits[[d]]),
@@ -7326,7 +7368,7 @@ si_alt_models <- dplyr::bind_rows(
       Matrix, Model = "Two-segment C-PSD (piecewise OLS)",
       `x_min or break (µm)` = piecewise_break_um,
       `n (tail or total)` = NA_integer_,
-      Parameters = sprintf("α_CPSD,low = %.2f; α_CPSD,high = %.2f", piecewise_low_a_cpsd, piecewise_high_a_cpsd),
+      Parameters = sprintf("a_low = %.2f; a_high = %.2f (differential; diagnostic only)", piecewise_low_a_cpsd - 1, piecewise_high_a_cpsd - 1),
       `Fit statistics` = sprintf("ΔAIC vs. single slope = %.1f", piecewise_delta_aic)
     )
 )
@@ -7498,7 +7540,7 @@ manuscript_table_index <- tibble::tribble(
   "T4_IndivSpecies_RCR",       "Table 4",  "Individual-species RCR vs community-HC5 RQ",
   "T5_FloorSensitivity",       "Table 5",  "Floor-sensitivity results (CF, EED, n species, HC5, RQ) at 1-20 um",
   "T6a_Decomposition",         "Table 6",  "Decomposition fold-contributions (exposure-CF, hazard-alignment, composition)",
-  "T6b_PiecewiseBounding",     "Table 6",  "Single-slope vs piecewise bounding RQ",
+  "T6b_PiecewiseBounding",     "Table 6",  "Single-slope vs two-segment RQ (exploratory; not used for extrapolation)",
   "S1_PolymerComposition",     "Table S1", "Polymer density-group composition",
   "S2_CPSD_Validation",        "Table S2", "C-PSD implementation validation vs Segur PSD_fit.py",
   "S3_SpeciesMembership_EC",   "Table S3", "SSD species membership and most-sensitive-species EC values",
@@ -7603,29 +7645,14 @@ build_cpsd_river_ocean_variant("Ocean",   "ocean")
 ## 17.2 Figure S1 / cpsd_slopes_all_metrics_plot (river, sediment, ocean)
 
 ```{r single-matrix-slopes-all-metrics, fig.width=9, fig.height=6}
+# SI figure (river): shared with docs/provenance/SI.qmd via plot_slopes_by_metric().
 build_slopes_metrics_variant <- function(mat) {
   dat <- dplyr::filter(matrix_slopes_all_metrics, matrix == mat)
-  p <- ggplot2::ggplot(dat, ggplot2::aes(x = group, y = a_cpsd, color = matrix)) +
-    ggplot2::geom_point(size = 4) +
-    ggplot2::geom_errorbar(
-      ggplot2::aes(ymin = a_cpsd - se_a_cpsd, ymax = a_cpsd + se_a_cpsd), width = 0.2, linewidth = 0.8
-    ) +
-    ggplot2::facet_wrap(~ metric, nrow = 1) +
-    ggplot2::scale_color_manual(values = matrix_pal_slopes, guide = "none") +
-    ggplot2::labs(
-      x = if (mat == "River") "River location" else NULL,
-      y = expression(italic(a)[cpsd]),
-      title    = paste0("Headline slope by size metric — ", mat, " only"),
-      subtitle = "Error bars = ±1 SE."
-    ) +
-    ggplot2::theme_minimal(base_size = 20) +
-    ggplot2::theme(
-      panel.border = ggplot2::element_rect(color = "gray85", fill = NA, linewidth = 0.4),
-      strip.text   = ggplot2::element_text(face = "bold"),
-      axis.text.x  = ggplot2::element_text(angle = 45, hjust = 1)
-    )
+  p <- plot_slopes_by_metric(dat) +
+    ggplot2::labs(title = paste0("Headline differential slope by size metric — ", mat, " only"),
+                  subtitle = "Error bars = 95% CI (±1.96 SE).")
   ggsave(p, filename = paste0("figures/cpsd_slopes_all_metrics_plot_", tolower(mat), ".png"),
-         width = 9, height = 6, dpi = 300)
+         width = 9, height = 4.5, dpi = 300)
   p
 }
 invisible(lapply(c("River", "Sediment", "Ocean"), build_slopes_metrics_variant))
@@ -7707,7 +7734,7 @@ build_rq_bounding_variant <- function(mat) {
     ggplot2::geom_point(size = 3.5, position = ggplot2::position_dodge(width = 0.4)) +
     ggplot2::scale_y_log10(labels = scales::label_number()) +
     ggplot2::scale_color_manual(values = ERM_PALETTE, name = "ERM") +
-    ggplot2::scale_shape_manual(values = c("Single-slope (production)" = 16, "Piecewise (bounding)" = 17), guide = "none") +
+    ggplot2::scale_shape_manual(values = stats::setNames(c(16, 17), c("Single-slope (production)", TWO_SEGMENT_LABEL)), guide = "none") +
     ggplot2::labs(
       x = NULL, y = "HC5 median RQ [log10 scale]",
       title    = paste0("Food Dilution / Tissue Translocation HC5 RQ — ", mat, " only"),
@@ -7728,15 +7755,15 @@ invisible(lapply(c("River water", "Ocean water"), build_rq_bounding_variant))
 build_cf_bounding_variant <- function(mat) {
   dat <- cf_bounding_tbl |>
     dplyr::filter(Matrix == mat) |>
-    dplyr::select(Matrix, `Single-slope (production)` = CF_single_slope_p50, `Piecewise (bounding)` = CF_piecewise) |>
+    dplyr::select(Matrix, `Single-slope (production)` = CF_single_slope_p50, !!TWO_SEGMENT_LABEL := CF_piecewise) |>
     tidyr::pivot_longer(-Matrix, names_to = "Case", values_to = "CF") |>
-    dplyr::mutate(Case = factor(Case, levels = c("Single-slope (production)", "Piecewise (bounding)")))
+    dplyr::mutate(Case = factor(Case, levels = c("Single-slope (production)", TWO_SEGMENT_LABEL)))
 
   p <- ggplot2::ggplot(dat, ggplot2::aes(x = Case, y = CF, color = Case)) +
     ggplot2::geom_line(ggplot2::aes(group = Matrix), color = "gray70", linewidth = 0.6) +
     ggplot2::geom_point(size = 4) +
     ggplot2::scale_y_log10(labels = scales::label_number()) +
-    ggplot2::scale_color_manual(values = c("Single-slope (production)" = "#009E73", "Piecewise (bounding)" = "#D55E00"), guide = "none") +
+    ggplot2::scale_color_manual(values = stats::setNames(c("#009E73", "#D55E00"), c("Single-slope (production)", TWO_SEGMENT_LABEL)), guide = "none") +
     ggplot2::labs(
       x = NULL, y = "Correction factor (median) [log10 scale]",
       title = paste0("Single-slope vs. piecewise correction factor — ", mat, " only")
@@ -7898,7 +7925,10 @@ build_alpha_forest_variant <- function(mat, mat_label) {
          width = 10, height = 6, dpi = 300)
   p
 }
-build_alpha_forest_variant("Freshwater", "river")
+# River variant is the SI figure: one row per river/estimate (shared with docs/provenance/SI.qmd).
+alpha_comparison_plot_river <- plot_slope_literature(slope_literature_rows(alpha_forest_df))
+ggsave(alpha_comparison_plot_river, filename = "figures/alpha_comparison_plot_river.png", width = 8, height = 5, dpi = 300)
+alpha_comparison_plot_river
 build_alpha_forest_variant("Marine",     "ocean")
 ```
 
@@ -7929,6 +7959,7 @@ psd_params <- list(
   meta = list(run_budget = run_budget, n_boot = n_boot, n_mc = n_mc, slope_application = slope_application,
               slope_structural_sd = slope_structural_sd, monitoring_file = basename(monitoring_file),
               slope_estimator = slope_estimator, headline_length_window_um = headline_length_window,
+              fiber_length_window_um = fiber_length_window,
               pssdplusplus_version = as.character(packageVersion("PSSDplusplus")),
               rendered = format(Sys.time(), "%Y-%m-%d %H:%M %Z")),
   monitoring = as.list(river_conc_summary),
@@ -7943,10 +7974,12 @@ psd_params <- list(
   ocean_heterogeneity = if (!is.null(ocean_slope_heterogeneity)) ocean_slope_heterogeneity[c("Q", "df", "p_value", "i2", "weighted_mean")] else NULL,
   by_river = lapply(cpsd_fits_by_loc, fit_row),
   heterogeneity = river_slope_heterogeneity[c("Q", "df", "p_value", "i2", "weighted_mean")],
-  two_segment = list(breakpoint_um = pw_row$piecewise_break_um,
-                     a_fine_cum = pw_row$piecewise_low_a_cpsd, a_coarse_cum = pw_row$piecewise_high_a_cpsd,
-                     a_fine_diff = pw_row$piecewise_low_a_cpsd - 1, a_coarse_diff = pw_row$piecewise_high_a_cpsd - 1,
-                     dAIC = pw_row$piecewise_delta_aic),
+  # Two-segment: in-window diagnostic only. No two-segment CF or extrapolated
+  # concentration is exported, so none can reach the manuscript (AGENTS.md).
+  two_segment_diagnostic = list(role = "in-window model-form diagnostic only; never used for headline values or extrapolation",
+                                breakpoint_um = pw_row$piecewise_break_um,
+                                a_fine_diff = pw_row$piecewise_low_a_cpsd - 1, a_coarse_diff = pw_row$piecewise_high_a_cpsd - 1,
+                                dAIC = pw_row$piecewise_delta_aic),
   # Rescaling on the resolved basis: concentrations restricted to each C-PSD
   # window (Section 4.2.2), CF from that same window to 1-5000 um.
   rescaling = list(
@@ -7967,10 +8000,8 @@ psd_params <- list(
     CF_by_river = lapply(combined_cf_by_river, function(x) stats::quantile(x, c(0.05, 0.5, 0.95), names = FALSE)),
     CF_pooled = stats::quantile(combined_cf_pooled, c(0.05, 0.5, 0.95), names = FALSE),
     CF_pooled_window = c(L_meas_min_use, L_meas_max_use),
-    CF_two = pw_river$cf_piecewise,
     C_W1_river = qsum(C_sample_median$C_corr_med),
-    C_W1_pooled = qsum(C_sample_median_pooled$C_corr_med),
-    C_W1_two = qsum(monitoring_pooled_scope$C_measured_pL * pw_river$cf_piecewise)),
+    C_W1_pooled = qsum(C_sample_median_pooled$C_corr_med)),
   risk_headline = list(food_dilution_HC5 = rs_row(risk_summary, "Food Dilution"),
                        tissue_translocation_HC5 = rs_row(risk_summary, "Tissue Translocation")),
   risk_by_river = if (!is.null(risk_summary_by_river)) lapply(split(risk_summary_by_river, risk_summary_by_river$river), function(x)
@@ -7979,9 +8010,6 @@ psd_params <- list(
                            tissue_translocation_HC5 = rs_row(risk_summary_pooled, "Tissue Translocation")),
   eed_river_q50_median_L = stats::median(eed_boot$q50)
 )
-# Pooled single-slope W1 over pooled two-segment W1 (same anchor and slope source;
-# Part C fix -- previously divided the river-specific W1 by the pooled two-segment W1).
-psd_params$rescaling$ratio_W1_pooled_over_two <- psd_params$rescaling$C_W1_pooled$median_L / psd_params$rescaling$C_W1_two$median_L
 psd_params$particle_qc <- list(
   rule = "acc_analy_conf == 'confident' & bad_spectra == FALSE (bad_spectra TRUE <=> max_cor_val <= 0.66)",
   polarity_fixed = "2026-10-15 (previously kept bad_spectra == TRUE)",

@@ -401,3 +401,13 @@ Pooled shapes stay the headline, following Koelmans 2020/2023, Kooi 2021 and RIV
 **Sediment consequence.** With records lacking a mouth size or body length excluded, the sediment Tier 3–4 Food Dilution set has only 3 species: *Chironomus tepperi* drops out, having previously been treated as able to ingest 5 mm particles. No sediment Food Dilution SSD can be fitted. `build_haz_df()` now returns NA thresholds with a warning for an ERM that could not be fitted, `plot_ecdf_overlap()` skips NA hazards, and the sediment text states that no Food Dilution HC5 could be derived. Sediment was already excluded from the headline, and sediment Tissue Translocation (7 species) is unaffected.
 
 **C1 snapshot rebaselined again (2026-10-17).** The 0.3.5 production baseline is archived as `data_output/c1_number_snapshot_pre_2026-10-17_pssd036.json`. The numbers change on purpose because every hazard is recomputed under PSSDplusplus 0.3.6 (missing mouth sizes excluded; mouth-model uncertainty propagated).
+
+## 2026-10-22 — PSSDplusplus 0.4.0 (ToMEx 2.0 v2.0.1), fiber fit window, cache keys
+
+**C1 snapshot rebaselined (2026-10-22).** The 0.3.6 production baseline is archived as `data_output/c1_number_snapshot_pre_2026-10-22_pssd040.json`; the failing comparison is kept as `data_output/c1_guardrail_diagnostic_2026-10-22_pssd040.txt`. Exactly 18 tracked values changed, all intended:
+- 16 hazard/risk values (river and ocean 1D and MC2D RQ summaries, structural-SD sensitivity), because every hazard is recomputed under PSSDplusplus 0.4.0 (local build; bundled ToMEx 2.0 v2.0.1): reported mouth sizes restored, mouth sizes predicted from body length for records without one (re-admitting e.g. *Moina macrocopa* and *Hyalella azteca* to the freshwater Food Dilution SSD), in vitro records excluded.
+- 2 values in the fiber row of the slope table (a_psd −0.95 → −1.99; lower limit 100 → 200 µm): fiber-only fits now use a 200–500 µm window (user decision; fibers below ~200 µm are under-detected and under-classified at 25 µm pixels). All-shapes and fragment fits, every correction factor and every EED are unchanged within 1e-8.
+
+**Cache keys split.** `raw_data_cache_key` is replaced by `fit_cache_key` (fit chunks) and `risk_cache_key()` (hazard/exposure/risk chunks; fingerprints the in-memory slopes, installed PSSDplusplus files and `R/mp_risk_utils.R`). See AGENTS.md.
+
+**Two-segment model** demoted to an in-window diagnostic; no two-segment CF or concentration is exported (AGENTS.md).

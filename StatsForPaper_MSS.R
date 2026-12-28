@@ -619,6 +619,11 @@ View(polymer_difference_table)
 
 #Stats for Fig.6----
 ### PSD extrapolation: 50–500 µm -> 1–5000 µm ----
+# SUPERSEDED (2026-10-21): this section hard-codes the legacy C-PSD slope
+# (-1.920 cumulative, -2.920 differential). The manuscript's slopes, correction
+# factors and 1-5000 um concentrations now come from
+# R/probabilistic_risk_characterization.qmd (data_output/psd_rescaling_params.json);
+# see docs/provenance/main_text.qmd and AGENTS.md. Kept for the record only.
 
 # Empirically measured concentration in the
 # operational 50–500 µm size fraction

@@ -1,0 +1,60 @@
+# AGENTS.md — rules for working in this repository
+
+Read this before changing code, figures or manuscript text. README.md describes the science and how to run the pipeline; this file records decisions and conventions that are easy to break.
+
+## Repository map
+
+| What | Where |
+|---|---|
+| Analysis report (single source of every PSD, rescaling and risk number) | `R/probabilistic_risk_characterization.qmd` (8,000 lines; heavy chunks cached) |
+| Dutch (RIVM) benchmark, child of the report | `R/rivm_benchmark.qmd`, logic in `R/rivm_utils.R` |
+| Core functions (fits, correction factors, alignment) | `R/mp_risk_utils.R` |
+| Manuscript figures shared by report and provenance docs | `R/manuscript_figures.R` |
+| Provenance helpers | `R/provenance_utils.R` |
+| Manuscript provenance (Savoca et al.) | `docs/provenance/main_text.qmd`, `docs/provenance/SI.qmd` |
+| Manuscript figure files to paste into Word | `figures/manuscript/main/`, `figures/manuscript/si/` (+ `MANIFEST.csv`) |
+| Numbers exported for the manuscript | `data_output/psd_rescaling_params.json` (report Appendix M), `data_output/rivm_benchmark_*_v1.csv`, `data_output/manuscript_slopes_by_metric_v1.csv`, `data_output/slope_literature_comparison_v1.csv` |
+| Word drafts (edited by people, not by code) | `docs/Savoca et al._*.docx` |
+| Co-author scripts (Figs 1–5, ANOVA, polymer stats, flux, large particles) | `*_MSS.R` in the repo root (not part of the pipeline) |
+| Risk-paper draft (separate manuscript) | `docs/Manuscript.qmd` |
+| Tests | `tests/testthat/` |
+
+## Manuscript provenance workflow (mandatory)
+
+1. Change the pipeline, then render it: `quarto render R/probabilistic_risk_characterization.qmd` (add `-P budget:quick` while iterating; publication numbers need the default production budget).
+2. Render the provenance documents: `quarto render docs/provenance/main_text.qmd` and `quarto render docs/provenance/SI.qmd`.
+3. Each provenance document lists its input files with md5 hashes, writes every pipeline-produced figure to `figures/manuscript/{main,si}/`, and compares every number it can recompute with the current Word text. Rows marked **UPDATE** or **REMOVE** are the sentences to change in the docx; paste figures from `figures/manuscript/`.
+4. When the docx text is edited, update the `draft =` snapshots in the provenance `.qmd` so the comparison stays meaningful.
+
+Rules:
+- **Never hand-type a number into manuscript text, a caption or a figure.** Compute it from a pipeline export. If a number is not exported, add it to the export (report Appendix M or the benchmark CSVs), not to the provenance document.
+- **One function per figure.** A manuscript figure is drawn by one function (in `R/manuscript_figures.R` or `R/rivm_utils.R`) called by both the report and the provenance document. Do not copy plotting code.
+- **Every figure ships with its data** (`*_data.csv` beside the PNG, or a named CSV in `data_output/`).
+- **Do not edit the Word drafts with scripts.** The drafts are edited by people in Word (they change daily). `tools/rivm_docx/` is an archived one-time tracked-change script for the 2026-10 drafts; it matches old sentences and cannot be rerun on current drafts.
+- Items produced outside the pipeline (Figs 1–5, ANOVA, polymer statistics, flux, 500–5000 µm counts) are listed in the provenance documents with their producing script. Move them into code that writes to `data_output/` before treating them as reproducible.
+
+## Scientific decisions (do not reverse without the PI)
+
+- **Slope convention: report only the differential slope a** (dN/dL ∝ L^a). The cumulative value a′ = a + 1 (`a_cpsd`, `a_cum`) is an internal C-PSD quantity: never plot it, label an axis with it, or quote it in manuscript text. Mixing them caused real confusion (fragment slope given as −1.999 and −3.00 in one paragraph; an SI figure offset by +1 from the main text). JSON fields `a_cum*` exist only for back-compatibility.
+- **Headline slope estimator:** doubly truncated power-law maximum likelihood on individual particle lengths in a fixed window set from detection (`tpl_mle()`, `as_headline_fit()`): 100–500 µm for all shapes and fragments, 200–500 µm for fibers. C-PSD (Segur et al. 2026) is a comparison/sensitivity only.
+- **Two-segment (piecewise) PSD is never headline, default or used for extrapolation.** There is no literature precedent or physical justification for extrapolating a breakpoint fitted inside 100–500 µm down to 1 µm. The two-segment fit may be shown only as an in-window model-form diagnostic (breakpoint, segment slopes, ΔAIC). The report's Section 13.3 exploratory CF/RQ comparison is labelled `TWO_SEGMENT_LABEL` and must not be quoted as a result or a bound; no two-segment CF or concentration is exported to `psd_rescaling_params.json` (`two_segment_diagnostic` holds the diagnostic only).
+- **Exposure-hazard alignment** (see README): every RQ pairs an exposure with a hazard derived from the same slopes and particle parameters; river-specific hazards by default.
+- **Fiber fit window is 200–500 µm** (`fiber_length_window`, decided 2026-10-21). With 25 µm pixels, short fibers are under-detected and under-classified (aspect ratio ≥ 3 needs ≥ 3 pixels of length per pixel of width), so fiber abundance is flat over 100–200 µm and a 100 µm floor gives a detection artifact (a ≈ −0.95 vs −1.99 on 200–500 µm; `fiber_window_sensitivity()`). Fiber-only fits (length, area, volume; all matrices) use `length_window_for("fiber")`. All-shapes and fragment fits keep 100–500 µm, and the all-shapes area/volume windows are anchored to that window (`area_window_from_length()` with a per-shape list; `volume_lod_bounds(..., all_length_window =)`), so headline exposure and hazard do not depend on the fiber floor. Fiber slopes are not used for rescaling or alignment.
+- **µFTIR objective:** 4× objective, 25 µm pixel; reliable detection from 100 µm; do not apply the Wang et al. (2026) ×33 factor on top of the power-law correction (double counting).
+
+## Naming and labelling conventions
+
+- **Size ranges, not codes.** `W1` (1–5000 µm) and `W2` (50–500 µm) survive only as internal data keys (the `window` column and keys such as `dutch_Meuse_published_W2`). Never show them to a reader: write "rescaled to 50–500 µm" / "extrapolated to 1–5000 µm". Use `rivm_windows()$window_label` for labels.
+- **µFTIR, not FTIR.** All FTIR data in the comparisons (this study; Mintenig et al. 2020, 2025) are FPA µFTIR imaging. RIVM's input files say "FTIR"; the raw value is kept for joins, and `rivm_technique_label()`, `rivm_display_group()` and `rivm_display_facet()` relabel for display.
+- Uncertainty bars are 95% intervals (±1.96 SE) unless a source reports only an SD, which is then labelled "±1 SD". Say which in the caption.
+- Power-law fits are shown on the differential (bin-normalised dN/dL) scale, where they are straight lines; dotted verticals mark the fit window; points outside the window are faded. Cumulative-count plots of a truncated fit are curved and confuse readers.
+
+## Technical lessons
+
+- **Caching (two keys).** The report caches its slow chunks with knitr. Fit chunks use `fit_cache_key` (data hashes, QC rule, estimator, windows, fitting code); a PSSDplusplus update does not refit. Hazard, exposure and risk chunks use `risk_cache_key()`, evaluated when the chunk runs: it fingerprints the fitted slopes in memory at that point (fiber-only fits excluded, since nothing downstream uses them), the input data, the global exposure settings, the installed PSSDplusplus files (so a local rebuild without a version bump still invalidates) and every function in `R/mp_risk_utils.R` (comments ignored). A chunk that fits internally and runs hazards uses both. **Every new cached chunk must use one of these keys** (`cache.extra = list(n_boot, risk_cache_key())` or `cache.extra = fit_cache_key`); add any new global setting it reads to `risk_cache_key()`. The uncached RQ chunks (`draw_rq_aligned()`, `mc2d_risk()`) rerun on every render, which takes minutes. Never delete `R/probabilistic_risk_characterization_cache/` casually (about 1.5 GB; a cold production render takes hours).
+- `rivm_benchmark.qmd` can render standalone; it lazy-loads fits from the report's cache (`rivm_bootstrap_pipeline_objects()`).
+- Parse-check edits without rendering: `knitr::purl()` the qmd and `parse()` the result.
+- `R/rivm_utils.R` and the report use CRLF on Windows; Python edits that round-trip through text mode convert to LF (git normalises it, but keep it in mind for diffs).
+- `StatsForPaper_MSS.R` "Stats for Fig. 6" hard-codes a legacy C-PSD slope (−2.92) and is superseded by the pipeline; do not use its numbers.
+- The Part_dets summary contains a duplicated sample id (`SRR20240205SS_2` → `SRR20240205SS`); recode before summing per sample (57 samples, 3,777 particles).
+- **One concentration basis.** The data owner's per-sample summary counts match QC-passed particle records only above about 100 µm in length (all records 1.9× the summary; ≥ 100 µm about 1.0×), so the summary is effectively a ≥ 100 µm concentration, not a 50–500 µm one. Every extrapolated concentration of ours (headline and Dutch benchmark) rescales the QC-passed concentration in the 100–500 µm window (`monitoring$C_measured_pL`) from that window. Never rescale the summary concentration from 50 µm (it understates 1–5000 µm values by about 2.6×). Geometry-identical particle records are distinct particles (pixel quantization), not duplicates.

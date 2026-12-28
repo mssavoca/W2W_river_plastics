@@ -1,5 +1,7 @@
 # Tracked-change edits for the Savoca et al. drafts (Dutch-river benchmark)
 
+> **Archived (2026-10-21).** These scripts were a one-time tracked-change pass on the October 2026 drafts. They match sentences that no longer exist and read JSON fields (`two_segment`, `CF_two`, `C_W1_two`) that the pipeline no longer exports, so they cannot be rerun. Manuscript numbers and figures are now traced by `docs/provenance/main_text.qmd` and `docs/provenance/SI.qmd`; drafts are edited in Word. See AGENTS.md.
+
 These scripts insert the RIVM benchmark text, figures, table and references into the Word drafts in `docs/` as tracked changes (author "Claude"). Every number is read from the CSVs written by `R/rivm_benchmark.qmd` (`data_output/rivm_benchmark_*_v1.csv`). Interpretive wording, such as "overlapped" or "exceeded our upper quartile", is guarded by assertions on those CSVs.
 
 ```bash

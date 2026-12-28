@@ -1,0 +1,16 @@
+"source","row","a_psd","lo","hi","interval"
+"This study (µFTIR)","Carmel",-2.15926184157195,-2.30671364771714,-2.01181003542676,"95% CI (±1.96 SE)"
+"This study (µFTIR)","Pajaro",-2.5849821051695,-2.72633453804513,-2.44362967229387,"95% CI (±1.96 SE)"
+"This study (µFTIR)","Salinas",-2.25807118666116,-2.4569440109398,-2.05919836238252,"95% CI (±1.96 SE)"
+"This study (µFTIR)","San Lorenzo",-2.48617607017689,-2.64082598739124,-2.33152615296254,"95% CI (±1.96 SE)"
+"This study (µFTIR)","All rivers, all shapes",-2.39382541008611,-2.4720154673654,-2.31563535280682,"95% CI (±1.96 SE)"
+"This study (µFTIR)","All rivers, fragments",-2.99883119908339,-3.09901268495927,-2.89864971320751,"95% CI (±1.96 SE)"
+"This study (µFTIR)","All rivers, fibers",-1.98508863001632,-2.29956711943924,-1.6706101405934,"95% CI (±1.96 SE)"
+"Wang et al. 2026
+(µFTIR, Rhine/Meuse)","Combined",-3.65,-3.86,-3.44,"±1 SD (as reported)"
+"Wang et al. 2026
+(µFTIR, Rhine/Meuse)","Lobith (Rhine)",-3.89,-4.25,-3.53,"±1 SD (as reported)"
+"Wang et al. 2026
+(µFTIR, Rhine/Meuse)","Eijsden (Meuse)",-3.19,-3.77,-2.61,"±1 SD (as reported)"
+"Kooi et al. 2021
+(freshwater default)","Freshwater default",-2.64,-2.6596,-2.6204,"95% CI (±1.96 SE)"

@@ -316,31 +316,29 @@ volume_particle <- function(shape, length_um, width_um, height_um) {
 #' small/elongated samples. The "all" (pooled shapes) window is the union of
 #' the fragment and fiber windows, so the fit range used for the pooled volume
 #' fit stays consistent with what's actually reliably measured for each shape.
+#' When the shapes have different length windows (fibers use a higher floor,
+#' AGENTS.md), pass `all_length_window` so the pooled window is the union of
+#' both shapes evaluated at the all-shapes length window instead.
 #'
 #' @param cpsd_fit_frag,cpsd_fit_fiber fit_cpsd_segur_r() outputs for length,
 #'   by shape (uses $lower_lod_um / $upper_lod_um).
 #' @param r_med_frag,r_med_fiber Median W/L ratio for each shape (e.g. the
 #'   `r_med` column of the ratio_tbl computed alongside particle volume).
+#' @param all_length_window Optional all-shapes length window c(lower, upper), µm.
 #' @return Named list of length-2 numeric vectors c(lower, upper), in µm³:
 #'   fragment, fiber, all (union of fragment/fiber ranges).
-volume_lod_bounds <- function(cpsd_fit_frag, cpsd_fit_fiber, r_med_frag, r_med_fiber) {
-  frag_bounds <- c(
-    volume_particle("fragment",
-      cpsd_fit_frag$lower_lod_um, r_med_frag * cpsd_fit_frag$lower_lod_um, r_med_frag^2 * cpsd_fit_frag$lower_lod_um),
-    volume_particle("fragment",
-      cpsd_fit_frag$upper_lod_um, r_med_frag * cpsd_fit_frag$upper_lod_um, r_med_frag^2 * cpsd_fit_frag$upper_lod_um)
-  )
-  fiber_bounds <- c(
-    volume_particle("fiber",
-      cpsd_fit_fiber$lower_lod_um, r_med_fiber * cpsd_fit_fiber$lower_lod_um, r_med_fiber * cpsd_fit_fiber$lower_lod_um),
-    volume_particle("fiber",
-      cpsd_fit_fiber$upper_lod_um, r_med_fiber * cpsd_fit_fiber$upper_lod_um, r_med_fiber * cpsd_fit_fiber$upper_lod_um)
-  )
-  list(
-    fragment = frag_bounds,
-    fiber    = fiber_bounds,
-    all      = c(min(frag_bounds[1], fiber_bounds[1]), max(frag_bounds[2], fiber_bounds[2]))
-  )
+volume_lod_bounds <- function(cpsd_fit_frag, cpsd_fit_fiber, r_med_frag, r_med_fiber, all_length_window = NULL) {
+  frag_v <- function(L) volume_particle("fragment", L, r_med_frag * L, r_med_frag^2 * L)
+  fiber_v <- function(L) volume_particle("fiber", L, r_med_fiber * L, r_med_fiber * L)
+  frag_bounds <- frag_v(c(cpsd_fit_frag$lower_lod_um, cpsd_fit_frag$upper_lod_um))
+  fiber_bounds <- fiber_v(c(cpsd_fit_fiber$lower_lod_um, cpsd_fit_fiber$upper_lod_um))
+  all_bounds <- if (is.null(all_length_window)) {
+    c(min(frag_bounds[1], fiber_bounds[1]), max(frag_bounds[2], fiber_bounds[2]))
+  } else {
+    b <- c(frag_v(all_length_window), fiber_v(all_length_window))
+    c(min(b[c(1, 3)]), max(b[c(2, 4)]))
+  }
+  list(fragment = frag_bounds, fiber = fiber_bounds, all = all_bounds)
 }
 
 # ── Headline slope estimator: doubly truncated power-law MLE on a fixed window ──
@@ -422,15 +420,18 @@ fit_curve_logN <- function(fo, L) {
 #' Area window implied by a length window, from the measured area/length^2 ratio
 #'
 #' For each shape, area ~ c * L^2 with c = median(area / length^2) over that
-#' shape's particles; "all" is the union of the shape windows.
+#' shape's particles. `length_window` is either one window for every shape or a
+#' list(all, fragment, fiber) of per-shape windows (fibers use a higher floor,
+#' AGENTS.md). "all" is the union of both shapes' areas at the all-shapes window.
 area_window_from_length <- function(df, length_window, length_col = "length_um", area_col = "area_um2", shape_col = "shape") {
-  w <- lapply(c(fragment = "fragment", fiber = "fiber"), function(sh) {
+  lw <- if (is.list(length_window)) length_window else list(all = length_window, fragment = length_window, fiber = length_window)
+  cc <- vapply(c(fragment = "fragment", fiber = "fiber"), function(sh) {
     d <- df[df[[shape_col]] == sh & is.finite(df[[area_col]]) & df[[length_col]] > 0, ]
-    cc <- stats::median(d[[area_col]] / d[[length_col]]^2, na.rm = TRUE)
-    cc * length_window^2
-  })
-  w$all <- c(min(w$fragment[1], w$fiber[1]), max(w$fragment[2], w$fiber[2]))
-  w
+    stats::median(d[[area_col]] / d[[length_col]]^2, na.rm = TRUE)
+  }, numeric(1))
+  list(fragment = cc[["fragment"]] * lw$fragment^2,
+       fiber = cc[["fiber"]] * lw$fiber^2,
+       all = c(min(cc) * lw$all[1]^2, max(cc) * lw$all[2]^2))
 }
 
 #' Bootstrap aspect ratio and derive length:width summary

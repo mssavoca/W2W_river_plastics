@@ -1,0 +1,115 @@
+C1 guardrail FAILURE -- 18 value(s) exceeded tol = 0.00000001
+              $rq_1d_ocean$RQ_p95            $mc2d_ocean$RQ_p95_med 
+                     63171.437963                       2825.468691 
+              $rq_1d_ocean$RQ_p50            $mc2d_ocean$RQ_p50_med 
+                      1439.008703                        635.188113 
+              $rq_1d_river$RQ_p95            $mc2d_river$RQ_p95_med 
+                       471.845707                        158.975781 
+          $slope_table$lod_low_um   $hoffman_sensitivity$RQ_p95_med 
+                       100.000000                         64.156461 
+  $hoffman_sensitivity$RQ_p50_med            $mc2d_river$RQ_p50_med 
+                         5.295406                          1.513422 
+              $rq_1d_river$RQ_p50               $slope_table$a_cpsd 
+                         1.417123                          1.032795 
+               $slope_table$a_psd $hoffman_sensitivity$P_exceed_med 
+                         1.032795                          0.267000 
+         $mc2d_ocean$P_exceed_med             $rq_1d_river$P_exceed 
+                         0.150500                          0.092000 
+         $mc2d_river$P_exceed_med             $rq_1d_ocean$P_exceed 
+                         0.090500                          0.036000 
+
+-- current --
+List of 13
+ $ cf_river           :List of 3
+  ..$ p50: num 626
+  ..$ p05: num 68.1
+  ..$ p95: num 6177
+ $ cf_sed             :List of 3
+  ..$ p50: num 86.5
+  ..$ p05: num 18
+  ..$ p95: num 497
+ $ cf_ocean           :List of 3
+  ..$ p50: num 128
+  ..$ p05: num 23.8
+  ..$ p95: num 790
+ $ eed_river          :List of 2
+  ..$ q50: num 108
+  ..$ q95: num 1979
+ $ eed_ocean          :List of 2
+  ..$ q50: num 93.3
+  ..$ q95: num 312
+ $ slope_table        : tibble [9 × 8] (S3: tbl_df/tbl/data.frame)
+ $ spec_q1_max_delta  : num 0
+ $ hoffman_sensitivity: tibble [8 × 5] (S3: tbl_df/tbl/data.frame)
+ $ rq_1d_river        : tibble [4 × 5] (S3: tbl_df/tbl/data.frame)
+ $ rq_1d_sed          : tibble [4 × 5] (S3: tbl_df/tbl/data.frame)
+ $ rq_1d_ocean        : tibble [4 × 5] (S3: tbl_df/tbl/data.frame)
+ $ mc2d_river         : tibble [4 × 5] (S3: tbl_df/tbl/data.frame)
+ $ mc2d_ocean         : tibble [4 × 5] (S3: tbl_df/tbl/data.frame)
+
+-- baseline --
+List of 13
+ $ cf_river           :List of 3
+  ..$ p50: num 626
+  ..$ p05: num 68.1
+  ..$ p95: num 6177
+ $ cf_sed             :List of 3
+  ..$ p50: num 86.5
+  ..$ p05: num 18
+  ..$ p95: num 497
+ $ cf_ocean           :List of 3
+  ..$ p50: num 128
+  ..$ p05: num 23.8
+  ..$ p95: num 790
+ $ eed_river          :List of 2
+  ..$ q50: num 108
+  ..$ q95: num 1979
+ $ eed_ocean          :List of 2
+  ..$ q50: num 93.3
+  ..$ q95: num 312
+ $ slope_table        :'data.frame':	9 obs. of  8 variables:
+  ..$ PSD_ID     : chr [1:9] "W2W_ocean_all" "W2W_ocean_fiber" "W2W_ocean_fragment" "W2W_river_all" ...
+  ..$ Matrix     : chr [1:9] "Ocean water" "Ocean water" "Ocean water" "River water" ...
+  ..$ Shape      : chr [1:9] "all" "fiber" "fragment" "all" ...
+  ..$ a_cpsd     : num [1:9] -1.0036 0.7247 -1.6956 -1.3938 0.0477 ...
+  ..$ a_psd      : num [1:9] -2.004 -0.275 -2.696 -2.394 -0.952 ...
+  ..$ lod_low_um : int [1:9] 100 100 100 100 100 100 100 100 100
+  ..$ lod_high_um: int [1:9] 500 500 500 500 500 500 500 500 500
+  ..$ n_bins     : int [1:9] 112 123 53 69 85 63 163 208 89
+ $ spec_q1_max_delta  : int 0
+ $ hoffman_sensitivity:'data.frame':	8 obs. of  5 variables:
+  ..$ ERM          : chr [1:8] "Food Dilution" "Tissue Translocation" "Food Dilution" "Tissue Translocation" ...
+  ..$ structural_sd: num [1:8] 0 0 0.25 0.25 0.5 0.5 1 1
+  ..$ P_exceed_med : num [1:8] 0.651 0.127 0.632 0.133 0.724 0.142 0.96 0.647
+  ..$ RQ_p50_med   : num [1:8] 1.795 0.165 1.731 0.159 2.753 ...
+  ..$ RQ_p95_med   : num [1:8] 19.63 1.78 18.54 1.75 29.78 ...
+ $ rq_1d_river        :'data.frame':	4 obs. of  5 variables:
+  ..$ ERM     : chr [1:4] "Food Dilution" "Food Dilution" "Tissue Translocation" "Tissue Translocation"
+  ..$ HCx     : int [1:4] 5 10 5 10
+  ..$ P_exceed: num [1:4] 0.6705 0.6695 0.2427 0.0705
+  ..$ RQ_p50  : num [1:4] 2.1218 2.1269 0.1439 0.0584
+  ..$ RQ_p95  : num [1:4] 453.45 501.19 19.56 1.46
+ $ rq_1d_sed          :'data.frame':	4 obs. of  5 variables:
+  ..$ ERM     : chr [1:4] "Food Dilution" "Food Dilution" "Tissue Translocation" "Tissue Translocation"
+  ..$ HCx     : int [1:4] 5 10 5 10
+  ..$ P_exceed: int [1:4] NA NA 1 1
+  ..$ RQ_p50  : num [1:4] NA NA 230 223
+  ..$ RQ_p95  : num [1:4] NA NA 1036 994
+ $ rq_1d_ocean        :'data.frame':	4 obs. of  5 variables:
+  ..$ ERM     : chr [1:4] "Food Dilution" "Food Dilution" "Tissue Translocation" "Tissue Translocation"
+  ..$ HCx     : int [1:4] 5 10 5 10
+  ..$ P_exceed: num [1:4] 1 1 0.385 0.133
+  ..$ RQ_p50  : num [1:4] 2671.775 522.1 0.668 0.309
+  ..$ RQ_p95  : num [1:4] 98629.22 8129.43 9 1.84
+ $ mc2d_river         :'data.frame':	4 obs. of  5 variables:
+  ..$ ERM         : chr [1:4] "Food Dilution" "Food Dilution" "Tissue Translocation" "Tissue Translocation"
+  ..$ HCx         : int [1:4] 5 10 5 10
+  ..$ P_exceed_med: num [1:4] 0.648 0.644 0.276 0.116
+  ..$ RQ_p50_med  : num [1:4] 2.7529 2.49 0.1832 0.0568
+  ..$ RQ_p95_med  : num [1:4] 236.27 201.34 19.93 2.62
+ $ mc2d_ocean         :'data.frame':	4 obs. of  5 variables:
+  ..$ ERM         : chr [1:4] "Food Dilution" "Food Dilution" "Tissue Translocation" "Tissue Translocation"
+  ..$ HCx         : int [1:4] 5 10 5 10
+  ..$ P_exceed_med: num [1:4] 1 1 0.485 0.15
+  ..$ RQ_p50_med  : num [1:4] 2219.866 535.766 0.881 0.284
+  ..$ RQ_p95_med  : num [1:4] 8798.12 2167.88 3.45 1.1

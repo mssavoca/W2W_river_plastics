@@ -1,8 +1,8 @@
 ## 13.4 Benchmark against Dutch river datasets (RIVM 2026-0069)
 
-This section compares this study's particle-length PSD slopes and rescaled concentrations with water-based (per-volume) Dutch river data compiled for RIVM letter report 2026-0069 ([Quik et al. 2026](https://doi.org/10.21945/RIVM-2026-0069); data and code: [rivm-syso/MicroplasticsERA_water](https://github.com/rivm-syso/MicroplasticsERA_water), EUPL-1.2). The Dutch concentrations come from Mintenig et al. (2020; Meuse and Dommel, FTIR), Mughini-Gras et al. (2021; Rhine at Lobith and Lek canal at Vianen, LDIR) and Mintenig, Hunnestad & Koelmans (2025; Dommel, FTIR). The Dutch slopes are RIVM's published poweRlaw maximum-likelihood fits (`param == "longest"`), and they are used as published: no Dutch particle data are refitted here. All logic is in `R/rivm_utils.R`. This child document only orchestrates it, and it is self-contained: it saves and restores the global RNG state, so it does not change any upstream or downstream result.
+This section compares this study's particle-length PSD slopes and rescaled concentrations with water-based (per-volume) Dutch river data compiled for RIVM letter report 2026-0069 ([Quik et al. 2026](https://doi.org/10.21945/RIVM-2026-0069); data and code: [rivm-syso/MicroplasticsERA_water](https://github.com/rivm-syso/MicroplasticsERA_water), EUPL-1.2). The Dutch concentrations come from Mintenig et al. (2020; Meuse and Dommel, µFTIR), Mughini-Gras et al. (2021; Rhine at Lobith and Lek canal at Vianen, LDIR) and Mintenig, Hunnestad & Koelmans (2025; Dommel, µFTIR). The Dutch slopes are RIVM's published poweRlaw maximum-likelihood fits (`param == "longest"`), and they are used as published: no Dutch particle data are refitted here. All logic is in `R/rivm_utils.R`. This child document only orchestrates it, and it is self-contained: it saves and restores the global RNG state, so it does not change any upstream or downstream result.
 
-**Windows.** W2 = 50–500 µm is the primary comparison: it is this study's sieve window and lies inside both Dutch measured ranges (20–5000 µm FTIR; 10–500 µm LDIR), so it needs interior rescaling only. W1 = 1–5000 µm is the Koelmans et al. (2020) default and a long extrapolation for every dataset. **Measured window for this study.** Following RIVM's treatment of the Dutch data (rescaling from the sampling limits LLm/ULm), this study's concentrations are rescaled from the 50/500 µm sampling sieves (`rivm_L_meas_ours`). This is a benchmark-only setting and does not change the pipeline's `L_meas_min_use`/`L_meas_max_use` (Section 5.1). **Slopes for this study.** Each river's own headline slope (maximum likelihood for a power law truncated at both ends of the fixed 100–500 µm window; Section 4.2.1.0) is used for both rescaled concentrations and slope comparisons, matching the pipeline default (`slope_application`). Like the Dutch slopes, these are maximum-likelihood fits to individual particle sizes.
+**Size ranges compared.** The primary comparison is 50–500 µm: it is this study's sieve range and lies inside both Dutch measured ranges (20–5000 µm µFTIR; 10–500 µm LDIR), so it needs interior rescaling only. The secondary comparison is 1–5000 µm, the Koelmans et al. (2020) default and a long extrapolation for every dataset. (In the code and CSVs these two ranges carry the internal keys `W2` and `W1`; those keys never appear in figures, captions or manuscript text.) **Concentration basis for this study.** This study's samples enter with the same concentration and window as the headline exposure: the QC-passed particle concentration within the fixed 100–500 µm fit window (`monitoring$C_measured_pL`), rescaled with each river's own slope from that window (`rivm_L_meas_ours = headline_length_window`). The data owner's per-sample summary is not used here because its counts match the QC-passed particle records only above about 100 µm in length (all records: 1.9× the summary; records ≥ 100 µm: 1.06×; docs/provenance/main_text.qmd), so treating the summary as a 50–500 µm concentration and rescaling it from 50 µm understates this study's 1–5000 µm values by about 2.6×. With one basis, this study's 1–5000 µm values here equal the headline exposure. **Slopes for this study.** Each river's own headline slope (maximum likelihood for a power law truncated at both ends of the fixed 100–500 µm window; Section 4.2.1.0) is used for both rescaled concentrations and slope comparisons, matching the pipeline default (`slope_application`). Like the Dutch slopes, these are maximum-likelihood fits to individual particle sizes.
 
 ```{r rivm-setup}
 # Save the global RNG state so this section cannot perturb later chunks.
@@ -21,20 +21,19 @@ if (!exists("cpsd_loc_shape_length")) {
   rivm_bootstrap_pipeline_objects(proj_root)
 }
 
-rivm_L_meas_ours <- c(50, 500)
+rivm_L_meas_ours <- headline_length_window   # same window as the headline exposure
 rivm_paths_ <- rivm_paths(proj_root)
 rivm_hashes <- rivm_input_hashes(rivm_paths_)
 rivm_pipeline_key <- digest::digest(list(
                                          lapply(cpsd_loc_shape_length, function(x) x$all[c("a_psd", "se_a_psd")]),
-                                         monitoring$C_reported_pL, monitoring$sample_id,
+                                         monitoring$C_measured_pL, monitoring$sample_id,
                                          rivm_L_meas_ours))
 ```
 
 ```{r rivm-compute, cache=TRUE, cache.extra=list(rivm_hashes, rivm_pipeline_key, tools::md5sum(file.path(proj_root, "R", "rivm_utils.R")))}
 rivm_inputs <- rivm_load_inputs(rivm_paths_)
-# Benchmark compares on the sieve window (as RIVM does), so it uses the data
-# owner's REPORTED 50-500 um concentration, not the C-PSD-window concentration.
-rivm_ours_totals <- ours_sample_totals(monitoring, conc_col = "C_reported_pL")
+# Same concentration and window as the headline exposure (see 'Concentration basis' above).
+rivm_ours_totals <- ours_sample_totals(monitoring, conc_col = "C_measured_pL")
 rivm_river_fits <- lapply(cpsd_loc_shape_length, `[[`, "all")
 
 rivm_samples_tbl <- run_rivm_benchmark(
@@ -78,7 +77,7 @@ stopifnot(!any(rivm_samples_csv$water_type == "Effluent WWTP"),
           !any(grepl("uerlein|Leslie", rivm_samples_csv$study)))
 if (!all(rivm_regression$pass)) warning("RIVM benchmark: prototype regression targets not met; see rivm_benchmark_regression_check_v1.csv")
 if (nrow(rivm_pub_check) && !all(rivm_pub_check$within_2x)) {
-  warning("RIVM published W1 medians differ from the reconstruction by more than 2x; review before use")
+  warning("RIVM published 1-5000 um medians differ from the reconstruction by more than 2x; review before use")
 }
 ```
 
@@ -91,18 +90,18 @@ knitr::kable(
   caption = "Dutch sample audit: inclusion status by study and water body")
 ```
 
-**Checks.** The re-implementation of the RIVM uncertainty method reproduces the prototype regression targets, with all `r nrow(rivm_regression)` water-body × window medians within ±10% (`r sum(rivm_regression$pass)` of `r nrow(rivm_regression)` pass). RIVM's own published W1 medians (`Rescaled_concentrations_2026-05-13.Rds`) agree with the reconstruction within a factor of `r sprintf("%.2f", max(c(rivm_pub_check$ratio, 1 / rivm_pub_check$ratio)))`.
+**Checks.** The re-implementation of the RIVM uncertainty method reproduces the prototype regression targets, with all `r nrow(rivm_regression)` water-body × window medians within ±10% (`r sum(rivm_regression$pass)` of `r nrow(rivm_regression)` pass). RIVM's own published 1–5000 µm medians (`Rescaled_concentrations_2026-05-13.Rds`) agree with the reconstruction within a factor of `r sprintf("%.2f", max(c(rivm_pub_check$ratio, 1 / rivm_pub_check$ratio)))`.
 
 ```{r rivm-si-table}
-knitr::kable(rivm_si_tbl, caption = "Included sample sets. a, differential slope (Dutch: RIVM bootstrap 95% CI; this study: ±1.96 SE). Rescaled values: median of per-sample medians [lowest per-sample 5th–highest per-sample 95th percentile], particles m⁻³; Dutch reconstructed with the RIVM method, this study river-specific C-PSD slope (W2 measured).")
+knitr::kable(rivm_si_tbl, caption = "Included sample sets. a, differential slope (Dutch: RIVM bootstrap 95% CI; this study: ±1.96 SE). Rescaled values: median of per-sample medians [lowest per-sample 5th–highest per-sample 95th percentile], particles m⁻³; Dutch reconstructed with the RIVM method, this study river-specific fixed-window MLE slope, rescaled from the 100–500 µm fit window.")
 ```
 
 ```{r rivm-checks-table}
 knitr::kable(rivm_regression, digits = 3, caption = "Prototype regression check (median across samples of per-sample medians, particles m⁻³)")
-knitr::kable(rivm_pub_check, digits = 3, caption = "RIVM published vs reconstructed W1 medians (particles m⁻³)")
+knitr::kable(rivm_pub_check, digits = 3, caption = "RIVM published vs reconstructed 1–5000 µm medians (particles m⁻³)")
 ```
 
-**Results.** Rescaled to the common 50–500 µm window (W2), the Dutch water-body medians were `r rivm_rv("dutch_Meuse_published_W2")` (Meuse, FTIR), `r rivm_rv("dutch_Dommel_published_W2")` (Dommel, FTIR), `r rivm_rv("dutch_Rhine_published_W2")` (Rhine, LDIR) and `r rivm_rv("dutch_Lekcanal_published_W2")` (Lek canal, LDIR) particles m⁻³. This study's measured median was `r rivm_rv("ours_allrivers_river_W2")` particles m⁻³. Extrapolated to 1–5000 µm (W1), this study's median with river-specific slopes is `r rivm_rv("ours_allrivers_river_W1")`. W1 is secondary to the W2 comparison because it is a long extrapolation.
+**Results.** Rescaled to the common 50–500 µm range, the Dutch water-body medians were `r rivm_rv("dutch_Meuse_published_W2")` (Meuse, µFTIR), `r rivm_rv("dutch_Dommel_published_W2")` (Dommel, µFTIR), `r rivm_rv("dutch_Rhine_published_W2")` (Rhine, LDIR) and `r rivm_rv("dutch_Lekcanal_published_W2")` (Lek canal, LDIR) particles m⁻³. This study's median, rescaled from the 100–500 µm fit window, was `r rivm_rv("ours_allrivers_river_W2")` particles m⁻³. Extrapolated to 1–5000 µm, this study's median with river-specific slopes is `r rivm_rv("ours_allrivers_river_W1")`. The 1–5000 µm comparison is secondary to the 50–500 µm comparison because it is a long extrapolation.
 
 ```{r rivm-fig7, fig.width=7, fig.height=7.5, fig.cap=rivm_caps$fig7}
 rivm_fig7 <- plot_rivm_fig7(rivm_samples_csv)
@@ -113,7 +112,7 @@ save_rivm_figure(rivm_fig7, "rivm_fig7_concentrations", width = 7, height = 7.5,
 rivm_fig7
 ```
 
-Slopes: this study's river-level slopes have a median of `r rivm_rv("slope_ours_rivers")`. The Dutch water-based water-body slopes have a median of `r rivm_rv("slope_dutch_FTIR_waterbodies")` (FTIR) and `r rivm_rv("slope_dutch_LDIR_waterbodies")` (LDIR). LDIR slopes are systematically steeper than FTIR slopes, and the Dutch FTIR slopes were fitted above xmin ≈ 170–270 µm.
+Slopes: this study's river-level slopes have a median of `r rivm_rv("slope_ours_rivers")`. The Dutch water-based water-body slopes have a median of `r rivm_rv("slope_dutch_FTIR_waterbodies")` (µFTIR) and `r rivm_rv("slope_dutch_LDIR_waterbodies")` (LDIR). LDIR slopes are systematically steeper than µFTIR slopes, and the Dutch µFTIR slopes were fitted above xmin ≈ 170–270 µm.
 
 ```{r rivm-fig8, fig.width=7, fig.height=6.5, fig.cap=rivm_caps$fig8}
 rivm_fig8 <- plot_rivm_fig8(rivm_slopes_csv)
@@ -147,7 +146,7 @@ save_rivm_figure(rivm_figSC, "rivm_figSC_cf_vs_slope", width = 7, height = 4.5,
 rivm_figSC
 ```
 
-**Caveats.** (1) Slopes are method-dependent, so W1 differences conflate PSD shape with fitting method. (2) Dutch FTIR slopes were fitted above xmin ≈ 170–270 µm but are applied down to 20 µm. (3) LDIR and FTIR slopes differ systematically (α ≈ 2.4–3.8 versus 2.3–2.4). (4) Dutch concentrations are study-reported totals, not recomputed from particles. (5) This study's samples are discrete pumped samples from small, episodic rivers; the Dutch samples come from large perennial rivers. (6) W2 is the primary comparison and W1 is secondary.
+**Caveats.** (1) Slopes are method-dependent, so 1–5000 µm differences conflate PSD shape with fitting method. (2) Dutch µFTIR slopes were fitted above xmin ≈ 170–270 µm but are applied down to 20 µm. (3) LDIR and µFTIR slopes differ systematically (α ≈ 2.4–3.8 versus 2.3–2.4). (4) Dutch concentrations are study-reported totals, not recomputed from particles. (5) This study's samples are discrete pumped samples from small, episodic rivers; the Dutch samples come from large perennial rivers. (6) 50–500 µm is the primary comparison and 1–5000 µm is secondary.
 
 ```{r rivm-restore-rng}
 if (!is.null(rivm_rng_state)) assign(".Random.seed", rivm_rng_state, envir = globalenv())

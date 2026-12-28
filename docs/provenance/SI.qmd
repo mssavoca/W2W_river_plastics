@@ -1,0 +1,209 @@
+---
+title: "Provenance: Savoca et al. Supporting Information"
+subtitle: "Every number, table and figure in `docs/Savoca et al._W2W river plastics_SI_v1_sc_rivm.docx`, traced to the file and code that produce it"
+format:
+  html:
+    toc: true
+    toc-location: left
+    embed-resources: true
+    code-fold: true
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+proj_root <- tryCatch(normalizePath(file.path(dirname(knitr::current_input(dir = TRUE)), "..", "..")),
+                      error = function(e) normalizePath("."))
+knitr::opts_knit$set(root.dir = proj_root)
+suppressPackageStartupMessages({library(dplyr); library(ggplot2)})
+source(file.path(proj_root, "R", "mp_risk_utils.R"))
+source(file.path(proj_root, "R", "rivm_utils.R"))
+source(file.path(proj_root, "R", "manuscript_figures.R"))
+source(file.path(proj_root, "R", "provenance_utils.R"))
+
+INPUTS <- c(
+  "data_output/psd_rescaling_params.json",               # report Appendix M
+  "data_output/manuscript_slopes_by_metric_v1.csv",      # report Section 12.0.2
+  "data_output/slope_literature_comparison_v1.csv",      # report, literature forest chunk (alpha_forest_df)
+  "data_input/Part_dets_summ_final.rds",
+  "data_output/rivm_benchmark_samples_v1.csv",           # R/rivm_benchmark.qmd
+  "data_output/rivm_benchmark_groups_v1.csv",
+  "data_output/rivm_benchmark_si_table_v1.csv",
+  "data_output/rivm_benchmark_published_vs_reconstructed_v1.csv",
+  "data_output/rivm_benchmark_captions_v1.csv",
+  # Figures the report writes and this document copies unchanged:
+  "figures/m14_buoyant_plot_river.png",                  # report Section 17.x (m14 buoyancy)
+  "figures/cpsd_river_ocean_facet_plot_river.png",       # report Section 17.1
+  "figures/cpsd_single_vs_piecewise_plot_river.png")     # report Section 17.3 (two-segment diagnostic)
+prov_require(INPUTS, proj_root)
+P <- jsonlite::read_json(file.path(proj_root, INPUTS[1]), simplifyVector = TRUE)
+caps <- read.csv(file.path(proj_root, INPUTS[9]))
+cap <- function(f) caps$caption[caps$figure == f]
+rd <- function(i) tibble::as_tibble(read.csv(file.path(proj_root, INPUTS[i]), check.names = FALSE))
+```
+
+**How to use this document.** Render it after the analysis report (`quarto render docs/provenance/SI.qmd`). It writes every SI figure to `figures/manuscript/si/` and compares the SI numbers it can recompute with the current draft. Rows marked **UPDATE** or **REMOVE** need a change in the draft. Pipeline outputs were last rendered `r P$meta$rendered`.
+
+## Inputs
+
+```{r inputs}
+knitr::kable(dplyr::bind_rows(lapply(INPUTS, prov_file, proj_root = proj_root)))
+```
+
+## Items produced outside this repository's pipeline
+
+```{r external}
+knitr::kable(tibble::tribble(
+  ~Item, ~Producer,
+  "Fig. SX µFTIR workflow diagram", "Not code (laboratory schematic)",
+  "Table SX lab blanks, Moore Institute (smaller size class)", "Laboratory report (not in this repository)",
+  "Table SX lab blanks, Hopkins Marine Station (larger size class)", "Laboratory log (not in this repository)",
+  "Polymer density lookup (Methods)", "R/probabilistic_risk_characterization.qmd Section 3 (Hidalgo-Ruz et al. 2012 Table 2)"))
+```
+
+## Methods: slope convention and rescaling
+
+The SI Methods give the cumulative-to-differential conversion (a′ = a + 1). The headline slopes are now fitted by maximum likelihood directly in the differential convention, so a′ is not needed for any reported number. Keep the conversion only where C-PSD (Segur et al.) slopes are discussed, and quote the pooled slope as a.
+
+```{r checks-methods}
+prov_kable(dplyr::bind_rows(
+  prov_check("Pooled slope, as quoted", sprintf("a = %s ± %.3f SE", fmt_d(P$pooled$a_diff, 2), P$pooled$a_diff_SE),
+             "-1.394 ± 0.040 SE (cumulative convention), a = -2.39", "json: pooled; quote a only"),
+  prov_check("Structural slope SD", as.character(P$meta$slope_structural_sd), "0.25", "json: meta$slope_structural_sd"),
+  prov_check("Section 'Sensitivity of extrapolation to single- versus piecewise power-law structure'", "REMOVE (or reduce to an in-window diagnostic)", "present",
+             "Decision: two-segment model never used for extrapolation (AGENTS.md)"),
+  prov_check("Piecewise CF sentence ('686 ... to 1,010 ... a 0.7-fold reduction')", "REMOVE", "present",
+             "Also internally inconsistent: 1,010 > 686 is an increase, not a reduction")),
+  caption = "SI Methods")
+```
+
+If an in-window diagnostic is kept, the exported values are: breakpoint `r P$two_segment_diagnostic$breakpoint_um` µm, a = `r fmt_d(P$two_segment_diagnostic$a_fine_diff)` below and `r fmt_d(P$two_segment_diagnostic$a_coarse_diff)` above, ΔAIC = `r sprintf("%.1f", P$two_segment_diagnostic$dAIC)` (json: two_segment_diagnostic). No two-segment correction factor or concentration is exported.
+
+## Benchmark against Dutch river datasets
+
+Replace every "W1"/"W2" with the size range: "rescaled to 50–500 µm" and "extrapolated to 1–5000 µm". Dutch "FTIR" data are µFTIR (FPA imaging); label them µFTIR.
+
+```{r checks-dutch}
+pc <- rd(8)
+prov_kable(dplyr::bind_rows(
+  prov_check("Dutch samples retained", as.character(dplyr::n_distinct(rd(5)$sample_id[rd(5)$dataset == "Dutch rivers"])), "37", "rivm_benchmark_samples_v1.csv"),
+  prov_check("Reconstruction vs RIVM published 1–5000 µm medians", sprintf("within %.0f%%", 100 * max(abs(pc$ratio - 1))), "within 2%", "rivm_benchmark_published_vs_reconstructed_v1.csv")),
+  caption = "SI benchmark paragraph")
+```
+
+## Figures
+
+### Two-segment fit (diagnostic only)
+
+```{r fig-piecewise}
+prov_copy_figure(INPUTS[12], "FigS_two_segment_diagnostic", proj_root)
+knitr::include_graphics(file.path(proj_root, "figures", "manuscript", "si", "FigS_two_segment_diagnostic.png"), rel_path = FALSE)
+```
+
+Copied from `figures/cpsd_single_vs_piecewise_plot_river.png` (report Section 17.3). Keep only if the SI retains the in-window diagnostic; its caption must say the two-segment fit was not used to extrapolate.
+
+### Buoyant-polymer fraction
+
+```{r fig-buoy}
+prov_copy_figure(INPUTS[10], "FigS_buoyant_fraction", proj_root)
+knitr::include_graphics(file.path(proj_root, "figures", "manuscript", "si", "FigS_buoyant_fraction.png"), rel_path = FALSE)
+```
+
+Copied from `figures/m14_buoyant_plot_river.png`. The main-text numbers for this figure are checked in the main-text provenance (they predate the spectral-QC fix).
+
+### C-PSD fits by location, shape and size metric
+
+```{r fig-facet}
+prov_copy_figure(INPUTS[11], "FigS_cpsd_by_location_shape_metric", proj_root)
+knitr::include_graphics(file.path(proj_root, "figures", "manuscript", "si", "FigS_cpsd_by_location_shape_metric.png"), rel_path = FALSE)
+```
+
+Copied from `figures/cpsd_river_ocean_facet_plot_river.png` (report Section 17.1). Note: this figure draws the headline (fixed-window MLE) fits on cumulative counts, so the fitted lines curve near the window limits, as the old Fig. 6 did. If it stays in the SI, consider redrawing it in the differential form of Fig. 6.
+
+### Slopes by size metric (was "C-PSD power law fits by particle attribute")
+
+```{r fig-metric, fig.width=8, fig.height=4}
+sm <- rd(2) |> filter(matrix == "River") |>
+  mutate(metric = factor(metric, levels = c("Length (µm)", "Surface Area (µm²)", "Volume (µm³)")))
+stopifnot(abs(sm$a_psd[sm$group == "Carmel" & sm$metric == "Length (µm)"] - P$by_river$Carmel$a_diff) < 1e-8)
+fm <- plot_slopes_by_metric(sm)
+prov_save_figure(fm, "FigS_slopes_by_metric", sm, width = 8, height = 4, proj_root = proj_root, subdir = "si")
+fm
+```
+
+The draft version plotted a′ = a + 1 (the cumulative convention), so every value was 1 higher (less negative) than the differential slopes in the main text, and its error bars were ±1 SE although the caption said 95% CI. This version plots a with 95% CIs.
+
+**Caption.** Figure SX. Differential power-law slopes (a) by river for particle length (µm), projected surface area (µm²) and volume (µm³), all shapes combined. Points, maximum-likelihood estimates within the fixed fit window (length 100–500 µm; area and volume over the corresponding windows); error bars, 95% confidence intervals (±1.96 SE). Area and volume slopes set the particle-trait alignment of the hazard thresholds.
+
+### Particle-length slopes, this study vs. literature
+
+```{r fig-lit, fig.width=8, fig.height=5}
+lit <- slope_literature_rows(rd(3))
+fl <- plot_slope_literature(lit)
+prov_save_figure(fl, "FigS_slopes_vs_literature", lit, width = 8, height = 5, proj_root = proj_root, subdir = "si")
+fl
+```
+
+**Caption.** Figure SX. Differential particle-length PSD slopes (a) from this study and freshwater literature. This study: each river, and all rivers pooled by shape (fixed-window maximum-likelihood fits: 100–500 µm for all particles and fragments, 200–500 µm for fibers, whose shorter lengths are under-detected; see main text). Wang et al. (2026): µFTIR, Dutch river suspended solids, site means and pooled fit. Kooi et al. (2021): freshwater default. Solid bars, 95% CI (±1.96 SE); dashed bars, ±1 SD where only an SD is reported.
+
+### Figures S-A to S-C (Dutch benchmark)
+
+```{r fig-sa, fig.width=7, fig.height=4.5}
+s <- rd(5); g <- rd(6)
+fa <- plot_rivm_ecdf(s); prov_save_figure(fa, "FigS-A_dutch_ecdf", NULL, 7, 4.5, proj_root, "si"); fa
+```
+
+**Caption.** Figure S-A. `r cap("figSA")`
+
+```{r fig-sb, fig.width=7, fig.height=7.5}
+fb <- plot_rivm_sensitivity(g); prov_save_figure(fb, "FigS-B_dutch_sensitivity", NULL, 7, 7.5, proj_root, "si"); fb
+```
+
+**Caption.** Figure S-B. `r cap("figSB")`
+
+```{r fig-sc, fig.width=7, fig.height=4.5}
+fc <- plot_rivm_cf_alpha(s); prov_save_figure(fc, "FigS-C_dutch_cf_vs_slope", NULL, 7, 4.5, proj_root, "si"); fc
+```
+
+**Caption.** Figure S-C. `r cap("figSC")`
+
+## Tables
+
+### Table S1 (polymer types)
+
+```{r table-s1}
+s1 <- readRDS(file.path(proj_root, INPUTS[4])) |>
+  filter(sample_type == "river water", material_simple == "plastic", sample_or_blank == "sample") |>
+  group_by(`Polymer type` = material_class) |> summarise(n = sum(count), .groups = "drop") |>
+  arrange(desc(n)) |> mutate(`Percent of plastic particles` = sprintf("%.1f%%", 100 * n / sum(n)))
+stopifnot(sum(s1$n) == P$monitoring$n_particles)
+prov_kable(prov_check(c("poly(propylene)", "poly(acrylamide/amid)s", "poly(ethylene)", "polystyrenes"),
+                      sprintf("%s (%s)", fmt_int(s1$n[1:4]), s1$`Percent of plastic particles`[1:4]),
+                      c("1,298 (34.4%)", "1,103 (29.2%)", "456 (12.1%)", "334 (8.8%)"),
+                      "data_input/Part_dets_summ_final.rds"),
+           caption = "Table S1, top four rows (full table below). The Abstract quotes 34.3% for polypropylene; Table S1 gives 34.4%.")
+knitr::kable(dplyr::rename(s1, `Total particles` = n), caption = sprintf("Table S1 as recomputed (%d polymer types).", nrow(s1)))
+```
+
+### Table S-A (Dutch and Monterey Bay sample sets)
+
+```{r table-sa}
+knitr::kable(rd(7), caption = "From data_output/rivm_benchmark_si_table_v1.csv (R/rivm_benchmark.qmd). Column headers already use size ranges, not W1/W2.")
+```
+
+```{r manifest}
+manifest <- tibble::tribble(
+  ~item, ~file, ~producer,
+  "Two-segment diagnostic figure", "figures/manuscript/si/FigS_two_segment_diagnostic.png", "copied from figures/cpsd_single_vs_piecewise_plot_river.png (report Section 17.3)",
+  "Buoyant fraction figure", "figures/manuscript/si/FigS_buoyant_fraction.png", "copied from figures/m14_buoyant_plot_river.png (report m14 section)",
+  "C-PSD by location/shape/metric", "figures/manuscript/si/FigS_cpsd_by_location_shape_metric.png", "copied from figures/cpsd_river_ocean_facet_plot_river.png (report Section 17.1)",
+  "Slopes by size metric", "figures/manuscript/si/FigS_slopes_by_metric.png", "this document -> plot_slopes_by_metric() from data_output/manuscript_slopes_by_metric_v1.csv",
+  "Slopes vs literature", "figures/manuscript/si/FigS_slopes_vs_literature.png", "this document -> plot_slope_literature() from data_output/slope_literature_comparison_v1.csv",
+  "Figures S-A to S-C", "figures/manuscript/si/FigS-*_dutch_*.png", "this document -> plot_rivm_*() (R/rivm_utils.R) from data_output/rivm_benchmark_*_v1.csv",
+  "Table S1", "data_input/Part_dets_summ_final.rds", "this document, chunk table-s1",
+  "Table S-A", "data_output/rivm_benchmark_si_table_v1.csv", "R/rivm_benchmark.qmd")
+utils::write.csv(manifest, file.path(proj_root, "figures", "manuscript", "si", "MANIFEST.csv"), row.names = FALSE, fileEncoding = "UTF-8")
+knitr::kable(manifest, caption = "Manifest (also written to figures/manuscript/si/MANIFEST.csv)")
+```
