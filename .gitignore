@@ -20,3 +20,8 @@ data_input/external/rivm/MicroplasticsERA_water/
 
 # render logs
 data_output/render_*.log
+manuscript/Savoca et al._W2W river plastics_complete main text_near final_v2.docx
+manuscript/Savoca et al._W2W river plastics_SI_v1_sc_MSS.docx
+
+# Manuscript drafts (unpublished; not for the repository)
+manuscript/*.docx
