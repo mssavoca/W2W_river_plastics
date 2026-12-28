@@ -60,9 +60,10 @@ ms_bin_edges <- function(window, range_um, per_decade = 10, snap = numeric(0)) {
 #' @param windows Fit windows (µm): one c(lower, upper) for every shape, or a
 #'   list(all, fragment, fiber) of per-shape windows (fibers use a higher floor;
 #'   AGENTS.md).
+#' @param include_curves Include the plotted differential curves in the result.
 #' @return list(plot, fits, bins): the ggplot, the fit table and the binned data.
 plot_length_psd_differential <- function(particles, windows = c(100, 500), per_decade = 10,
-                                         base_size = 10) {
+                                         base_size = 10, include_curves = FALSE) {
   if (!is.list(windows)) windows <- list(all = windows, fragment = windows, fiber = windows)
   win <- function(shape) windows[[shape]]
   rivers <- sort(unique(particles$sample_location))
@@ -147,6 +148,7 @@ plot_length_psd_differential <- function(particles, windows = c(100, 500), per_d
     ggplot2::scale_fill_manual(NULL, values = MS_SHAPE_COLS, guide = "none") +
     ggplot2::guides(colour = ggplot2::guide_legend(override.aes = list(linetype = "solid", linewidth = 0.9, size = 1.6, alpha = 1))) +
     ms_theme(base_size)
+  if (include_curves) return(list(plot = p, fits = fits, bins = bins, curves = lines))
   list(plot = p, fits = fits, bins = bins)
 }
 
@@ -225,4 +227,36 @@ slope_literature_rows <- function(forest) {
     dplyr::transmute(source = src(.data$Source), row = .data$row, a_psd = -.data$alpha_abs,
                      lo = a_psd - .data$ci_mult * .data$se, hi = a_psd + .data$ci_mult * .data$se,
                      interval = ifelse(.data$se_kind == "SE", "95% CI (±1.96 SE)", "±1 SD (as reported)"))
+}
+
+
+#' Observed buoyant share by depth, with particle-level binomial intervals.
+plot_psd_buoyancy <- function(data) {
+  ggplot2::ggplot(data, ggplot2::aes(.data$depth, .data$prop)) +
+    ggplot2::geom_col(width = 0.6, fill = "#0072B2") +
+    ggplot2::geom_errorbar(ggplot2::aes(ymin = .data$low95, ymax = .data$high95), width = 0.15) +
+    ggplot2::geom_text(ggplot2::aes(y = 0.04, label = paste(.data$k, "/", .data$n)),
+                       colour = "white") +
+    ggplot2::scale_y_continuous(labels = scales::label_percent()) +
+    ggplot2::labs(x = NULL, y = "Buoyant (PP + PE) share of particles") +
+    ms_theme(11)
+}
+
+#' Differential particle-size distributions by metric, shape and river.
+plot_psd_metric_fits <- function(data, rivers) {
+  river_cols <- stats::setNames(c("#CC79A7", "#56B4E9", "#009E73", "#E69F00"), rivers)
+  bins <- dplyr::filter(data, .data$series == "bins", .data$dN_dSize > 0)
+  curves <- dplyr::filter(data, .data$series == "curve", .data$in_window)
+  ggplot2::ggplot() +
+    ggplot2::geom_point(data = bins, ggplot2::aes(.data$x, .data$dN_dSize,
+                                                 colour = .data$river, alpha = .data$in_window), size = 0.8) +
+    ggplot2::geom_line(data = curves, ggplot2::aes(.data$x, .data$dN_dSize, colour = .data$river),
+                       linewidth = 0.7) +
+    ggplot2::scale_alpha_manual(values = c("FALSE" = 0.2, "TRUE" = 0.85), guide = "none") +
+    ggplot2::scale_colour_manual(NULL, values = river_cols) +
+    ggplot2::scale_x_log10(labels = scales::label_log()) +
+    ggplot2::scale_y_log10(labels = scales::label_log()) +
+    ggplot2::facet_grid(shape ~ metric, scales = "free") +
+    ggplot2::labs(x = "Particle size", y = "Particles per unit size, dN/d(size)") +
+    ms_theme(11)
 }

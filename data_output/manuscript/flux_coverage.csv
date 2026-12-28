@@ -1,0 +1,9 @@
+basis,river,expected_hours,available_hours,missing_hours,partial_hours,coverage_pct,missing_local_hours,neighbour_max_m3s,missing_bound_particles,missing_bound_pct_of_total
+MAIN,San Lorenzo,408,408,0,0,100,,,0,0
+MAIN,Pajaro,360,360,0,0,100,,,0,0
+MAIN,Salinas,408,408,0,2,100,,,0,0
+MAIN,Carmel,504,503,1,56,99.8015873015873,2024-02-08T20:00:00-0800,28.883136,44595561.984000005,0.14585879160247928
+RAW,San Lorenzo,408,408,0,0,100,,,0,0
+RAW,Pajaro,360,360,0,0,100,,,0,0
+RAW,Salinas,408,408,0,2,100,,,0,0
+RAW,Carmel,504,503,1,56,99.8015873015873,2024-02-08T20:00:00-0800,28.883136,23222041.343999997,0.07433591511504363

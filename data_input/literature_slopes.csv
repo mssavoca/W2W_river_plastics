@@ -1,0 +1,7 @@
+source,row,a_psd,lo,hi,interval
+Wang et al. 2026 (Dutch rivers),"Rhine, Lobith",-3.89,-4.25,-3.53,95% CI (±1.96 SE)
+Wang et al. 2026 (Dutch rivers),"Meuse, Eijsden",-3.19,-3.77,-2.61,95% CI (±1.96 SE)
+Wang et al. 2026 (Dutch rivers),Combined,-3.65,-3.86,-3.44,95% CI (±1.96 SE)
+Kooi et al. 2021,Freshwater default,-2.64,-2.66,-2.62,95% CI (±1.96 SE)
+Segur et al. 2026 (ocean and air),Fragments,-2.66,-3.34,-1.98,±1 SD (as reported)
+Segur et al. 2026 (ocean and air),Fibers,-1.86,-2.22,-1.50,±1 SD (as reported)
