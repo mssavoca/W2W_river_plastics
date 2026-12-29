@@ -517,6 +517,11 @@ manuscript_psd <- function(out_data = "data_output/manuscript", out_fig = "figur
                    leave_one_river = psd_leave_one_river(concentrations, all_slopes, lim),
                    rescaling_floor_share = psd_floor_share(all_slopes, lim),
                    buoyancy = buoyancy,
+                   polymer_densities = polymer_density_lookup() |>
+                     tibble::add_row(polymer_group = "other (default)", density_g_cm3 = 1.10,
+                             source_note = "Kooi et al. (2021), mean for surface waters") |>
+                     transmute(polymer_group, density_g_cm3, source_note,
+                               class_freshwater = if_else(density_g_cm3 < 1, "buoyant", "settling")),
                    particle_metrics = psd_particle_metrics(lapply(groups, filter, in_limits(length_um, lim)))))
   dir.create(out_data, showWarnings = FALSE, recursive = TRUE)
   for (name in names(tables)) readr::write_csv(tables[[name]], file.path(out_data, paste0(name, ".csv")))

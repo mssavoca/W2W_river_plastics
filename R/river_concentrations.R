@@ -651,6 +651,9 @@ run_river_concentrations <- function(out_data = "data_output/manuscript",
   names(tables) <- names(analyses$main)
   tables$basis_comparison <- river_basis_comparison(inputs, matrices)
   tables$blank_inventory <- inputs$blank_inventory
+  tables$sample_concentrations <- bind_rows(main = inputs$main$samples, raw = inputs$raw$samples, .id = "basis") |>
+    select(basis, id, river, depth, date, season, volume_L, aliquot_factor,
+           observed_particles, extrapolated_particles, conc_L)
   dir.create(out_data, recursive = TRUE, showWarnings = FALSE)
   for (name in names(tables)) {
     readr::write_csv(tables[[name]], file.path(out_data, paste0(name, ".csv")))

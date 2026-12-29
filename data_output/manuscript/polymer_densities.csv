@@ -1,0 +1,15 @@
+polymer_group,density_g_cm3,source_note,class_freshwater
+polyethylene,0.94,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",buoyant
+polypropylene,0.9,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",buoyant
+styrenic polymers,1.05,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+PTFE,2.2,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+polyester/PET,1.38,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+polycarbonate,1.2,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+polyurethane,1.2,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+polyamide/acrylamide,1.14,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+acrylic polymers,1.18,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+vinyl polymers,1.25,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+halogenated vinyl polymers,1.35,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+silicone polymers,1.05,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+cellulose derivatives,1.5,"Hidalgo-Ruz et al. (2012) Table 2, doi:10.1021/es2031505",settling
+other (default),1.1,"Kooi et al. (2021), mean for surface waters",settling

@@ -1,0 +1,114 @@
+basis,id,river,depth,date,season,volume_L,aliquot_factor,observed_particles,extrapolated_particles,conc_L
+main,CRR20231207SD,Carmel,subsurface,2023-12-07,Season 1,200,1,279,279,1.395
+main,CRR20231207SS,Carmel,surface,2023-12-07,Season 1,200,1,351,351,1.755
+main,CRR20240116SS,Carmel,surface,2024-01-16,Season 1,200,1,6,6,0.03
+main,CRR20240124SD,Carmel,subsurface,2024-01-24,Season 1,200,1,27,27,0.135
+main,CRR20240124SS,Carmel,surface,2024-01-24,Season 1,200,1,40,40,0.2
+main,CRR20240206SD,Carmel,subsurface,2024-02-06,Season 1,200,1,23,23,0.115
+main,CRR20240206SS,Carmel,surface,2024-02-06,Season 1,200,1,8,8,0.04
+main,CRR20240506SD,Carmel,subsurface,2024-05-06,Season 1,200,1,13,13,0.065
+main,CRR20240506SS,Carmel,surface,2024-05-06,Season 1,200,1,25,25,0.125
+main,CRR20250214SD,Carmel,subsurface,2025-02-14,Season 2,200,10,3,30,0.15
+main,CRR20250214SS,Carmel,surface,2025-02-14,Season 2,200,5,1,5,0.025
+main,CRR20250313SD,Carmel,subsurface,2025-03-13,Season 2,200,1.8282342657342658,2,3.6564685314685317,0.01828234265734266
+main,CRR20250318SD,Carmel,subsurface,2025-03-18,Season 2,200,10,13,130,0.65
+main,CRR20250318SS,Carmel,surface,2025-03-18,Season 2,200,5,9,45,0.225
+main,PRR20231218SD,Pajaro,subsurface,2023-12-18,Season 1,200,1,76,76,0.38
+main,PRR20231218SS,Pajaro,surface,2023-12-18,Season 1,200,1,162,162,0.81
+main,PRR20240123SD,Pajaro,subsurface,2024-01-23,Season 1,200,1,405,405,2.025
+main,PRR20240123SS,Pajaro,surface,2024-01-23,Season 1,200,1,211,211,1.055
+main,PRR20240208SD,Pajaro,subsurface,2024-02-08,Season 1,200,1,5,5,0.025
+main,PRR20240208SS,Pajaro,surface,2024-02-08,Season 1,200,1,42,42,0.21
+main,PRR20240501SD,Pajaro,subsurface,2024-05-01,Season 1,200,1,3,3,0.015
+main,PRR20240501SS,Pajaro,surface,2024-05-01,Season 1,200,1,8,8,0.04
+main,PRR20250207SD,Pajaro,subsurface,2025-02-07,Season 2,200,5,2,10,0.05
+main,PRR20250207SS,Pajaro,surface,2025-02-07,Season 2,200,1,12,12,0.06
+main,PRR20250218SD,Pajaro,subsurface,2025-02-18,Season 2,200,10,15,150,0.75
+main,PRR20250218SS,Pajaro,surface,2025-02-18,Season 2,200,5,7,35,0.175
+main,PRR20250306SD,Pajaro,subsurface,2025-03-06,Season 2,200,1,44,44,0.22
+main,PRR20250306SS,Pajaro,surface,2025-03-06,Season 2,200,1,6,6,0.03
+main,SLR20231220SD,San Lorenzo,subsurface,2023-12-20,Season 1,200,1,207,207,1.035
+main,SLR20231220SS,San Lorenzo,surface,2023-12-20,Season 1,200,1,332,332,1.66
+main,SLR20240122SD,San Lorenzo,subsurface,2024-01-22,Season 1,200,1,25,25,0.125
+main,SLR20240122SS,San Lorenzo,surface,2024-01-22,Season 1,200,1.4551293398963638,89,129.50651125077638,0.647532556253882
+main,SLR20240330SD,San Lorenzo,subsurface,2024-03-30,Season 1,200,1,35,35,0.175
+main,SLR20240330SS,San Lorenzo,surface,2024-03-30,Season 1,200,1,39,39,0.195
+main,SLR20240430SD,San Lorenzo,subsurface,2024-04-30,Season 1,200,1,14,14,0.07
+main,SLR20240430SS,San Lorenzo,surface,2024-04-30,Season 1,200,1,2,2,0.01
+main,SLR20250205SD,San Lorenzo,subsurface,2025-02-05,Season 2,200,10,2,20,0.1
+main,SLR20250205SS,San Lorenzo,surface,2025-02-05,Season 2,200,10,2,20,0.1
+main,SLR20250220SD,San Lorenzo,subsurface,2025-02-20,Season 2,200,8,5,40,0.2
+main,SLR20250220SS,San Lorenzo,surface,2025-02-20,Season 2,200,10,5,50,0.25
+main,SLR20250308SD,San Lorenzo,subsurface,2025-03-08,Season 2,200,10,37,370,1.85
+main,SLR20250308SS,San Lorenzo,surface,2025-03-08,Season 2,200,5,9,45,0.225
+main,SRR20231207SD,Salinas,subsurface,2023-12-07,Season 1,200,1,58,58,0.29
+main,SRR20231207SS,Salinas,surface,2023-12-07,Season 1,200,1,129,129,0.645
+main,SRR20240205SD,Salinas,subsurface,2024-02-05,Season 1,200,1,12,12,0.06
+main,SRR20240205SS,Salinas,surface,2024-02-05,Season 1,200,1,22,22,0.11
+main,SRR20240221SD,Salinas,subsurface,2024-02-21,Season 1,200,3.3333333333333335,10,33.333333333333336,0.16666666666666669
+main,SRR20240221SS,Salinas,surface,2024-02-21,Season 1,200,1,9,9,0.045
+main,SRR20240303SD,Salinas,subsurface,2024-03-03,Season 1,200,3.3333333333333335,3,10,0.05
+main,SRR20240303SS,Salinas,surface,2024-03-03,Season 1,200,1,92,92,0.46
+main,SRR20240429SD,Salinas,subsurface,2024-04-29,Season 1,200,1,31,31,0.155
+main,SRR20240429SS,Salinas,surface,2024-04-29,Season 1,200,1,3,3,0.015
+main,SRR20250303SS,Salinas,surface,2025-03-03,Season 2,200,1,9,9,0.045
+main,SRR20250314SS,Salinas,surface,2025-03-14,Season 2,200,10,5,50,0.25
+main,SRR20250403SD,Salinas,subsurface,2025-04-03,Season 2,200,2,72,144,0.72
+main,SRR20250403SS,Salinas,surface,2025-04-03,Season 2,200,1.8153846153846156,6,10.892307692307693,0.054461538461538464
+raw,CRR20231207SD,Carmel,subsurface,2023-12-07,Season 1,200,1,3,3,0.015
+raw,CRR20231207SS,Carmel,surface,2023-12-07,Season 1,200,1,241,241,1.205
+raw,CRR20240116SS,Carmel,surface,2024-01-16,Season 1,200,1,10,10,0.05
+raw,CRR20240124SD,Carmel,subsurface,2024-01-24,Season 1,200,1,61,61,0.305
+raw,CRR20240124SS,Carmel,surface,2024-01-24,Season 1,200,1,10,10,0.05
+raw,CRR20240206SD,Carmel,subsurface,2024-02-06,Season 1,200,1,33,33,0.165
+raw,CRR20240206SS,Carmel,surface,2024-02-06,Season 1,200,1,5,5,0.025
+raw,CRR20240506SD,Carmel,subsurface,2024-05-06,Season 1,200,1,12,12,0.06
+raw,CRR20240506SS,Carmel,surface,2024-05-06,Season 1,200,1,27,27,0.135
+raw,CRR20250214SD,Carmel,subsurface,2025-02-14,Season 2,200,10,4,40,0.2
+raw,CRR20250214SS,Carmel,surface,2025-02-14,Season 2,200,5,2,10,0.05
+raw,CRR20250313SD,Carmel,subsurface,2025-03-13,Season 2,200,1.8282342657342658,16,29.251748251748253,0.14625874125874125
+raw,CRR20250318SD,Carmel,subsurface,2025-03-18,Season 2,200,10,18,180,0.9
+raw,CRR20250318SS,Carmel,surface,2025-03-18,Season 2,200,5,19,95,0.475
+raw,PRR20231218SD,Pajaro,subsurface,2023-12-18,Season 1,200,1,129,129,0.645
+raw,PRR20231218SS,Pajaro,surface,2023-12-18,Season 1,200,1,81,81,0.405
+raw,PRR20240123SD,Pajaro,subsurface,2024-01-23,Season 1,200,1,463,463,2.315
+raw,PRR20240123SS,Pajaro,surface,2024-01-23,Season 1,200,1,207,207,1.035
+raw,PRR20240208SD,Pajaro,subsurface,2024-02-08,Season 1,200,1,6,6,0.03
+raw,PRR20240208SS,Pajaro,surface,2024-02-08,Season 1,200,1,44,44,0.22
+raw,PRR20240501SD,Pajaro,subsurface,2024-05-01,Season 1,200,1,3,3,0.015
+raw,PRR20240501SS,Pajaro,surface,2024-05-01,Season 1,200,1,10,10,0.05
+raw,PRR20250207SD,Pajaro,subsurface,2025-02-07,Season 2,200,5,5,25,0.125
+raw,PRR20250207SS,Pajaro,surface,2025-02-07,Season 2,200,1,17,17,0.085
+raw,PRR20250218SD,Pajaro,subsurface,2025-02-18,Season 2,200,10,20,200,1
+raw,PRR20250218SS,Pajaro,surface,2025-02-18,Season 2,200,5,17,85,0.425
+raw,PRR20250306SD,Pajaro,subsurface,2025-03-06,Season 2,200,1,36,36,0.18
+raw,PRR20250306SS,Pajaro,surface,2025-03-06,Season 2,200,1,16,16,0.08
+raw,SLR20231220SD,San Lorenzo,subsurface,2023-12-20,Season 1,200,1,478,478,2.39
+raw,SLR20231220SS,San Lorenzo,surface,2023-12-20,Season 1,200,1,715,715,3.5749999999999997
+raw,SLR20240122SD,San Lorenzo,subsurface,2024-01-22,Season 1,200,1,21,21,0.105
+raw,SLR20240122SS,San Lorenzo,surface,2024-01-22,Season 1,200,1.4551293398963638,119,173.1603914476673,0.8658019572383365
+raw,SLR20240330SD,San Lorenzo,subsurface,2024-03-30,Season 1,200,1,44,44,0.22
+raw,SLR20240330SS,San Lorenzo,surface,2024-03-30,Season 1,200,1,53,53,0.265
+raw,SLR20240430SD,San Lorenzo,subsurface,2024-04-30,Season 1,200,1,18,18,0.09
+raw,SLR20240430SS,San Lorenzo,surface,2024-04-30,Season 1,200,1,2,2,0.01
+raw,SLR20250205SD,San Lorenzo,subsurface,2025-02-05,Season 2,200,10,4,40,0.2
+raw,SLR20250205SS,San Lorenzo,surface,2025-02-05,Season 2,200,10,8,80,0.4
+raw,SLR20250220SD,San Lorenzo,subsurface,2025-02-20,Season 2,200,8,3,24,0.12
+raw,SLR20250220SS,San Lorenzo,surface,2025-02-20,Season 2,200,10,13,130,0.65
+raw,SLR20250308SD,San Lorenzo,subsurface,2025-03-08,Season 2,200,10,49,490,2.45
+raw,SLR20250308SS,San Lorenzo,surface,2025-03-08,Season 2,200,5,12,60,0.3
+raw,SRR20231207SD,Salinas,subsurface,2023-12-07,Season 1,200,1,287,287,1.435
+raw,SRR20231207SS,Salinas,surface,2023-12-07,Season 1,200,1,65,65,0.325
+raw,SRR20240205SD,Salinas,subsurface,2024-02-05,Season 1,200,1,20,20,0.1
+raw,SRR20240205SS,Salinas,surface,2024-02-05,Season 1,200,1,19,19,0.095
+raw,SRR20240221SD,Salinas,subsurface,2024-02-21,Season 1,200,3.3333333333333335,7,23.333333333333336,0.11666666666666667
+raw,SRR20240221SS,Salinas,surface,2024-02-21,Season 1,200,1,14,14,0.07
+raw,SRR20240303SD,Salinas,subsurface,2024-03-03,Season 1,200,3.3333333333333335,3,10,0.05
+raw,SRR20240303SS,Salinas,surface,2024-03-03,Season 1,200,1,116,116,0.58
+raw,SRR20240429SD,Salinas,subsurface,2024-04-29,Season 1,200,1,49,49,0.245
+raw,SRR20240429SS,Salinas,surface,2024-04-29,Season 1,200,1,2,2,0.01
+raw,SRR20250303SD,Salinas,subsurface,2025-03-03,Season 2,200,1,47,47,0.23500000000000001
+raw,SRR20250303SS,Salinas,surface,2025-03-03,Season 2,200,1,12,12,0.060000000000000005
+raw,SRR20250314SS,Salinas,surface,2025-03-14,Season 2,200,10,8,80,0.4
+raw,SRR20250403SD,Salinas,subsurface,2025-04-03,Season 2,200,2,61,122,0.61
+raw,SRR20250403SS,Salinas,surface,2025-04-03,Season 2,200,1.8153846153846156,13,23.6,0.118
