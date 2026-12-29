@@ -1,0 +1,21 @@
+set,n_dates,n_particles,test,statistic_name,statistic,p,detail
+all,25,3064,Silhouette width,mean silhouette width,0.21458462587115432,NA,2 clusters
+all,25,3064,Clusters of dates vs. river,adjusted Rand index,-0.01876172607879922,0.7835,2 clusters
+all,25,3064,Clusters of dates vs. river,adjusted Rand index,-0.07257103430972843,0.953,4 clusters
+all,25,3064,Cluster stability,mean adjusted Rand index,0.4109832569700813,NA,2 clusters
+all,25,3064,Variation among dates vs. counting noise,mean Hellinger distance,0.5481770555848862,9.99000999000999e-4,0.444 expected from counting
+all,25,3064,PERMANOVA by river,R2,0.10534777292654486,0.6372,polymer and shape
+all,25,3064,PERMANOVA by river,R2,0.10910037106124748,0.5831,"polymer, shape and size"
+all,25,3064,Random forest,share of dates assigned to the right river,0.096,0.8154613466334164,0.19 expected by chance
+all,25,3064,Power of the PERMANOVA,power,0.7,NA,10% of particles river-specific
+all,25,3064,Power of the PERMANOVA,power,1,NA,20% of particles river-specific
+no_pre,25,2541,Silhouette width,mean silhouette width,0.22611846454280857,NA,2 clusters
+no_pre,25,2541,Clusters of dates vs. river,adjusted Rand index,-0.01876172607879922,0.7907,2 clusters
+no_pre,25,2541,Clusters of dates vs. river,adjusted Rand index,-0.07286954395402859,0.9608,4 clusters
+no_pre,25,2541,Cluster stability,mean adjusted Rand index,0.24760367177965398,NA,2 clusters
+no_pre,25,2541,Variation among dates vs. counting noise,mean Hellinger distance,0.5347002976159125,9.99000999000999e-4,0.452 expected from counting
+no_pre,25,2541,PERMANOVA by river,R2,0.11153329648416668,0.5834,polymer and shape
+no_pre,25,2541,PERMANOVA by river,R2,0.11470886823447983,0.5266,"polymer, shape and size"
+no_pre,25,2541,Random forest,share of dates assigned to the right river,0.076,0.9301745635910225,0.20 expected by chance
+no_pre,25,2541,Power of the PERMANOVA,power,0.7566666666666667,NA,10% of particles river-specific
+no_pre,25,2541,Power of the PERMANOVA,power,1,NA,20% of particles river-specific

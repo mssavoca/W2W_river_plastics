@@ -23,7 +23,7 @@ Read this before changing code, figures or manuscript text. README.md describes 
 
 These override anything older in this file for the river manuscript. The risk report still uses its 100–500 µm window.
 
-- **Code:** `R/river_data.R` (shared ingestion, size limits, concentrations; every river script must use it), `R/manuscript_psd.R`, `R/river_concentrations.R`, `R/storm_flux.R`, `R/size_detection_limit.R`. Run each with `Rscript` from the repository root (under 30 s each). Exports go to `data_output/manuscript/`, figures to `figures/manuscript/{main,si}/`.
+- **Code:** `R/river_data.R` (shared ingestion, size limits, concentrations; every river script must use it), `R/manuscript_psd.R`, `R/river_concentrations.R`, `R/storm_flux.R`, `R/size_detection_limit.R`, `R/river_sources.R` (particle types among rivers; about 1 minute). Run each with `Rscript` from the repository root (under 30 s each). Exports go to `data_output/manuscript/`, figures to `figures/manuscript/{main,si}/`.
 - **Size limits:** the Segur et al. (2026) procedure, 5 µm bins, applied once to the **pooled** river particles gives 115–480 µm. The same limits apply to every river, depth and shape. Particles outside them are dropped before any main-text concentration, polymer share, flux or slope is calculated. Fibers are fitted over 200–480 µm and are descriptive only.
 - **Slopes:** truncated power-law MLE (`tpl_mle()`). No C-PSD or two-segment slope is reported.
 - **Rescaling to 1–5000 µm:** river-specific slopes, reported as mean and median, plus the range across lower limits of 100–200 µm. The pooled slope is an SI comparison only.

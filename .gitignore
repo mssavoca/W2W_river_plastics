@@ -28,3 +28,6 @@ manuscript/*.docx
 
 # Local agent memory and working notes (never published)
 .claude/
+
+# Word lock files
+~$*

@@ -51,8 +51,9 @@ read_river_particles <- function(samples = read_river_samples(),
     mutate(id = fix_sample_id(sub("_[0-9]+$", "", Client_ID_MSSupdate))) |>
     filter(sample_type == "river water", id %in% samples$id) |>
     mutate(length_um = max_length_um, width_um = min_length_um,
-           shape = if_else(aspect_ratio >= 3, "fiber", "fragment")) |>
-    select(id, length_um, width_um, area_um2, aspect_ratio, shape, polymer = material_class) |>
+           shape = if_else(aspect_ratio >= 3, "fiber", "fragment"),
+           pre_ds = str_detect(sample_id, "PreDS")) |>      # scanned before density separation
+    select(id, length_um, width_um, area_um2, aspect_ratio, shape, polymer = material_class, pre_ds) |>
     left_join(select(samples, id, river, depth, date, season, aliquot_factor), by = "id")
 }
 
