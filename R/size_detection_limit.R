@@ -1,15 +1,7 @@
 # Run from the repository root with Rscript R/size_detection_limit.R.
-# The lower-floor screen below is an exploratory diagnostic. The manuscript
-# figure uses the pooled size_limits() window and its differential MLE.
-
-# Use evenly spaced log edges targeting half-octaves, then snap interior edges
-# to the 25 um grid. Keep the actual floor even if it is off-grid.
-lod_bin_edges <- function(floor, upper) {
-  n_bins <- ceiling(2 * log2(upper / floor))
-  edges <- exp(seq(log(floor), log(upper), length.out = n_bins + 1L))
-  edges <- unique(25 * round(edges[-c(1L, length(edges))] / 25))
-  c(floor, edges[edges > floor & edges < upper], upper)
-}
+# Draws the size-limit figure: how the pooled slope changes with the lower limit,
+# and how observed counts compare with the fitted power law outside the limits.
+# The limits themselves come from size_limits() in R/river_data.R.
 
 lod_integral <- function(lo, hi, a) {
   if (!is.finite(a)) return(rep(NA_real_, length(hi)))
@@ -24,77 +16,6 @@ lod_expected <- function(edges, window, a, n) {
   n * lod_integral(head(edges, -1), tail(edges, -1), a) /
     lod_integral(window[[1]], window[[2]], a)
 }
-
-lod_fit_ratios <- function(x, floor, upper, a, n) {
-  edges <- lod_bin_edges(floor, upper)
-  expected <- lod_expected(edges, c(floor, upper), a, n)
-  tested <- which(expected >= 50)
-  lod_counts(x, edges)[tested] / expected[tested]
-}
-
-lod_screen <- function(x, floors, upper) {
-  x <- sort(x[is.finite(x) & x >= floors[1] & x < upper])
-  fits <- vapply(floors, function(f) tpl_mle(x, f, upper), numeric(3))
-  a <- fits["a_psd", ]
-  se <- fits["se", ]
-  n <- fits["n", ]
-  delta <- outer(a, a, function(a_f, a_h) a_h - a_f)
-  compare <- upper.tri(delta) & rep(n >= 200, each = length(n))
-  stable <- is.finite(a) & rowSums(compare & abs(delta) > 0.25) == 0
-
-  fit_stats <- vapply(seq_along(floors), function(i) {
-    ratio <- lod_fit_ratios(x, floors[i], upper, a[i], n[i])
-    c(bins_tested = length(ratio), bins_failed = sum(ratio < 0.8 | ratio > 1.25),
-      ratio_min = if (length(ratio)) min(ratio) else NA_real_,
-      ratio_max = if (length(ratio)) max(ratio) else NA_real_)
-  }, numeric(4))
-  fit_pass <- is.finite(a) & fit_stats["bins_failed", ] == 0
-  list(x = x, floors = floors, upper = upper, a = a, se = se, n = n, delta = delta, compare = compare,
-       stable = stable, fit_stats = fit_stats, fit_pass = fit_pass,
-       selected = which(stable & fit_pass)[1L])
-}
-
-lod_candidates <- function(screen) {
-  s <- screen
-  floors <- s$floors
-  variance <- outer(s$se^2, s$se^2, function(var_f, var_h) var_h - var_f)
-  valid_z <- which(s$compare & is.finite(variance) & variance > 0)
-  z <- matrix(NA_real_, nrow = length(s$a), ncol = length(s$a))
-  z[valid_z] <- s$delta[valid_z] / sqrt(variance[valid_z])
-  max_delta <- vapply(seq_along(s$a), function(i) {
-    delta <- s$delta[i, s$compare[i, ]]
-    if (length(delta)) max(abs(delta)) else NA_real_
-  }, numeric(1))
-  min_p <- apply(z, 1L, function(row) {
-    if (all(is.na(row))) return(NA_real_)
-    2 * stats::pnorm(-max(abs(row), na.rm = TRUE))
-  })
-  undefined_z <- rowSums(s$compare & is.na(z))
-  strict_pass <- min_p >= 0.05
-  strict_pass[undefined_z > 0 & (is.na(strict_pass) | strict_pass)] <- NA
-
-  below_observed <- c(NA_integer_, lod_counts(s$x, floors))
-  below_expected <- c(NA_real_, vapply(seq_along(floors)[-1], function(i) {
-    lod_expected(floors[c(i - 1L, i)], c(floors[i], s$upper), s$a[i], s$n[i])
-  }, numeric(1)))
-  below_ratio <- below_observed / below_expected
-  # Exact one-sided 95% upper confidence bound, conditional on fitted expectation.
-  upper95 <- stats::qgamma(0.95, shape = below_observed + 1) / below_expected
-
-  colnames(z) <- paste0("nested_z_vs_", floors)
-  data.frame(floor_um = floors, n_window = s$n, a = s$a, se = s$se,
-             a_low95 = s$a - 1.96 * s$se, a_high95 = s$a + 1.96 * s$se,
-             higher_tested = rowSums(s$compare), max_abs_delta_a = max_delta,
-             stability_pass = s$stable, nested_min_p = min_p,
-             nested_undefined = undefined_z, nested_pass = strict_pass,
-             t(s$fit_stats), fit_pass = s$fit_pass, acceptable = s$stable & s$fit_pass,
-             below_lo_um = c(NA_real_, head(floors, -1)),
-             below_observed = below_observed, below_expected = below_expected,
-             below_ratio = below_ratio, below_ratio_upper95 = upper95,
-             deficit_pass = below_ratio < 0.8 & upper95 < 1,
-             z[, -1, drop = FALSE], check.names = FALSE)
-}
-
 
 lod_figure_data <- function(length_um, lim) {
   lo <- lim[["lo"]]
