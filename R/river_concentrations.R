@@ -88,6 +88,36 @@ river_particle_counts <- function(particles) {
     select(-aliquot_factor)
 }
 
+river_blank_id <- function(id) {
+  sub("_(lft|rt|[12]of2)$", "", id, ignore.case = TRUE)
+}
+
+river_campaign_blank <- function(id) {
+  grepl("^(CRR|SLR|SRR|PRR)", id)
+}
+
+river_blank_inventory <- function(main, raw, main_counts, raw_counts) {
+  totals <- function(blanks, counts) {
+    counts |>
+      group_by(sample_type, id) |>
+      summarise(plastic_count = sum(observed_particles), .groups = "drop") |>
+      right_join(blanks, by = c("sample_type", "id")) |>
+      mutate(plastic_count = coalesce(plastic_count, 0), present = TRUE)
+  }
+  full_join(totals(main, main_counts), totals(raw, raw_counts),
+            by = c("sample_type", "id"), suffix = c("_main", "_raw")) |>
+    transmute(id, type = if_else(str_detect(id, "LFB"), "lab-fortified blank", sample_type),
+              in_main_basis = coalesce(present_main, FALSE), in_raw_basis = coalesce(present_raw, FALSE),
+              used = type %in% RIVER_BLANK_TYPES,
+              reason = case_when(!used ~ "Lab-fortified spike-recovery blank",
+                                 !in_main_basis ~ "No particle records",
+                                 !in_raw_basis ~ "Absent from laboratory summary",
+                                 TRUE ~ "Present in both bases"),
+              plastic_count_main, plastic_count_raw,
+              is_river_campaign = type == "field blank" & river_campaign_blank(id)) |>
+    arrange(type, id)
+}
+
 read_river_concentration_bases <- function(
     summary_path = "data_input/Part_dets_summ_final.rds",
     particle_path = "data_input/Part_dets_comb.rds") {
@@ -99,7 +129,8 @@ read_river_concentration_bases <- function(
     mutate(id = fix_sample_id(Client_ID_MSSupdate), polymer = material_class) |>
     filter((sample_type == "river water" & sample_or_blank == "sample" &
               !str_detect(id, "Blank") & id %in% samples$id) |
-             (sample_type %in% RIVER_BLANK_TYPES & sample_or_blank == "blank"))
+             (sample_type %in% RIVER_BLANK_TYPES & sample_or_blank == "blank")) |>
+    mutate(id = if_else(sample_type %in% RIVER_BLANK_TYPES, river_blank_id(id), id))
   raw_blanks <- raw |> filter(sample_type %in% RIVER_BLANK_TYPES) |> distinct(sample_type, id)
   raw_counts <- raw |>
     filter(material_simple == "plastic") |>
@@ -107,12 +138,17 @@ read_river_concentration_bases <- function(
     summarise(observed_particles = sum(count), extrapolated_particles = sum(extrap_count),
               .groups = "drop")
 
-  # Use the named blank where available, including its split scans. Three unnamed
-  # lab blanks in the local export have distinct original sample IDs.
+  # Match normalized scan IDs to the summary when possible, then use the named blank.
   blank_records <- readRDS(particle_path) |>
     filter(sample_type %in% RIVER_BLANK_TYPES) |>
-    mutate(id = fix_sample_id(coalesce(Client_ID_MSSupdate, sample_id)),
-           polymer = material_class, aliquot_factor = 1)
+    mutate(scan_id = river_blank_id(sample_id),
+           client_blank_id = river_blank_id(Client_ID_MSSupdate)) |>
+    group_by(sample_type, scan_id) |>
+    mutate(id = coalesce(first(client_blank_id[grepl("LFB", client_blank_id)]),
+                         if_else(scan_id %in% raw_blanks$id, scan_id, NA_character_),
+                         first(client_blank_id, na_rm = TRUE), scan_id),
+           polymer = material_class, aliquot_factor = 1) |>
+    ungroup()
   main_blanks <- distinct(blank_records, sample_type, id)
   qc_blanks <- blank_records |>
     filter(!material_class %in% c("mineral", "organic matter"))
@@ -123,14 +159,18 @@ read_river_concentration_bases <- function(
     mutate(main_particles, sample_type = "river water"),
     filter(qc_blanks, in_limits(max_length_um, lim))
   ) |> river_particle_counts()
+  blank_inventory <- river_blank_inventory(main_blanks, raw_blanks, main_counts, raw_counts)
+  used_ids <- blank_inventory$id[blank_inventory$used]
 
   list(
-    lim = lim, particles = particles,
+    lim = lim, particles = particles, blank_inventory = blank_inventory,
     main = list(
       samples = sample_concentrations(particles, samples, lim) |>
         mutate(observed_particles = n_window,
                extrapolated_particles = n_window * aliquot_factor, volume_L = SAMPLE_VOLUME_L),
-      blanks = main_blanks, counts = main_counts, shapes = main_particles,
+      blanks = filter(main_blanks, id %in% used_ids),
+      counts = filter(main_counts, sample_type == "river water" | id %in% used_ids),
+      shapes = main_particles,
       shape_source = "QC-passed records inside the detection limits",
       window = lim, right_open = TRUE
     ),
@@ -138,7 +178,8 @@ read_river_concentration_bases <- function(
       samples = samples |>
         mutate(observed_particles = count_raw, extrapolated_particles = extrap_raw,
                conc_L = conc_raw_L, volume_L = SAMPLE_VOLUME_L),
-      blanks = raw_blanks, counts = raw_counts,
+      blanks = filter(raw_blanks, id %in% used_ids),
+      counts = filter(raw_counts, sample_type == "river water" | id %in% used_ids),
       # The raw summary is aggregated by polymer and does not contain shape.
       shapes = filter(particles, in_limits(length_um, RIVER_RAW_WINDOW)),
       shape_source = "QC-passed records in the nominal raw window (shape proxy)",
@@ -179,8 +220,6 @@ river_concentration_anova <- function(samples) {
   if (any(!is.finite(samples$conc_L) | samples$conc_L < 0)) {
     stop("ANOVA requires finite, nonnegative concentrations.")
   }
-  zeros <- samples$id[samples$conc_L == 0]
-  status <- if (length(zeros)) "Fit on positive concentrations only" else "Complete"
   model <- lm(log10(conc_L) ~ river + season + depth,
               data = filter(samples, conc_L > 0) |>
                 mutate(river = factor(river, levels = RIVERS),
@@ -190,11 +229,23 @@ river_concentration_anova <- function(samples) {
                                season = contr.treatment(c("Season 1", "Season 2")),
                                depth = contr.treatment(c("subsurface", "surface"))),
               na.action = na.fail)
+  cf <- summary(model)$coefficients
+  ci <- confint(model)
+  coefficients <- tibble(term = rownames(cf), estimate = cf[, 1], std_error = cf[, 2],
+                         t = cf[, 3], p = cf[, 4], ci_low = ci[, 1], ci_high = ci[, 2],
+                         reference_river = "San Lorenzo", reference_season = "Season 1",
+                         reference_depth = "subsurface")
+  list(anova = river_anova_table(model, samples), anova_coefficients = coefficients)
+}
+
+river_anova_table <- function(model, samples) {
+  zeros <- samples$id[samples$conc_L == 0]
+  status <- if (length(zeros)) "Fit on positive concentrations only" else "Complete"
   s <- summary(model)
   f_stat <- s$fstatistic
   a <- car::Anova(model, type = "II")
   terms <- setdiff(rownames(a), "Residuals")
-  tab <- bind_rows(
+  bind_rows(
     tibble(term = "overall", df = f_stat[[2L]], f = f_stat[[1L]],
            p = pf(f_stat[[1L]], f_stat[[2L]], f_stat[[3L]], lower.tail = FALSE), r2 = s$r.squared),
     tibble(term = terms, df = a[terms, "Df"], f = a[terms, "F value"],
@@ -202,13 +253,16 @@ river_concentration_anova <- function(samples) {
   ) |>
     mutate(df_residual = df.residual(model), n_samples = nrow(samples), n_model = nobs(model),
            n_zero = length(zeros), zero_ids = paste(zeros, collapse = " | "), status = status)
-  cf <- s$coefficients
-  ci <- confint(model)
-  coefficients <- tibble(term = rownames(cf), estimate = cf[, 1], std_error = cf[, 2],
-                         t = cf[, 3], p = cf[, 4], ci_low = ci[, 1], ci_high = ci[, 2],
-                         reference_river = "San Lorenzo", reference_season = "Season 1",
-                         reference_depth = "subsurface")
-  list(anova = tab, anova_coefficients = coefficients)
+}
+
+river_date_averaged_anova <- function(samples) {
+  dates <- samples |>
+    group_by(river, date, season) |>
+    summarise(conc_L = mean(conc_L), .groups = "drop") |>
+    mutate(id = paste(river, date))
+  model <- lm(log10(conc_L) ~ river + season, data = dates, subset = conc_L > 0,
+              na.action = na.fail)
+  river_anova_table(model, dates)
 }
 
 river_polymer_matrices <- function(basis) {
@@ -283,33 +337,46 @@ river_polymer_permanova <- function(proportions, group, permutations = 9999L,
 
 river_blank_sensitivity <- function(samples, matrices) {
   field <- matrices[["field blank"]]
-  field_total <- rowSums(field)
-  # Compare counts on the observed aliquot scale. Subtract field-blank means
-  # before multiplying the residual counts by the river sample's aliquot factor.
-  corrected <- sweep(matrices[["river water"]], 2, colMeans(field), "-")
-  corrected[corrected < 0] <- 0
-  field_p95 <- unname(quantile(field_total, .95))
-  samples <- samples |>
-    mutate(corrected_L = rowSums(corrected)[id] * aliquot_factor / volume_L)
+  campaign <- field[river_campaign_blank(rownames(field)), , drop = FALSE]
+  river <- matrices[["river water"]][samples$id, , drop = FALSE]
+  total <- samples$observed_particles
+  aliquot_factor <- samples$aliquot_factor
+  by_polymer <- function(blanks) {
+    rowSums(pmax(sweep(river, 2, colMeans(blanks), "-"), 0)) * aliquot_factor
+  }
+  mean_blank <- mean(rowSums(field))
   blank_summary <- bind_rows(lapply(RIVER_BLANK_TYPES, function(type) {
     totals <- rowSums(matrices[[type]])
     tibble(group = type, n_samples = length(totals), median_count = median(totals),
            mean_count = mean(totals), max_count = max(totals),
            p95_count = quantile(totals, .95), n_zero = sum(totals == 0))
   })) |> mutate(grouping = "blank_type", .before = 1)
-  river_summary <- river_summary_groups(samples, function(x) {
-    before <- mean(x$conc_L)
-    after <- mean(x$corrected_L)
-    tibble(n_samples = nrow(x), uncorrected_mean_L = before, corrected_mean_L = after,
-           percent_change = 100 * (after / before - 1),
-           field_blank_median_count = median(field_total), field_blank_p95_count = field_p95,
-           n_below_field_median = sum(x$observed_particles < median(field_total)),
-           n_below_field_p95 = sum(x$observed_particles < field_p95),
-           method = paste("Subtract mean field-blank count by polymer on observed-count scale;",
-                          "floor each residual at zero, scale by the river aliquot factor,",
-                          "then divide by sample volume. Include zero-count blanks."))
-  })
-  bind_rows(blank_summary, river_summary)
+  summarize_correction <- function(corrected, blanks, method, scenario) {
+    totals <- rowSums(blanks)
+    blank_median <- median(totals)
+    blank_p95 <- unname(quantile(totals, .95))
+    samples$corrected_L <- corrected / samples$volume_L
+    river_summary_groups(samples, function(x) {
+      before <- mean(x$conc_L)
+      after <- mean(x$corrected_L)
+      tibble(n_samples = nrow(x), uncorrected_mean_L = before, corrected_mean_L = after,
+             percent_change = 100 * (after / before - 1), n_field_blanks = length(totals),
+             field_blank_median_count = blank_median, field_blank_p95_count = blank_p95,
+             n_below_field_median = sum(x$observed_particles < blank_median),
+             n_below_field_p95 = sum(x$observed_particles < blank_p95),
+             method = method, scenario = scenario)
+    })
+  }
+  bind_rows(
+    blank_summary,
+    summarize_correction(by_polymer(field), field, "By polymer at aliquot scale", "All field blanks"),
+    summarize_correction(pmax(total - mean_blank, 0) * aliquot_factor, field,
+                         "Total count at aliquot scale", "All field blanks"),
+    summarize_correction(pmax(total * aliquot_factor - mean_blank, 0), field,
+                         "Total count at whole-sample scale", "All field blanks"),
+    summarize_correction(by_polymer(campaign), campaign,
+                         "By polymer at aliquot scale", "River campaign field blanks")
+  )
 }
 
 river_source_evidence <- function(basis, matrix, permutations = 9999L) {
@@ -401,22 +468,18 @@ read_river_daily_flow <- function(path = "data_input/usgs") {
 }
 
 river_concentration_flow_data <- function(samples, large, daily_flow, small_label) {
-  small <- samples |>
-    group_by(river, date) |>
+  large_label <- river_window_label(RIVER_LARGE_WINDOW)
+  # Both panels average the measurements from samples collected on each date.
+  bind_rows(mutate(samples, panel = small_label), mutate(large, panel = large_label)) |>
+    group_by(panel, river, date) |>
     summarise(conc_L = mean(conc_L), n_samples = n(), .groups = "drop") |>
-    mutate(panel = small_label, aggregation = "mean across samples")
-  # Fig. 2B stacks the individual large-particle measurements by date.
-  large <- large |>
-    group_by(river, date) |>
-    summarise(conc_L = sum(conc_L), n_samples = n(), .groups = "drop") |>
-    mutate(panel = river_window_label(RIVER_LARGE_WINDOW), aggregation = "sum across samples")
-  bind_rows(small, large) |>
+    mutate(aggregation = "mean across samples per date") |>
     group_by(panel, river) |>
     mutate(max_conc_L = max(conc_L), arrow_start = conc_L + .15 * max_conc_L,
            arrow_end = conc_L + .05 * max_conc_L) |>
     ungroup() |>
     full_join(
-      tidyr::crossing(daily_flow, panel = c(small_label, river_window_label(RIVER_LARGE_WINDOW))),
+      tidyr::crossing(daily_flow, panel = c(small_label, large_label)),
       by = c("panel", "river", "date")
     ) |>
     group_by(panel, river) |>
@@ -462,11 +525,10 @@ plot_river_concentration_flow <- function(dat, small_label) {
   }
   labels <- c(sprintf("Microplastics per L\n(%s)", small_label),
               sprintf("Putative MPs per L\n(%s)", river_window_label(RIVER_LARGE_WINDOW)))
-  subtitles <- c("Mean across samples per date", "Sum across samples per date")
   plots <- lapply(seq_along(RIVERS), function(i) {
     lapply(seq_along(labels), function(j) {
       draw_panel(c(small_label, river_window_label(RIVER_LARGE_WINDOW))[j], RIVERS[i], labels[j],
-                 subtitle = if (i == 1L) subtitles[j], tag = if (i == 1L) LETTERS[j],
+                 subtitle = if (i == 1L) "Mean across samples per date", tag = if (i == 1L) LETTERS[j],
                  bottom = i == length(RIVERS))
     })
   })
@@ -566,7 +628,8 @@ river_analyze_concentrations <- function(basis, large, matrices, B = 10000L, per
          concentration_summary = river_concentration_summary(basis$samples, B)),
     river_concentration_anova(basis$samples),
     river_polymer_bootstrap(matrices, B),
-    list(permanova = river_polymer_permanova(do.call(rbind, proportions), groups, permutations) |>
+    list(anova_date_averaged = river_date_averaged_anova(basis$samples),
+         permanova = river_polymer_permanova(do.call(rbind, proportions), groups, permutations) |>
            mutate(grouping = "sample type", n_zero_excluded = sum(vapply(matrices, nrow, integer(1))) -
                     length(groups)),
          blank_sensitivity = river_blank_sensitivity(basis$samples, matrices),
@@ -587,6 +650,7 @@ run_river_concentrations <- function(out_data = "data_output/manuscript",
   })
   names(tables) <- names(analyses$main)
   tables$basis_comparison <- river_basis_comparison(inputs, matrices)
+  tables$blank_inventory <- inputs$blank_inventory
   dir.create(out_data, recursive = TRUE, showWarnings = FALSE)
   for (name in names(tables)) {
     readr::write_csv(tables[[name]], file.path(out_data, paste0(name, ".csv")))

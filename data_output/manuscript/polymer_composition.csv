@@ -93,26 +93,26 @@ raw,field blank,polymethacrylates,0,0,0,0,0,19,16,3
 raw,field blank,polysiloxanes,0,0,0,0,0,19,16,3
 raw,field blank,polyvinylalcohols,0,0,0,0,0,19,16,3
 raw,field blank,polyvinylethers,0,0,0,0,0,19,16,3
-raw,lab blank,poly(ethylene),114,45.6,32.9941891413144,19.593410733930973,46.85070218747756,30,26,4
-raw,lab blank,poly(propylene),30,12,22.74424429560253,10.078143948581133,37.21929377569233,30,26,4
-raw,lab blank,polyhaloolefins (vinylhalides),15,6,16.685945633314052,5.769230769230769,29.388555523423943,30,26,4
-raw,lab blank,poly(esters/ethers/diglycidylethers/terephthalates)s,30,12,11.833644846579725,4.9779470269546096,20.036639839494434,30,26,4
-raw,lab blank,polymethacrylates,6,2.4,3.8776047027608134,0.0651890482398957,8.974358974358974,30,26,4
-raw,lab blank,"polystyrenes (polyphenylethylenes, -methylstyrene)",11,4.4,3.3979219561289145,0.33280724627736225,8.588056680161944,30,26,4
-raw,lab blank,polyurethanes (isocyanates),7,2.8,2.603624445729709,0.2564102564102564,5.524387892808946,30,26,4
-raw,lab blank,poly(acrylamide/amid)s,5,2,2.2135888940081623,0.24833923139007882,5.23918172223257,30,26,4
-raw,lab blank,polyvinylethers,16,6.4,1.4051861509488628,0,3.788208025496161,30,26,4
-raw,lab blank,polyvinylesters,10,4,1.0443318204245946,0,2.3618367953782764,30,26,4
-raw,lab blank,acrylonitrile butadiene styrene (abs),1,0.4,0.42735042735042733,0,1.282051282051282,30,26,4
-raw,lab blank,polyacrylonitriles (nitriles),1,0.4,0.2564102564102564,0,0.7692307692307693,30,26,4
-raw,lab blank,polyhydroxy(meth)acrylates,1,0.4,0.20242914979757085,0,0.6072874493927125,30,26,4
-raw,lab blank,ethylene-vinyl acetate,1,0.4,0.18315018315018314,0,0.5494505494505495,30,26,4
-raw,lab blank,polyacrylates (propenoates),2,0.8,0.1303780964797914,0,0.3911342894393742,30,26,4
-raw,lab blank,cellulose derivatives (ether cellulose),0,0,0,0,0,30,26,4
-raw,lab blank,poly(ether)ketones (polyketones),0,0,0,0,0,30,26,4
-raw,lab blank,poly(tetrafluoroethylene),0,0,0,0,0,30,26,4
-raw,lab blank,polycarbonates,0,0,0,0,0,30,26,4
-raw,lab blank,polyethersulfones (polysulfone),0,0,0,0,0,30,26,4
-raw,lab blank,polyimides,0,0,0,0,0,30,26,4
-raw,lab blank,polysiloxanes,0,0,0,0,0,30,26,4
-raw,lab blank,polyvinylalcohols,0,0,0,0,0,30,26,4
+raw,lab blank,poly(propylene),7,9.333333333333334,23.553719008264462,2.4793388429752063,50,13,11,2
+raw,lab blank,poly(esters/ethers/diglycidylethers/terephthalates)s,16,21.333333333333332,19.790005316321103,5.901116427432217,35.44657097288676,13,11,2
+raw,lab blank,polyhaloolefins (vinylhalides),8,10.666666666666666,18.660287081339714,0.9569377990430622,40.90909090909091,13,11,2
+raw,lab blank,poly(ethylene),23,30.666666666666668,17.830216035957662,4.186602870813397,37.519936204146724,13,11,2
+raw,lab blank,polymethacrylates,5,6.666666666666667,9.011164274322168,0,19.617224880382775,13,11,2
+raw,lab blank,"polystyrenes (polyphenylethylenes, -methylstyrene)",6,8,4.610700304480209,0,12.875163114397564,13,11,2
+raw,lab blank,poly(acrylamide/amid)s,2,2.6666666666666665,1.6528925619834711,0,4.958677685950413,13,11,2
+raw,lab blank,polyurethanes (isocyanates),3,4,1.4354066985645932,0,4.30622009569378,13,11,2
+raw,lab blank,acrylonitrile butadiene styrene (abs),1,1.3333333333333333,1.01010101010101,0,3.03030303030303,13,11,2
+raw,lab blank,polyvinylethers,1,1.3333333333333333,1.01010101010101,0,3.03030303030303,13,11,2
+raw,lab blank,polyvinylesters,2,2.6666666666666665,0.9569377990430622,0,2.8708133971291865,13,11,2
+raw,lab blank,polyhydroxy(meth)acrylates,1,1.3333333333333333,0.4784688995215311,0,1.4354066985645932,13,11,2
+raw,lab blank,cellulose derivatives (ether cellulose),0,0,0,0,0,13,11,2
+raw,lab blank,ethylene-vinyl acetate,0,0,0,0,0,13,11,2
+raw,lab blank,poly(ether)ketones (polyketones),0,0,0,0,0,13,11,2
+raw,lab blank,poly(tetrafluoroethylene),0,0,0,0,0,13,11,2
+raw,lab blank,polyacrylates (propenoates),0,0,0,0,0,13,11,2
+raw,lab blank,polyacrylonitriles (nitriles),0,0,0,0,0,13,11,2
+raw,lab blank,polycarbonates,0,0,0,0,0,13,11,2
+raw,lab blank,polyethersulfones (polysulfone),0,0,0,0,0,13,11,2
+raw,lab blank,polyimides,0,0,0,0,0,13,11,2
+raw,lab blank,polysiloxanes,0,0,0,0,0,13,11,2
+raw,lab blank,polyvinylalcohols,0,0,0,0,0,13,11,2

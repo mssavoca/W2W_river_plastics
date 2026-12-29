@@ -13,6 +13,7 @@ PSD_SHAPES <- c("all", "fragment", "fiber")
 PSD_DEPTHS <- c("surface", "subsurface")
 PSD_TARGET <- c(1, 5000)
 PSD_CI_Z <- qnorm(0.975)
+PSD_BOOT_SEED <- 1L
 
 psd_window <- function(lo, hi) sprintf("[%g, %g)", lo, hi)
 
@@ -52,15 +53,37 @@ psd_size_limits <- function(parts) {
   }))
 }
 
-psd_heterogeneity <- function(slopes) {
-  d <- filter(slopes, river != PSD_POOLED, shape == "all")
-  w <- 1 / d$se^2
-  Q <- sum(w * (d$slope - weighted.mean(d$slope, w))^2)
-  df <- nrow(d) - 1L
-  tibble(Q, df, p = pchisq(Q, df, lower.tail = FALSE), I2 = if (Q == 0) 0 else max(0, 100 * (Q - df) / Q))
+psd_cochran_q <- function(slope, se, method) {
+  w <- 1 / se^2
+  Q <- sum(w * (slope - weighted.mean(slope, w))^2)
+  df <- length(slope) - 1L
+  tibble(method, Q, df, p = pchisq(Q, df, lower.tail = FALSE),
+         I2 = if (is.na(Q)) NA_real_ else if (Q == 0) 0 else max(0, 100 * (Q - df) / Q))
 }
 
-psd_depth_slopes <- function(parts, lim) {
+psd_heterogeneity <- function(slopes, date_totals, bootstrap, n_perm = 10000L) {
+  d <- filter(slopes, river != PSD_POOLED, shape == "all")
+  n <- date_totals$n
+  log_sum <- date_totals$log_sum
+  overall <- sum(log_sum) / sum(n)
+  statistic <- function(index) {
+    Reduce(`+`, lapply(bootstrap$river_rows, function(rows) {
+      i <- index[rows, , drop = FALSE]
+      n_r <- colSums(matrix(n[i], nrow(i)))
+      centered <- colSums(matrix(log_sum[i] - n[i] * overall, nrow(i)))
+      centered^2 / pmax(n_r, 1)
+    }))
+  }
+  observed <- statistic(matrix(seq_along(n), ncol = 1))
+  set.seed(PSD_BOOT_SEED)
+  permuted <- statistic(replicate(n_perm, sample.int(length(n))))
+  bind_rows(psd_cochran_q(d$slope, d$se, "particle-level SE"),
+            psd_cochran_q(d$slope, d$se_cluster, "date-cluster SE"),
+            tibble(method = "date permutation", statistic = observed,
+                   p = (1 + sum(permuted >= observed)) / (n_perm + 1)))
+}
+
+psd_depth_slopes <- function(parts, lim, bootstrap) {
   fits <- bind_rows(lapply(PSD_DEPTHS, function(depth) {
     bind_cols(tibble(depth), psd_fit(parts$length_um[parts$depth == depth], lim))
   }))
@@ -69,49 +92,123 @@ psd_depth_slopes <- function(parts, lim) {
   # Two-sided normal test at alpha = 0.05, with the estimated SE held fixed.
   power <- function(effect_z) pnorm(effect_z - PSD_CI_Z) + pnorm(-effect_z - PSD_CI_Z)
   mde_z <- uniroot(function(effect_z) power(effect_z) - 0.8, c(0, 10))$root
-  bind_rows(fits, tibble(depth = "surface - subsurface",
-                         window = psd_window(lim[[1]], lim[[2]]),
-                         window_lo = lim[[1]], window_hi = lim[[2]],
-                         slope = delta, se = se,
-                         low95 = delta - PSD_CI_Z * se, high95 = delta + PSD_CI_Z * se,
-                         z = delta / se, p = 2 * pnorm(-abs(delta / se)), mde_80 = mde_z * se))
+  result <- bind_rows(fits, tibble(depth = "surface - subsurface",
+                                  window = psd_window(lim[[1]], lim[[2]]),
+                                  window_lo = lim[[1]], window_hi = lim[[2]],
+                                  slope = delta, se = se,
+                                  low95 = delta - PSD_CI_Z * se, high95 = delta + PSD_CI_Z * se,
+                                  z = delta / se, p = 2 * pnorm(-abs(delta / se)), mde_80 = mde_z * se))
+  boot <- lapply(PSD_DEPTHS, function(depth) {
+    totals <- psd_date_totals(filter(parts, .data$depth == .env$depth), "length_um", lim, bootstrap)
+    psd_slope_draws(totals, lim, bootstrap)
+  })
+  draws <- lapply(boot, function(b) b$slopes[PSD_POOLED, ])
+  n_dates <- vapply(boot, function(b) b$n_dates[[PSD_POOLED]], integer(1))
+  contrast <- draws[[1]] - draws[[2]]
+  cluster <- psd_cluster_intervals(rbind(draws[[1]], draws[[2]], contrast),
+                                   c(n_dates, min(n_dates)))
+  # Center the paired bootstrap contrast at zero for a two-sided test.
+  valid <- contrast[is.finite(contrast)]
+  p_cluster <- if (min(n_dates) >= 3L && length(valid)) {
+    (1 + sum(abs(valid - delta) >= abs(delta))) / (length(valid) + 1)
+  } else NA_real_
+  bind_cols(result, select(cluster, -n_dates), tibble(p_cluster = c(NA, NA, p_cluster)))
 }
 
 psd_cf <- function(a, lim) {
-  correction_factor(a, lim[[1]], lim[[2]], PSD_TARGET[1], PSD_TARGET[2],
-                    slope_convention = "differential")
+  steep <- is.finite(a) & a < -1
+  cf <- rep(NA_real_, length(a))
+  cf[steep] <- correction_factor(a[steep], lim[[1]], lim[[2]], PSD_TARGET[1], PSD_TARGET[2],
+                                  slope_convention = "differential")
+  # Both windows are finite, including for shallow bootstrap fits.
+  shallow <- is.finite(a) & !steep
+  rate <- a[shallow] + 1
+  target_span <- log(PSD_TARGET[2] / PSD_TARGET[1])
+  span <- log(lim[[2]] / lim[[1]])
+  cf[shallow] <- ifelse(rate == 0, target_span / span,
+                         (PSD_TARGET[1] / lim[[1]])^rate * expm1(rate * target_span) / expm1(rate * span))
+  cf
 }
 
-psd_date_bootstrap <- function(concentrations, n_boot) {
+psd_date_bootstrap <- function(concentrations, n_boot = 10000L) {
   if (anyNA(concentrations$date)) stop("The date bootstrap requires a date for every sample.")
-  lapply(split(concentrations, concentrations$river, drop = TRUE), function(d) {
-    clusters <- split(d$conc_L, d$date)
-    n_dates <- length(clusters)
-    width <- max(lengths(clusters))
-    # Keep every sample of each selected date. Pad shorter dates with NA so
-    # each replicate can occupy one matrix column, omitting padding in summaries.
-    by_date <- vapply(clusters, function(values) {
-      length(values) <- width
-      values
-    }, numeric(width))
-    dim(by_date) <- c(width, n_dates)
-    index <- sample.int(n_dates, n_dates * n_boot, replace = TRUE)
-    matrix(by_date[, index, drop = FALSE], ncol = n_boot)
-  })
+  dates <- arrange(distinct(concentrations, river, date), river, date)
+  river_rows <- split(seq_len(nrow(dates)), dates$river, drop = TRUE)
+  set.seed(PSD_BOOT_SEED)
+  indices <- lapply(lengths(river_rows), function(n) sample.int(n, n * n_boot, replace = TRUE))
+  weights <- Map(function(index, n) {
+    offsets <- rep(n * (seq_len(n_boot) - 1L), each = n)
+    matrix(tabulate(index + offsets, n * n_boot), nrow = n)
+  }, indices, lengths(river_rows))
+  sampled <- Map(function(d, index) {
+    by_date <- split(d$conc_L, d$date)
+    # Pad shorter dates so every replicate fits in one matrix column.
+    width <- max(lengths(by_date))
+    values <- vapply(by_date, `length<-`, numeric(width), value = width)
+    matrix(matrix(values, nrow = width)[, index, drop = FALSE], ncol = n_boot)
+  }, split(concentrations, concentrations$river, drop = TRUE), indices)
+  list(dates = dates, river_rows = river_rows, weights = weights, sampled = sampled)
 }
 
-psd_quantiles <- function(x) unname(quantile(x, c(0.025, 0.975)))
+psd_date_totals <- function(parts, column, lim, bootstrap) {
+  x <- parts[[column]]
+  keep <- is.finite(x) & x >= lim[[1]] & x < lim[[2]]
+  totals <- parts[keep, ] |>
+    mutate(log_x = log(x[keep])) |>
+    summarise(n = n(), log_sum = sum(log_x), .by = c(river, date, id)) |>
+    summarise(n = sum(n), log_sum = sum(log_sum), .by = c(river, date))
+  left_join(bootstrap$dates, totals, by = c("river", "date")) |>
+    mutate(n = coalesce(n, 0L), log_sum = coalesce(log_sum, 0))
+}
+
+psd_fast_slope <- function(n, log_sum, lim) {
+  # At the MLE, the model and sample mean log sizes agree. Use the bounds of tpl_mle().
+  slopes <- (-10000:5000) / 1000
+  rate <- slopes + 1
+  span <- log(lim[[2]] / lim[[1]])
+  mean_log <- log(lim[[1]]) + ifelse(rate == 0, span / 2, span / -expm1(-rate * span) - 1 / rate)
+  approx(mean_log, slopes, xout = ifelse(n >= 10, log_sum / n, NA_real_), rule = 2)$y
+}
+
+psd_slope_draws <- function(totals, lim, bootstrap) {
+  counts <- Map(function(rows, weights) {
+    rbind(totals$n[rows], totals$log_sum[rows]) %*% weights
+  }, bootstrap$river_rows, bootstrap$weights)
+  counts <- c(setNames(list(Reduce(`+`, counts)), PSD_POOLED), counts)
+  slopes <- lapply(counts, function(x) psd_fast_slope(x[1, ], x[2, ], lim))
+  dates <- c(sum(totals$n > 0), vapply(bootstrap$river_rows, function(rows) {
+    sum(totals$n[rows] > 0)
+  }, integer(1)))
+  list(slopes = do.call(rbind, slopes), n_dates = setNames(dates, names(counts)))
+}
+
+psd_cluster_intervals <- function(draws, n_dates) {
+  bind_rows(lapply(seq_along(n_dates), function(i) {
+    x <- draws[i, ]
+    enough_dates <- n_dates[i] >= 3L
+    ci <- if (enough_dates) psd_quantiles(x) else rep(NA_real_, 2)
+    tibble(n_dates = unname(n_dates[i]), se_cluster = if (enough_dates) sd(x, na.rm = TRUE) else NA_real_,
+           low95_cluster = ci[1], high95_cluster = ci[2])
+  }))
+}
+
+psd_quantiles <- function(x) unname(quantile(x, c(0.025, 0.975), na.rm = TRUE))
 
 psd_apply_river_cf <- function(concentrations, all_slopes, lim) {
   cf <- psd_cf(all_slopes$slope, lim)
   concentrations$conc_L * cf[match(concentrations$river, all_slopes$river)]
 }
 
-psd_rescaling_row <- function(river, role, fit, lim, measured, sampled, observed, slope_only, combined) {
+psd_rescaling_row <- function(river, role, fit, lim, measured, sampled, observed,
+                              concentration_only, slope_only, combined) {
+  intervals <- function(x) {
+    c(psd_quantiles(colMeans(x, na.rm = TRUE)),
+      psd_quantiles(matrixStats::colMedians(x, na.rm = TRUE)))
+  }
   measured_ci <- psd_quantiles(colMeans(sampled, na.rm = TRUE))
-  slope_ci <- psd_quantiles(colMeans(slope_only))
-  combined_ci <- psd_quantiles(colMeans(combined, na.rm = TRUE))
-  median_ci <- psd_quantiles(matrixStats::colMedians(combined, na.rm = TRUE))
+  concentration_ci <- intervals(concentration_only)
+  slope_ci <- intervals(slope_only[, colSums(is.na(slope_only)) == 0, drop = FALSE])
+  combined_ci <- intervals(combined[, colSums(is.na(combined)) == colSums(is.na(sampled)), drop = FALSE])
   iqr <- unname(quantile(observed, c(0.25, 0.75)))
   tibble(river, basis_role = role, slope = if (is.null(fit)) NA_real_ else fit$slope,
          se = if (is.null(fit)) NA_real_ else fit$se, window = psd_window(lim[[1]], lim[[2]]),
@@ -120,15 +217,16 @@ psd_rescaling_row <- function(river, role, fit, lim, measured, sampled, observed
          median_conc_L = median(measured),
          CF = if (is.null(fit)) NA_real_ else psd_cf(fit$slope, lim),
          mean_1_5000_L = mean(observed), slope_low95_L = slope_ci[1], slope_high95_L = slope_ci[2],
+         concentration_low95_L = concentration_ci[1], concentration_high95_L = concentration_ci[2],
          combined_low95_L = combined_ci[1], combined_high95_L = combined_ci[2],
          median_1_5000_L = median(observed),
-         median_combined_low95_L = median_ci[1], median_combined_high95_L = median_ci[2],
+         median_slope_low95_L = slope_ci[3], median_slope_high95_L = slope_ci[4],
+         median_concentration_low95_L = concentration_ci[3], median_concentration_high95_L = concentration_ci[4],
+         median_combined_low95_L = combined_ci[3], median_combined_high95_L = combined_ci[4],
          q25_1_5000_L = iqr[1], q75_1_5000_L = iqr[2], bootstrap_replicates = ncol(sampled))
 }
 
-psd_rescaling_tables <- function(concentrations, all_slopes, lim, n_boot = 10000L) {
-  set.seed(1)
-  sampled <- psd_date_bootstrap(concentrations, n_boot)
+psd_rescaling_tables <- function(concentrations, all_slopes, lim, sampled, slope_draws) {
   river_groups <- split(concentrations, concentrations$river, drop = TRUE)
   groups <- c(setNames(list(concentrations), PSD_POOLED), river_groups)
   inputs <- bind_rows(lapply(names(groups), function(river) {
@@ -141,27 +239,30 @@ psd_rescaling_tables <- function(concentrations, all_slopes, lim, n_boot = 10000
   }))
 
   fits <- split(all_slopes, all_slopes$river)
-  draws <- lapply(fits, function(fit) psd_cf(rnorm(n_boot, fit$slope, fit$se), lim))
+  point_cf <- lapply(fits, function(fit) psd_cf(fit$slope, lim))
+  draws <- lapply(rownames(slope_draws), function(river) psd_cf(slope_draws[river, ], lim))
+  names(draws) <- rownames(slope_draws)
   observed <- lapply(river_groups, psd_apply_river_cf, all_slopes = all_slopes, lim = lim)
   fixed <- lapply(river_groups, function(d) d$conc_L)
   slope_only <- Map(outer, fixed, draws[names(fixed)])
+  concentration_only <- Map(`*`, sampled, point_cf[names(sampled)])
   combined <- Map(function(x, cf) sweep(x, 2, cf, "*"), sampled, draws[names(sampled)])
   all_sampled <- do.call(rbind, sampled)
   all_measured <- concentrations$conc_L
 
   headline <- psd_rescaling_row(
     PSD_HEADLINE, "headline", NULL, lim, all_measured, all_sampled, unlist(observed),
-    do.call(rbind, slope_only), do.call(rbind, combined))
+    do.call(rbind, concentration_only), do.call(rbind, slope_only), do.call(rbind, combined))
   river_rows <- bind_rows(lapply(names(river_groups), function(river) {
     psd_rescaling_row(river, "river", fits[[river]], lim, fixed[[river]], sampled[[river]],
-                      observed[[river]], slope_only[[river]], combined[[river]])
+                      observed[[river]], concentration_only[[river]], slope_only[[river]], combined[[river]])
   }))
   # Each pooled-slope replicate uses one common slope for every sampled river.
   pooled <- fits[[PSD_POOLED]]
   pooled_draws <- draws[[PSD_POOLED]]
   comparison <- psd_rescaling_row(
     PSD_SI_COMPARISON, "SI comparison", pooled, lim, all_measured, all_sampled,
-    all_measured * psd_cf(pooled$slope, lim),
+    all_measured * point_cf[[PSD_POOLED]], all_sampled * point_cf[[PSD_POOLED]],
     outer(all_measured, pooled_draws), sweep(all_sampled, 2, pooled_draws, "*"))
 
   list(rescaled_concentrations = bind_rows(headline, river_rows, comparison),
@@ -300,6 +401,7 @@ psd_figures <- function(groups, slopes, metric_specs, buoyancy, lim, out_fig, li
   length_data <- bind_rows(
     bins = length_fig$bins, curve = length_fig$curves,
     fit = filter(slopes, metric == "length", river != PSD_POOLED) |>
+      select(-n_dates, -se_cluster, -low95_cluster, -high95_cluster) |>
       mutate(shape = unname(MS_SHAPE_LEVELS[shape])),
     .id = "series"
   )
@@ -336,16 +438,26 @@ psd_figures <- function(groups, slopes, metric_specs, buoyancy, lim, out_fig, li
 
   metric_slopes <- filter(slopes, shape == "all") |>
     mutate(metric = factor(metric_labs[metric], metric_labs),
-           group = factor(river, c(PSD_POOLED, RIVERS)), a_psd = slope)
-  psd_save_figure(plot_slopes_by_metric(metric_slopes), metric_slopes,
+           group = factor(river, c(PSD_POOLED, RIVERS)), a_psd = slope,
+           low95 = coalesce(low95_cluster, low95), high95 = coalesce(high95_cluster, high95))
+  metric_plot <- plot_slopes_by_metric(metric_slopes)
+  metric_plot$layers[[1]]$mapping <- aes(ymin = .data$low95, ymax = .data$high95)
+  psd_save_figure(metric_plot, metric_slopes,
                   file.path(si, "FigS_metrics_slopes.png"), 8, 3.8)
 
+  cluster_label <- "95% date-cluster bootstrap CI"
+  se_label <- "95% CI (\u00b11.96 SE)"
   ours <- filter(slopes, metric == "length", river == PSD_POOLED | shape == "all") |>
     transmute(source = "This study", row = if_else(shape == "all", river, unname(MS_SHAPE_LEVELS[shape])),
-              a_psd = slope, lo = low95, hi = high95, interval = "95% CI (\u00b11.96 SE)")
+              a_psd = slope, lo = coalesce(low95_cluster, low95), hi = coalesce(high95_cluster, high95),
+              interval = if_else(is.na(low95_cluster), se_label, cluster_label))
   lit <- readr::read_csv(literature_path, show_col_types = FALSE)
   comparison <- bind_rows(ours, lit)
-  psd_save_figure(plot_slope_literature(comparison), comparison,
+  interval_styles <- setNames(c("solid", "solid", "dashed"),
+                              c(cluster_label, se_label, "\u00b11 SD (as reported)"))
+  literature_plot <- suppressMessages(plot_slope_literature(comparison) +
+    scale_linetype_manual(NULL, values = interval_styles))
+  psd_save_figure(literature_plot, comparison,
                   file.path(si, "FigS_literature.png"), 8, 6)
 }
 
@@ -373,18 +485,32 @@ manuscript_psd <- function(out_data = "data_output/manuscript", out_fig = "figur
       ratios$ratio[ratios$shape == "fragment"], ratios$ratio[ratios$shape == "fiber"],
       all_length_window = windows$all))
   )
-  slopes <- bind_rows(lapply(metrics, function(m) psd_fit_groups(groups, m$column, m$windows)),
-                      .id = "metric")
-  length_slopes <- filter(slopes, metric == "length")
   concentrations <- sample_concentrations(parts, samples, lim)
+  bootstrap <- psd_date_bootstrap(concentrations)
+  shape_parts <- c(list(all = parts), split(parts, parts$shape))
+  date_totals <- lapply(metrics, function(m) {
+    Map(function(p, w) psd_date_totals(p, m$column, w, bootstrap),
+        shape_parts[PSD_SHAPES], m$windows[PSD_SHAPES])
+  })
+  draws <- Map(function(totals, m) {
+    Map(function(d, w) psd_slope_draws(d, w, bootstrap), totals, m$windows[PSD_SHAPES])
+  }, date_totals, metrics)
+  slopes <- bind_rows(Map(function(m, boot) {
+    cluster <- bind_rows(lapply(boot, function(b) {
+      bind_cols(tibble(river = rownames(b$slopes)), psd_cluster_intervals(b$slopes, b$n_dates))
+    }), .id = "shape")
+    left_join(psd_fit_groups(groups, m$column, m$windows), cluster, by = c("river", "shape"))
+  }, metrics, draws), .id = "metric")
+  length_slopes <- filter(slopes, metric == "length")
   all_slopes <- filter(length_slopes, shape == "all")
-  rescaling <- psd_rescaling_tables(concentrations, all_slopes, lim)
+  rescaling <- psd_rescaling_tables(concentrations, all_slopes, lim,
+                                    bootstrap$sampled, draws$length$all$slopes)
   in_window <- filter(parts, in_limits(length_um, lim))
   buoyancy <- psd_buoyancy(in_window)
   tables <- c(list(size_limits = limits_table, slopes = length_slopes,
-                   slopes_by_depth = psd_depth_slopes(parts, lim),
+                   slopes_by_depth = psd_depth_slopes(parts, lim, bootstrap),
                    slopes_area_volume = filter(slopes, metric != "length"),
-                   heterogeneity = psd_heterogeneity(length_slopes)),
+                   heterogeneity = psd_heterogeneity(length_slopes, date_totals$length$all, bootstrap)),
               rescaling,
               list(rescaling_range = psd_rescaling_range(groups, samples, lim, limits_table),
                    leave_one_river = psd_leave_one_river(concentrations, all_slopes, lim),

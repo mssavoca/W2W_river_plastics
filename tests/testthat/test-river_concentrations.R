@@ -38,7 +38,7 @@ testthat::test_that("raw ANOVA reproduces the manuscript and main fits the same 
   overall <- filter(raw$anova, term == "overall")
   river <- filter(raw$anova, term == "river")
   testthat::expect_equal(c(overall$df, overall$df_residual), c(5, 51))
-  testthat::expect_equal(round(overall$f, 2), 1.01)
+  testthat::expect_equal(round(overall$f, 3), 1.011)
   testthat::expect_equal(round(overall$p, 3), .421)
   testthat::expect_equal(round(overall$r2, 2), .09)
   testthat::expect_equal(round(river$f, 2), 1.10)
@@ -47,6 +47,9 @@ testthat::test_that("raw ANOVA reproduces the manuscript and main fits the same 
   testthat::expect_false("riverSan Lorenzo" %in% raw$anova_coefficients$term)
 
   main <- river_concentration_anova(bases$main$samples)$anova
+  overall <- filter(main, term == "overall")
+  testthat::expect_equal(c(overall$df, overall$df_residual), c(5, 50))
+  testthat::expect_equal(round(overall$f, 3), .387)
   testthat::expect_equal(main$n_zero, rep(0L, 4))
   testthat::expect_equal(main$df_residual, rep(50L, 4))
   samples <- bases$main$samples
@@ -56,6 +59,23 @@ testthat::test_that("raw ANOVA reproduces the manuscript and main fits the same 
   testthat::expect_equal(explicit$anova$n_zero, rep(1L, 4))
   testthat::expect_equal(explicit$anova$zero_ids, rep(samples$id[1], 4))
   testthat::expect_equal(explicit$anova_coefficients$estimate, refit$anova_coefficients$estimate)
+})
+
+testthat::test_that("date-averaged ANOVA fits river and season to one mean per river-date", {
+  for (basis in bases) {
+    means <- aggregate(conc_L ~ river + date + season, basis$samples, mean)
+    model <- lm(log10(conc_L) ~ river + season, data = means)
+    expected <- car::Anova(model, type = "II")
+    out <- river_date_averaged_anova(basis$samples)
+    testthat::expect_identical(out$term, c("overall", "river", "season"))
+    testthat::expect_equal(out$n_model, rep(30L, 3))
+    testthat::expect_equal(out$df, c(4, 3, 1))
+    testthat::expect_equal(out$df_residual, rep(25L, 3))
+    testthat::expect_equal(out$f, c(summary(model)$fstatistic[[1]], expected[1:2, "F value"]))
+    testthat::expect_equal(out$p, c(pf(out$f[1], 4, 25, lower.tail = FALSE),
+                                    expected[1:2, "Pr(>F)"]))
+    testthat::expect_equal(out$r2[1], summary(model)$r.squared)
+  }
 })
 
 testthat::test_that("large-only duplicate handling preserves particles and explains Table 1", {
@@ -96,28 +116,71 @@ testthat::test_that("sample-level raw polymer means and whole-sample intervals m
   )
 })
 
-testthat::test_that("blank correction includes zero blanks and floors before scaling", {
-  samples <- tibble(id = c("A", "B"), river = factor(c("Pajaro", "Pajaro"), RIVERS),
-                    observed_particles = c(5, 10), aliquot_factor = c(4, 2),
-                    volume_L = c(200, 200), conc_L = c(.1, .1))
+testthat::test_that("blank inventory merges scans, excludes LFB from analysis, and distinguishes missing from zero", {
+  inventory <- inputs$blank_inventory
+  fortified <- filter(inventory, type == "lab-fortified blank")
+  testthat::expect_equal(nrow(fortified), 13L)
+  testthat::expect_true(all(fortified$in_raw_basis & !fortified$in_main_basis & !fortified$used))
+  testthat::expect_equal(anyDuplicated(inventory$id), 0L)
+  testthat::expect_false(any(grepl("_(lft|rt|[12]of2)$", inventory$id, ignore.case = TRUE)))
+  testthat::expect_equal(river_blank_id(c("scan_1of2", "scan_2OF2", "scan_lft", "scan_rt")),
+                         rep("scan", 4))
+  procedural <- filter(inventory, grepl("PrcdrlBlnk", id))
+  testthat::expect_equal(procedural$id, paste0("MIPPR_MBMS_PrcdrlBlnk_7Feb24_", c("PstDS", "PstKOH_Fltr")))
+  testthat::expect_equal(procedural$plastic_count_main, c(4, 112))
+  testthat::expect_equal(procedural$plastic_count_raw, c(1, 11))
+  missing <- filter(inventory, id == "SRR20250403_blank")
+  testthat::expect_false(missing$in_main_basis)
+  testthat::expect_true(missing$in_raw_basis & missing$is_river_campaign & missing$used)
+  testthat::expect_true(is.na(missing$plastic_count_main))
+  testthat::expect_equal(missing$plastic_count_raw, 27)
+  testthat::expect_identical(missing$reason, "No particle records")
+  for (name in names(bases)) {
+    blanks <- matrices[[name]][RIVER_BLANK_TYPES]
+    testthat::expect_equal(unname(vapply(blanks, nrow, integer(1))),
+                           if (name == "main") c(9L, 6L) else c(19L, 13L))
+    testthat::expect_equal(unname(vapply(blanks, \(x) sum(rowSums(x) == 0), integer(1))),
+                           if (name == "main") c(3L, 1L) else c(3L, 2L))
+    testthat::expect_false(any(grepl("LFB", bases[[name]]$counts$id)))
+    for (type in RIVER_BLANK_TYPES) {
+      rows <- filter(inventory, used, .data$type == .env$type, .data[[paste0("in_", name, "_basis")]])
+      totals <- rowSums(blanks[[type]])
+      testthat::expect_setequal(names(totals), rows$id)
+      testthat::expect_equal(unname(totals[rows$id]), rows[[paste0("plastic_count_", name)]])
+    }
+  }
+})
+
+testthat::test_that("blank correction scenarios retain zero blanks and floor corrected counts", {
+  samples <- tibble(id = c("A", "B", "C"), river = factor(rep("Pajaro", 3), RIVERS),
+                    observed_particles = c(5, 10, 1), aliquot_factor = c(4, 2, 2),
+                    volume_L = 200, conc_L = c(.1, .1, .01))
   counts <- list(
-    "river water" = rbind(A = c(1, 4), B = c(10, 0)),
-    "field blank" = rbind(c(0, 0), c(4, 2)),
+    "river water" = rbind(A = c(1, 4), B = c(10, 0), C = c(1, 0)),
+    "field blank" = rbind(offsite = c(0, 0), CRR_blank = c(4, 2)),
     "lab blank" = rbind(c(0, 0), c(1, 3))
   )
   x <- river_blank_sensitivity(samples, counts)
   field <- filter(x, group == "field blank")
   overall <- filter(x, grouping == "overall")
   testthat::expect_equal(c(field$n_samples, field$n_zero, field$mean_count), c(2, 1, 3))
-  testthat::expect_equal(overall$uncorrected_mean_L, .1)
-  testthat::expect_equal(overall$corrected_mean_L, .07)
-  testthat::expect_equal(overall$percent_change, -30)
-  testthat::expect_equal(overall$n_below_field_median, 0L)
-  testthat::expect_equal(overall$n_below_field_p95, 1L)
+  testthat::expect_identical(overall$method, c("By polymer at aliquot scale", "Total count at aliquot scale",
+                                             "Total count at whole-sample scale", "By polymer at aliquot scale"))
+  testthat::expect_identical(overall$scenario, c(rep("All field blanks", 3), "River campaign field blanks"))
+  testthat::expect_equal(overall$n_field_blanks, c(2L, 2L, 2L, 1L))
+  testthat::expect_equal(overall$uncorrected_mean_L, rep(.07, 4))
+  testthat::expect_equal(overall$corrected_mean_L, c(28, 22, 34, 20) / 600)
+  testthat::expect_equal(overall$percent_change, 100 * (c(28, 22, 34, 20) / 42 - 1))
+  testthat::expect_equal(overall$n_below_field_median[1], 1L)
+  testthat::expect_equal(overall$n_below_field_p95[1], 2L)
   for (name in names(bases)) {
     corrected <- river_blank_sensitivity(bases[[name]]$samples, matrices[[name]])
     rows <- corrected[corrected$grouping != "blank_type", ]
     testthat::expect_true(all(rows$percent_change <= 0))
+    if (name == "main") {
+      testthat::expect_equal(round(filter(rows, grouping == "overall")$corrected_mean_L, 3),
+                             c(.287, .260, .313, .282))
+    }
   }
 })
 
@@ -144,5 +207,12 @@ testthat::test_that("sample-level permutation analyses and the flow data are usa
                            nrow(basis$samples))
     testthat::expect_equal(sum(filter(plotted, panel != label)$n_samples, na.rm = TRUE),
                            nrow(large$all))
+    testthat::expect_identical(unique(plotted$aggregation[!is.na(plotted$n_samples)]),
+                               "mean across samples per date")
+    panel_b <- filter(plotted, panel != label, !is.na(n_samples))
+    expected <- aggregate(conc_L ~ river + date, large$all, mean)
+    testthat::expect_true(any(panel_b$n_samples > 1))
+    testthat::expect_equal(panel_b$conc_L,
+                           left_join(select(panel_b, river, date), expected, by = c("river", "date"))$conc_L)
   }
 })

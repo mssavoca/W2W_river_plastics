@@ -1,15 +1,45 @@
-basis,grouping,group,n_samples,median_count,mean_count,max_count,p95_count,n_zero,uncorrected_mean_L,corrected_mean_L,percent_change,field_blank_median_count,field_blank_p95_count,n_below_field_median,n_below_field_p95,method
-main,blank_type,field blank,9,4,12.11111111111111,45,45,3,NA,NA,NA,NA,NA,NA,NA,NA
-main,blank_type,lab blank,6,2.5,20.333333333333332,112,85,1,NA,NA,NA,NA,NA,NA,NA,NA
-main,overall,Overall,56,NA,NA,NA,NA,NA,0.3657489840007041,0.28711356299481183,-21.499833067408026,4,45,10,43,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-main,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.4744666111609916,0.3622492174304628,-23.651273048685027,4,45,3,11,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-main,river,Pajaro,14,NA,NA,NA,NA,NA,0.4175,0.3442857142857143,-17.53635585970914,4,45,2,10,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-main,river,Salinas,14,NA,NA,NA,NA,NA,0.2190091575091575,0.16573687423687425,-24.32422638311631,4,45,2,10,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-main,river,Carmel,14,NA,NA,NA,NA,NA,0.35202016733266733,0.276182446026196,-21.54357288138066,4,45,3,12,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-raw,blank_type,field blank,19,4,9.736842105263158,59,58.099999999999994,3,NA,NA,NA,NA,NA,NA,NA,NA
-raw,blank_type,lab blank,30,3,8.333333333333334,59,26.49999999999997,4,NA,NA,NA,NA,NA,NA,NA,NA
-raw,overall,Overall,57,NA,NA,NA,NA,NA,0.46459170816076745,0.3842782661521597,-17.28688665722291,4,58.099999999999994,7,44,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-raw,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.8314858540884527,0.7182081851451748,-13.623523285006778,4,58.099999999999994,2,11,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-raw,river,Pajaro,14,NA,NA,NA,NA,NA,0.47214285714285714,0.3995300751879699,-15.379409188629678,4,58.099999999999994,1,10,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-raw,river,Salinas,15,NA,NA,NA,NA,NA,0.29664444444444443,0.24050265407107513,-18.925616651446685,4,58.099999999999994,2,11,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
-raw,river,Carmel,14,NA,NA,NA,NA,NA,0.2700899100899101,0.18914183678163943,-29.97078760969779,4,58.099999999999994,2,12,"Subtract mean field-blank count by polymer on observed-count scale; floor each residual at zero, scale by the river aliquot factor, then divide by sample volume. Include zero-count blanks."
+basis,grouping,group,n_samples,median_count,mean_count,max_count,p95_count,n_zero,uncorrected_mean_L,corrected_mean_L,percent_change,n_field_blanks,field_blank_median_count,field_blank_p95_count,n_below_field_median,n_below_field_p95,method,scenario
+main,blank_type,field blank,9,4,12.11111111111111,45,45,3,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+main,blank_type,lab blank,6,2.5,20.333333333333332,112,85,1,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+main,overall,Overall,56,NA,NA,NA,NA,NA,0.3657489840007041,0.28711356299481183,-21.499833067408026,9,4,45,10,43,By polymer at aliquot scale,All field blanks
+main,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.4744666111609916,0.3622492174304628,-23.651273048685027,9,4,45,3,11,By polymer at aliquot scale,All field blanks
+main,river,Pajaro,14,NA,NA,NA,NA,NA,0.4175,0.3442857142857143,-17.53635585970914,9,4,45,2,10,By polymer at aliquot scale,All field blanks
+main,river,Salinas,14,NA,NA,NA,NA,NA,0.2190091575091575,0.16573687423687425,-24.32422638311631,9,4,45,2,10,By polymer at aliquot scale,All field blanks
+main,river,Carmel,14,NA,NA,NA,NA,NA,0.35202016733266733,0.276182446026196,-21.54357288138066,9,4,45,3,12,By polymer at aliquot scale,All field blanks
+main,overall,Overall,56,NA,NA,NA,NA,NA,0.3657489840007041,0.2597911657064314,-28.9700923117448,9,4,45,10,43,Total count at aliquot scale,All field blanks
+main,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.4744666111609916,0.3357519644130271,-29.235913230762012,9,4,45,3,11,Total count at aliquot scale,All field blanks
+main,river,Pajaro,14,NA,NA,NA,NA,NA,0.4175,0.3200793650793651,-23.33428381332573,9,4,45,2,10,Total count at aliquot scale,All field blanks
+main,river,Salinas,14,NA,NA,NA,NA,NA,0.2190091575091575,0.13972222222222222,-36.20256622539632,9,4,45,2,10,Total count at aliquot scale,All field blanks
+main,river,Carmel,14,NA,NA,NA,NA,NA,0.35202016733266733,0.24361111111111114,-30.796262908172267,9,4,45,3,12,Total count at aliquot scale,All field blanks
+main,overall,Overall,56,NA,NA,NA,NA,NA,0.3657489840007041,0.31263450993310504,-14.522111172152108,9,4,45,10,43,Total count at whole-sample scale,All field blanks
+main,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.4744666111609916,0.4175221667165471,-12.001781180156135,9,4,45,3,11,Total count at whole-sample scale,All field blanks
+main,river,Pajaro,14,NA,NA,NA,NA,NA,0.4175,0.3671825396825397,-12.052086303583298,9,4,45,2,10,Total count at whole-sample scale,All field blanks
+main,river,Salinas,14,NA,NA,NA,NA,NA,0.2190091575091575,0.16515873015873014,-24.588208074438946,9,4,45,2,10,Total count at whole-sample scale,All field blanks
+main,river,Carmel,14,NA,NA,NA,NA,NA,0.35202016733266733,0.3006746031746032,-14.585972317188677,9,4,45,3,12,Total count at whole-sample scale,All field blanks
+main,overall,Overall,56,NA,NA,NA,NA,NA,0.3657489840007041,0.2822721407462711,-22.823533873240308,3,0,40.49999999999999,0,41,By polymer at aliquot scale,River campaign field blanks
+main,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.4744666111609916,0.3483379420782134,-26.583254989038917,3,0,40.49999999999999,0,11,By polymer at aliquot scale,River campaign field blanks
+main,river,Pajaro,14,NA,NA,NA,NA,NA,0.4175,0.3432142857142857,-17.79298545765612,3,0,40.49999999999999,0,8,By polymer at aliquot scale,River campaign field blanks
+main,river,Salinas,14,NA,NA,NA,NA,NA,0.2190091575091575,0.16307387057387057,-25.540158946526283,3,0,40.49999999999999,0,10,By polymer at aliquot scale,River campaign field blanks
+main,river,Carmel,14,NA,NA,NA,NA,NA,0.35202016733266733,0.2744624646187146,-22.032175969241806,3,0,40.49999999999999,0,12,By polymer at aliquot scale,River campaign field blanks
+raw,blank_type,field blank,19,4,9.736842105263158,59,58.099999999999994,3,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+raw,blank_type,lab blank,13,3,5.769230769230769,19,16.599999999999994,2,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+raw,overall,Overall,57,NA,NA,NA,NA,NA,0.46459170816076745,0.3842782661521597,-17.28688665722291,19,4,58.099999999999994,7,44,By polymer at aliquot scale,All field blanks
+raw,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.8314858540884527,0.7182081851451748,-13.623523285006778,19,4,58.099999999999994,2,11,By polymer at aliquot scale,All field blanks
+raw,river,Pajaro,14,NA,NA,NA,NA,NA,0.47214285714285714,0.3995300751879699,-15.379409188629678,19,4,58.099999999999994,1,10,By polymer at aliquot scale,All field blanks
+raw,river,Salinas,15,NA,NA,NA,NA,NA,0.29664444444444443,0.24050265407107513,-18.925616651446685,19,4,58.099999999999994,2,11,By polymer at aliquot scale,All field blanks
+raw,river,Carmel,14,NA,NA,NA,NA,NA,0.2700899100899101,0.18914183678163943,-29.97078760969779,19,4,58.099999999999994,2,12,By polymer at aliquot scale,All field blanks
+raw,overall,Overall,57,NA,NA,NA,NA,NA,0.46459170816076745,0.3540810814099773,-23.78661194541789,19,4,58.099999999999994,7,44,Total count at aliquot scale,All field blanks
+raw,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.8314858540884527,0.6664821148425724,-19.844443346155515,19,4,58.099999999999994,2,11,Total count at aliquot scale,All field blanks
+raw,river,Pajaro,14,NA,NA,NA,NA,NA,0.47214285714285714,0.3765413533834587,-20.248427422565484,19,4,58.099999999999994,1,10,Total count at aliquot scale,All field blanks
+raw,river,Salinas,15,NA,NA,NA,NA,NA,0.29664444444444443,0.21660620782726048,-26.981201946013023,19,4,58.099999999999994,2,11,Total count at aliquot scale,All field blanks
+raw,river,Carmel,14,NA,NA,NA,NA,NA,0.2700899100899101,0.16651428341395447,-38.348573125695964,19,4,58.099999999999994,2,12,Total count at aliquot scale,All field blanks
+raw,overall,Overall,57,NA,NA,NA,NA,NA,0.46459170816076745,0.41919004611090593,-9.77237889793563,19,4,58.099999999999994,7,44,Total count at whole-sample scale,All field blanks
+raw,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.8314858540884527,0.7855648014568737,-5.5227701596825884,19,4,58.099999999999994,2,11,Total count at whole-sample scale,All field blanks
+raw,river,Pajaro,14,NA,NA,NA,NA,NA,0.47214285714285714,0.42719924812030075,-9.519069989648854,19,4,58.099999999999994,1,10,Total count at whole-sample scale,All field blanks
+raw,river,Salinas,15,NA,NA,NA,NA,NA,0.29664444444444443,0.25053918128654973,-15.54226415540686,19,4,58.099999999999994,2,11,Total count at whole-sample scale,All field blanks
+raw,river,Carmel,14,NA,NA,NA,NA,NA,0.2700899100899101,0.22550344392449656,-16.508008814757723,19,4,58.099999999999994,2,12,Total count at whole-sample scale,All field blanks
+raw,overall,Overall,57,NA,NA,NA,NA,NA,0.46459170816076745,0.29026936289389327,-37.52162214796817,2,42.5,56.449999999999996,38,44,By polymer at aliquot scale,River campaign field blanks
+raw,river,San Lorenzo,14,NA,NA,NA,NA,NA,0.8314858540884527,0.5619002163826793,-32.422155636227465,2,42.5,56.449999999999996,8,11,By polymer at aliquot scale,River campaign field blanks
+raw,river,Pajaro,14,NA,NA,NA,NA,NA,0.47214285714285714,0.30178571428571427,-36.08169440242058,2,42.5,56.449999999999996,9,10,By polymer at aliquot scale,River campaign field blanks
+raw,river,Salinas,15,NA,NA,NA,NA,NA,0.29664444444444443,0.16884102564102565,-43.08303128439468,2,42.5,56.449999999999996,9,11,By polymer at aliquot scale,River campaign field blanks
+raw,river,Carmel,14,NA,NA,NA,NA,NA,0.2700899100899101,0.13722394792707293,-49.19323425247818,2,42.5,56.449999999999996,12,12,By polymer at aliquot scale,River campaign field blanks

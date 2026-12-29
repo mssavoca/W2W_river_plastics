@@ -1,5 +1,5 @@
 basis,test,n_samples,df,df_residual,statistic,r2,p,permutations,grouping,n_zero_excluded
 main,PERMANOVA (Bray-Curtis),67,2,64,4.938907203458939,0.1337047459540563,1e-4,9999,sample type,4
 main,"betadisper (permutation, spatial median)",67,2,64,3.591037086577555,NA,0.0324,9999,sample type,4
-raw,PERMANOVA (Bray-Curtis),99,2,96,7.503880326288227,0.13519559861716865,1e-4,9999,sample type,7
-raw,"betadisper (permutation, spatial median)",99,2,96,18.42576467080586,NA,1e-4,9999,sample type,7
+raw,PERMANOVA (Bray-Curtis),84,2,81,5.249872658829712,0.11475163434835242,1e-4,9999,sample type,5
+raw,"betadisper (permutation, spatial median)",84,2,81,16.7491440673963,NA,1e-4,9999,sample type,5
