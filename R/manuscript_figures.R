@@ -63,7 +63,7 @@ ms_bin_edges <- function(window, range_um, per_decade = 10, snap = numeric(0)) {
 #' @param include_curves Include the plotted differential curves in the result.
 #' @return list(plot, fits, bins): the ggplot, the fit table and the binned data.
 plot_length_psd_differential <- function(particles, windows = c(100, 500), per_decade = 10,
-                                         base_size = 10, include_curves = FALSE) {
+                                         base_size = 10, include_curves = FALSE, slope_ci = NULL) {
   if (!is.list(windows)) windows <- list(all = windows, fragment = windows, fiber = windows)
   win <- function(shape) windows[[shape]]
   rivers <- sort(unique(particles$sample_location))
@@ -83,6 +83,12 @@ plot_length_psd_differential <- function(particles, windows = c(100, 500), per_d
     m <- tpl_mle(z$x, win(z$shape)[1], win(z$shape)[2])
     tibble::tibble(river = z$river, shape = z$shape, a_psd = m[["a_psd"]], se = m[["se"]], n_window = m[["n"]])
   }))
+  # `slope_ci` (river, shape, a_low, a_high) replaces the particle-level +/-1.96 SE intervals.
+  fits <- if (is.null(slope_ci)) {
+    dplyr::mutate(fits, a_low = .data$a_psd - 1.96 * .data$se, a_high = .data$a_psd + 1.96 * .data$se)
+  } else {
+    dplyr::left_join(fits, dplyr::mutate(slope_ci, river = as.character(.data$river)), by = c("river", "shape"))
+  }
   bins <- dplyr::bind_rows(lapply(ss, function(z) {
     cnt <- graphics::hist(z$x[z$x >= min(edges) & z$x < max(edges)], breaks = edges, plot = FALSE, right = FALSE)$counts
     tibble::tibble(river = z$river, shape = z$shape, L_lo = utils::head(edges, -1), L_hi = utils::tail(edges, -1),
@@ -98,7 +104,7 @@ plot_length_psd_differential <- function(particles, windows = c(100, 500), per_d
     b <- bins[bins$river == f$river & bins$shape == f$shape, ]
     L <- 10^seq(log10(min(b$L_lo)), log10(max(b$L_hi)), length.out = 200)
     al <- -f$a_psd; w <- win(f$shape)
-    b1 <- dens(L, al - 1.96 * f$se, f$n_window, w); b2 <- dens(L, al + 1.96 * f$se, f$n_window, w)
+    b1 <- dens(L, -f$a_high, f$n_window, w); b2 <- dens(L, -f$a_low, f$n_window, w)
     tibble::tibble(river = f$river, shape = f$shape, L = L, fit = dens(L, al, f$n_window, w),
                    lo = pmin(b1, b2), hi = pmax(b1, b2),
                    in_window = L >= w[1] & L <= w[2])
@@ -109,7 +115,8 @@ plot_length_psd_differential <- function(particles, windows = c(100, 500), per_d
   ann <- fl |>
     dplyr::arrange(.data$river, .data$shape) |>
     dplyr::group_by(.data$river) |>
-    dplyr::mutate(txt = paste0(.data$shape, ": a = ", .fmt_a(.data$a_psd, .data$se)),
+    dplyr::mutate(txt = if (is.null(slope_ci)) paste0(.data$shape, ": a = ", .fmt_a(.data$a_psd, .data$se)) else
+                    gsub("-", "−", sprintf("%s: a = %.2f (%.2f to %.2f)", .data$shape, .data$a_psd, .data$a_low, .data$a_high)),
                   vj = dplyr::row_number()) |>
     dplyr::ungroup()
   ymax <- max(bins$dNdL)

@@ -397,11 +397,12 @@ psd_figures <- function(groups, slopes, metric_specs, buoyancy, lim, out_fig, li
   for (dir in c(main, si)) dir.create(dir, showWarnings = FALSE, recursive = TRUE)
   length_fig <- plot_length_psd_differential(
     mutate(groups[[PSD_POOLED]], sample_location = river),
-    windows = metric_specs$length$windows, include_curves = TRUE)
+    windows = metric_specs$length$windows, include_curves = TRUE,
+    slope_ci = filter(slopes, metric == "length", river != PSD_POOLED) |>
+      transmute(river, shape, a_low = low95_cluster, a_high = high95_cluster))
   length_data <- bind_rows(
     bins = length_fig$bins, curve = length_fig$curves,
     fit = filter(slopes, metric == "length", river != PSD_POOLED) |>
-      select(-n_dates, -se_cluster, -low95_cluster, -high95_cluster) |>
       mutate(shape = unname(MS_SHAPE_LEVELS[shape])),
     .id = "series"
   )
