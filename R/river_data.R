@@ -11,8 +11,12 @@ SEGUR_BIN_UM <- 5          # bin width for the size-limit algorithm (pipeline se
 FIBER_FLOOR_UM <- 200      # short fibers are under-classified with 25 um pixels (AGENTS.md)
 SAMPLE_VOLUME_L <- 200
 
+# SRR20230303SD is a year typo in the particle records: sampling began in December
+# 2023, the scan (MBMS_07A_110) is in the batch of February-March 2025 samples, and
+# the laboratory summary lists the same sample as SRR20250303SD.
 fix_sample_id <- function(x) {
-  dplyr::recode(x, "CR020250611S" = "CR020250611SS", "SRR20240205SS_2" = "SRR20240205SS")
+  dplyr::recode(x, "CR020250611S" = "CR020250611SS", "SRR20240205SS_2" = "SRR20240205SS",
+                "SRR20230303SD" = "SRR20250303SD")
 }
 
 add_sample_info <- function(d) {
@@ -55,7 +59,8 @@ read_river_particles <- function(samples = read_river_samples(),
 # Lower and upper size limits (um): Segur et al. (2026) algorithm on the pooled
 # river-water particles. Applied unchanged to every river, shape and depth.
 size_limits <- function(particles, bin_um = SEGUR_BIN_UM) {
-  f <- fit_cpsd_segur_r(particles$length_um, bin_um = bin_um)
+  # Bins at or above 5000 um cannot enter the window, as in the published algorithm.
+  f <- fit_cpsd_segur_r(particles$length_um, bin_um = bin_um, fit_range_um = c(NA_real_, 5000))
   c(lo = f$lower_lod_um, hi = f$upper_lod_um)
 }
 

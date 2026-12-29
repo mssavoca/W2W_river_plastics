@@ -11,7 +11,13 @@ storm_test_results <- withr::with_dir(storm_test_root, {
   storm_flux_results(samples, read_river_particles(samples))
 })
 
-testthat::test_that("the seeded RAW flux and total interval reproduce Figure 5", {
+testthat::test_that("the seeded main flux and total interval reproduce Figure 5", {
+  main <- subset(storm_test_results$tables$flux, basis == "MAIN")
+  testthat::expect_equal(round(main$particles / 1e9, 1), c(2.3, 4.6, 9.8, 13.9, 30.6))
+  testthat::expect_equal(round(c(main$low95_particles[5], main$high95_particles[5]) / 1e9, 1), c(13.8, 52.2))
+})
+
+testthat::test_that("the seeded RAW flux and total interval reproduce Figure S10", {
   raw <- subset(storm_test_results$tables$flux, basis == "RAW")
   testthat::expect_identical(raw$river, c("San Lorenzo", "Pajaro", "Salinas", "Carmel", "Total"))
   testthat::expect_equal(round(raw$particles[1:4] / 1e9, 2), c(4.40, 4.72, 14.88, 7.24))

@@ -112,7 +112,8 @@ psd_depth_slopes <- function(parts, lim, bootstrap) {
   p_cluster <- if (min(n_dates) >= 3L && length(valid)) {
     (1 + sum(abs(valid - delta) >= abs(delta))) / (length(valid) + 1)
   } else NA_real_
-  bind_cols(result, select(cluster, -n_dates), tibble(p_cluster = c(NA, NA, p_cluster)))
+  bind_cols(result, select(cluster, -n_dates), tibble(p_cluster = c(NA, NA, p_cluster),
+                                                               mde_80_cluster = c(NA, NA, mde_z * cluster$se_cluster[3])))
 }
 
 psd_cf <- function(a, lim) {
@@ -270,7 +271,7 @@ psd_rescaling_tables <- function(concentrations, all_slopes, lim, sampled, slope
 }
 
 psd_rescaling_range <- function(groups, samples, lim, limits_table) {
-  floors <- sort(unique(c(100, lim[["lo"]], 125, 150, 175, 200)))
+  floors <- sort(unique(c(seq(100, 200, by = 5), lim[["lo"]])))
   windows <- bind_rows(
     tibble(scenario = "Lower limit", window_lo = floors, window_hi = lim[["hi"]]),
     limits_table |>
@@ -337,8 +338,12 @@ psd_buoyancy <- function(parts) {
     mutate(prop = k / n)
   fit <- glm(cbind(k, n - k) ~ depth, family = quasibinomial(), data = by_sample)
   co <- coef(summary(fit))["depthsurface", ]
+  # Intervals allow for clustering of particles within samples.
+  link <- predict(fit, newdata = by_depth, se.fit = TRUE)
+  half <- qt(0.975, df.residual(fit)) * link$se.fit
   mutate(by_depth,
          p_prop_test_surface_greater = prop.test(k, n, alternative = "greater")$p.value,
+         low95 = plogis(link$fit - half), high95 = plogis(link$fit + half),
          log_odds_surface = co[[1]], log_odds_se = co[[2]],
          quasibinomial_dispersion = summary(fit)$dispersion,
          p_quasibinomial_surface_greater = pt(co[[3]], df.residual(fit), lower.tail = FALSE),
@@ -384,7 +389,7 @@ psd_save_figure <- function(plot, data, path, width, height) {
   ggsave(path, plot, width = width, height = height, dpi = 300, bg = "white")
 }
 
-psd_figures <- function(groups, slopes, metric_specs, buoyancy, lim, out_fig, literature_path) {
+psd_figures <- function(groups, slopes, metric_specs, buoyancy, lim, out_fig, literature_path, length_draws) {
   # The figure labels and literature interval names are UTF-8.
   if (.Platform$OS.type == "windows" && !l10n_info()[["UTF-8"]]) {
     old_ctype <- Sys.setlocale("LC_CTYPE")
@@ -399,7 +404,8 @@ psd_figures <- function(groups, slopes, metric_specs, buoyancy, lim, out_fig, li
     mutate(groups[[PSD_POOLED]], sample_location = river),
     windows = metric_specs$length$windows, include_curves = TRUE,
     slope_ci = filter(slopes, metric == "length", river != PSD_POOLED) |>
-      transmute(river, shape, a_low = low95_cluster, a_high = high95_cluster))
+      transmute(river, shape, a_low = low95_cluster, a_high = high95_cluster),
+    slope_draws = length_draws)
   length_data <- bind_rows(
     bins = length_fig$bins, curve = length_fig$curves,
     fit = filter(slopes, metric == "length", river != PSD_POOLED) |>
@@ -409,9 +415,7 @@ psd_figures <- function(groups, slopes, metric_specs, buoyancy, lim, out_fig, li
   psd_save_figure(length_fig$plot, length_data, file.path(main, "Fig6_length_psd.png"), 9, 7)
   write_size_limit_figure(groups[[PSD_POOLED]]$length_um, lim, si)
 
-  intervals <- t(mapply(function(k, n) binom.test(k, n)$conf.int, buoyancy$k, buoyancy$n))
-  buoy <- mutate(buoyancy, low95 = intervals[, 1], high95 = intervals[, 2],
-                 depth = factor(depth, PSD_DEPTHS))
+  buoy <- mutate(buoyancy, depth = factor(depth, PSD_DEPTHS))
   psd_save_figure(plot_psd_buoyancy(buoy), buoy, file.path(si, "FigS_buoyant_by_depth.png"), 4, 4)
 
   metric_labs <- c(length = "Length (\u00b5m)", area = "Surface area (\u00b5m\u00b2)",
@@ -460,6 +464,22 @@ psd_figures <- function(groups, slopes, metric_specs, buoyancy, lim, out_fig, li
     scale_linetype_manual(NULL, values = interval_styles))
   psd_save_figure(literature_plot, comparison,
                   file.path(si, "FigS_literature.png"), 8, 6)
+}
+
+# How the 1-5000 um mean depends on two choices that the intervals do not cover:
+# the smallest size extrapolated to, and weighting particles by the subsampling factor.
+psd_rescaling_alternatives <- function(parts, concentrations, all_slopes, lim) {
+  a <- all_slopes$slope[match(RIVERS, all_slopes$river)]
+  weighted <- filter(parts, in_limits(length_um, lim)) |>
+    summarise(slope = psd_fast_slope(sum(aliquot_factor), sum(aliquot_factor * log(length_um)), lim), .by = river)
+  row <- function(scenario, slopes, target_lo) {
+    cf <- vapply(slopes, function(s) lod_integral(target_lo, PSD_TARGET[2], s) /
+                   lod_integral(lim[["lo"]], lim[["hi"]], s), numeric(1))
+    x <- concentrations$conc_L * cf[match(concentrations$river, RIVERS)]
+    tibble(scenario, target_lo_um = target_lo, mean_L = mean(x), median_L = median(x))
+  }
+  bind_rows(lapply(c(1, 10, 20, 50), function(lo) row("Smallest size", a, lo)),
+            row("Particles weighted by subsampling factor", weighted$slope[match(RIVERS, weighted$river)], 1))
 }
 
 manuscript_psd <- function(out_data = "data_output/manuscript", out_fig = "figures/manuscript",
@@ -514,6 +534,7 @@ manuscript_psd <- function(out_data = "data_output/manuscript", out_fig = "figur
                    heterogeneity = psd_heterogeneity(length_slopes, date_totals$length$all, bootstrap)),
               rescaling,
               list(rescaling_range = psd_rescaling_range(groups, samples, lim, limits_table),
+                   rescaling_alternatives = psd_rescaling_alternatives(parts, concentrations, all_slopes, lim),
                    leave_one_river = psd_leave_one_river(concentrations, all_slopes, lim),
                    rescaling_floor_share = psd_floor_share(all_slopes, lim),
                    buoyancy = buoyancy,
@@ -525,7 +546,8 @@ manuscript_psd <- function(out_data = "data_output/manuscript", out_fig = "figur
                    particle_metrics = psd_particle_metrics(lapply(groups, filter, in_limits(length_um, lim)))))
   dir.create(out_data, showWarnings = FALSE, recursive = TRUE)
   for (name in names(tables)) readr::write_csv(tables[[name]], file.path(out_data, paste0(name, ".csv")))
-  psd_figures(groups, slopes, metrics, buoyancy, lim, out_fig, literature_path)
+  psd_figures(groups, slopes, metrics, buoyancy, lim, out_fig, literature_path,
+              lapply(draws$length, `[[`, "slopes"))
 
   old_figs <- c("fig6_length_by_river_shape.png", "figS_single_vs_two_segment.png",
                 "figS_buoyant_by_depth.png", "figS_metrics_fits.png", "figS_metrics_slopes.png",

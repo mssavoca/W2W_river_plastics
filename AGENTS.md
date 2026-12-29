@@ -29,6 +29,8 @@ These override anything older in this file for the river manuscript. The risk re
 - **Rescaling to 1–5000 µm:** river-specific slopes, reported as mean and median, plus the range across lower limits of 100–200 µm. The pooled slope is an SI comparison only.
 - **Uncertainty:** resample sampling **dates**, never particles. Particles from one date are not independent; the particle-level SE is about a third of the date-level SE.
 - **Laboratory 50–500 µm summary:** SI only.
+- **Sample IDs:** `fix_sample_id()` recodes `SRR20230303SD` to `SRR20250303SD` (year typo), so 57 samples have particle records.
+- **Storm flux** is the sum of four different storm periods, one per river. Never call it a single storm, and do not call the San Lorenzo or Pajaro intermittent.
 - **Blanks:** lab-fortified (LFB) samples are spike recoveries, not blanks. Blanks are not subtracted in the headline; the effect is a sensitivity analysis.
 - **Word files:** the "SC tracked" copies in `docs/` were built once by script at the PI's request, from the exports above. Further edits are made in Word.
 

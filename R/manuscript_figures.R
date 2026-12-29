@@ -61,9 +61,13 @@ ms_bin_edges <- function(window, range_um, per_decade = 10, snap = numeric(0)) {
 #'   list(all, fragment, fiber) of per-shape windows (fibers use a higher floor;
 #'   AGENTS.md).
 #' @param include_curves Include the plotted differential curves in the result.
+#' @param slope_draws Optional list by shape of matrices of bootstrap slopes (rows
+#'   named by river); the bands are then pointwise 95% quantiles of the fitted curves,
+#'   scaled to the observed count.
 #' @return list(plot, fits, bins): the ggplot, the fit table and the binned data.
 plot_length_psd_differential <- function(particles, windows = c(100, 500), per_decade = 10,
-                                         base_size = 10, include_curves = FALSE, slope_ci = NULL) {
+                                         base_size = 10, include_curves = FALSE, slope_ci = NULL,
+                                         slope_draws = NULL) {
   if (!is.list(windows)) windows <- list(all = windows, fragment = windows, fiber = windows)
   win <- function(shape) windows[[shape]]
   rivers <- sort(unique(particles$sample_location))
@@ -104,7 +108,16 @@ plot_length_psd_differential <- function(particles, windows = c(100, 500), per_d
     b <- bins[bins$river == f$river & bins$shape == f$shape, ]
     L <- 10^seq(log10(min(b$L_lo)), log10(max(b$L_hi)), length.out = 200)
     al <- -f$a_psd; w <- win(f$shape)
-    b1 <- dens(L, -f$a_high, f$n_window, w); b2 <- dens(L, -f$a_low, f$n_window, w)
+    if (is.null(slope_draws)) {
+      b1 <- dens(L, -f$a_high, f$n_window, w); b2 <- dens(L, -f$a_low, f$n_window, w)
+    } else {
+      # Pointwise quantiles over bootstrap slopes: the density at a given length is not
+      # monotonic in the slope, so the two slope limits do not bound the curve.
+      a <- slope_draws[[f$shape]][f$river, ]
+      a <- a[is.finite(a) & a != -1]
+      q <- vapply(L, function(l) stats::quantile(dens(l, -a, f$n_window, w), c(0.025, 0.975), names = FALSE), numeric(2))
+      b1 <- q[1, ]; b2 <- q[2, ]
+    }
     tibble::tibble(river = f$river, shape = f$shape, L = L, fit = dens(L, al, f$n_window, w),
                    lo = pmin(b1, b2), hi = pmax(b1, b2),
                    in_window = L >= w[1] & L <= w[2])

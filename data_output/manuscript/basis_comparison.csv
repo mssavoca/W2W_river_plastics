@@ -51,7 +51,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,3,12,3,TRUE,sample_counts,NA,NA,N
 main,SRR20240303SS,Salinas,surface,Season 1,116,169,92,TRUE,sample_counts,NA,NA,NA,NA,NA
 main,SRR20240429SD,Salinas,subsurface,Season 1,49,80,31,TRUE,sample_counts,NA,NA,NA,NA,NA
 main,SRR20240429SS,Salinas,surface,Season 1,2,8,3,TRUE,sample_counts,NA,NA,NA,NA,NA
-main,SRR20250303SD,Salinas,subsurface,Season 2,47,0,NA,FALSE,sample_counts,NA,NA,NA,NA,NA
+main,SRR20250303SD,Salinas,subsurface,Season 2,47,54,23,TRUE,sample_counts,NA,NA,NA,NA,NA
 main,SRR20250303SS,Salinas,surface,Season 2,12,21,9,TRUE,sample_counts,NA,NA,NA,NA,NA
 main,SRR20250314SS,Salinas,surface,Season 2,8,11,5,TRUE,sample_counts,NA,NA,NA,NA,NA
 main,SRR20250403SD,Salinas,subsurface,Season 2,61,149,72,TRUE,sample_counts,NA,NA,NA,NA,NA
@@ -108,6 +108,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,cellulose deri
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
@@ -164,6 +165,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,ethylene-vinyl
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
@@ -220,6 +222,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(acrylamid
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,11,14,11.956521739130435,8.284023668639053
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,7,21,22.580645161290324,26.25
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,1,2,33.333333333333336,25
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,7,19,30.434782608695652,35.18518518518518
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,0,3,0,14.285714285714286
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,3,6,60,54.54545454545455
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,0,0,0,0
@@ -276,6 +279,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(esters/et
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,5,11,5.434782608695652,6.508875739644971
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,0,1,0,1.25
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,1,1,33.333333333333336,12.5
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,0,0,0,0
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,1,1,11.11111111111111,4.761904761904762
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,1,2,1.3888888888888888,1.342281879194631
@@ -332,6 +336,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(ethylene)
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(ethylene),9,14,9.782608695652174,8.284023668639053
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(ethylene),5,10,16.129032258064516,12.5
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(ethylene),0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),2,3,8.695652173913043,5.555555555555555
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),1,4,11.11111111111111,19.047619047619047
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),1,1,20,9.090909090909092
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),7,14,9.722222222222221,9.395973154362416
@@ -388,6 +393,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(propylene
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(propylene),56,104,60.869565217391305,61.53846153846154
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(propylene),14,37,45.16129032258065,46.25
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(propylene),0,3,0,37.5
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(propylene),11,22,47.82608695652174,40.74074074074074
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(propylene),5,11,55.55555555555556,52.38095238095238
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(propylene),0,3,0,27.272727272727273
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(propylene),28,52,38.888888888888886,34.899328859060404
@@ -444,6 +450,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(tetrafluo
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,1,0,0.591715976331361
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),1,4,4.3478260869565215,7.407407407407407
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,1,0,0.6711409395973155
@@ -500,6 +507,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyacrylates 
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,0
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),1,1,4.3478260869565215,1.8518518518518519
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,0
@@ -556,6 +564,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyhaloolefin
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,0
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),1,1,4.3478260869565215,1.8518518518518519
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,0
@@ -612,6 +621,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polymethacryla
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polymethacrylates,2,3,2.1739130434782608,1.7751479289940828
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,0,1,0,1.8518518518518519
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,1,1,11.11111111111111,4.761904761904762
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,0
@@ -668,6 +678,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polysiloxanes,
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,1,1,20,9.090909090909092
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
@@ -724,6 +735,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,"polystyrenes 
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",7,19,7.608695652173913,11.242603550295858
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",5,11,16.129032258064516,13.75
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",1,2,33.333333333333336,25
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",0,2,0,3.7037037037037037
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",35,78,48.611111111111114,52.348993288590606
@@ -780,6 +792,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyurethanes 
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,0
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,1,0,1.8518518518518519
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),1,1,11.11111111111111,4.761904761904762
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,1,0,0.6711409395973155
@@ -836,6 +849,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylalcoh
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
@@ -892,6 +906,7 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylester
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylesters,0,1,0,0.591715976331361
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,1,1,1.3888888888888888,0.6711409395973155
@@ -948,26 +963,27 @@ main,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylether
 main,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylethers,2,2,2.1739130434782608,1.183431952662722
 main,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 main,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
+main,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 main,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 main,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 main,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 main,SRR20250403SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,cellulose derivatives (ether cellulose),4,14,0.13063357282821686,0.19585898153329603
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,ethylene-vinyl acetate,3,7,0.09797517962116264,0.09792949076664802
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(acrylamide/amid)s,394,946,12.86740692357936,13.23447118074986
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(esters/ethers/diglycidylethers/terephthalates)s,258,636,8.425865447419987,8.897593732512592
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(ethylene),546,1256,17.8314826910516,17.571348628987128
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(propylene),1156,2574,37.75310254735467,36.01007274762171
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(tetrafluoroethylene),11,30,0.35924232527759636,0.4196978175713486
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyacrylates (propenoates),4,12,0.13063357282821686,0.16787912702853947
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyhaloolefins (vinylhalides),17,30,0.5551926845199217,0.4196978175713486
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polymethacrylates,8,22,0.2612671456564337,0.30777839955232233
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polysiloxanes,9,20,0.29392553886348793,0.27979854504756574
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,"polystyrenes (polyphenylethylenes, -methylstyrene)",610,1454,19.92161985630307,20.34135422495803
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyurethanes (isocyanates),20,52,0.6531678641410843,0.7274762171236709
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylalcohols,2,9,0.06531678641410843,0.1259093452714046
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylesters,15,57,0.48987589810581317,0.7974258533855624
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylethers,5,11,0.16329196603527107,0.15388919977616117
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,cellulose derivatives (ether cellulose),4,14,0.12965964343598055,0.19439044709802833
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,ethylene-vinyl acetate,3,7,0.09724473257698542,0.09719522354901416
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(acrylamide/amid)s,401,965,12.998379254457051,13.399055817828382
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(esters/ethers/diglycidylethers/terephthalates)s,258,636,8.363047001620746,8.830880311024716
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(ethylene),548,1259,17.763371150729334,17.481255206886974
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(propylene),1167,2596,37.82820097244733,36.04554290474868
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(tetrafluoroethylene),12,34,0.3889789303079417,0.4720910858094974
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyacrylates (propenoates),5,13,0.1620745542949757,0.18050541516245489
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyhaloolefins (vinylhalides),18,31,0.5834683954619124,0.430435990002777
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polymethacrylates,8,23,0.2593192868719611,0.3193557345181894
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polysiloxanes,9,20,0.2917341977309562,0.27770063871146905
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,"polystyrenes (polyphenylethylenes, -methylstyrene)",610,1456,19.773095623987032,20.216606498194945
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyurethanes (isocyanates),20,53,0.6482982171799028,0.735906692585393
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylalcohols,2,9,0.06482982171799027,0.12496528742016107
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylesters,15,57,0.4862236628849271,0.7914468203276868
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylethers,5,11,0.1620745542949757,0.15273535129130797
 main,PRR20231218SD,Pajaro,subsurface,Season 1,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,1,0,0.6172839506172839
 main,PRR20231218SS,Pajaro,surface,Season 1,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,1,0,0.18248175182481752
 main,PRR20231218SS,Pajaro,surface,Season 1,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,5,0,0.9124087591240876
@@ -980,13 +996,13 @@ main,SLR20240122SS,San Lorenzo,surface,Season 1,NA,NA,NA,NA,sample,polyethersulf
 main,SLR20240122SS,San Lorenzo,surface,Season 1,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,1,0,0.38910505836575876
 main,SLR20240122SS,San Lorenzo,surface,Season 1,NA,NA,NA,NA,sample,polyimides,0,1,0,0.38910505836575876
 main,SRR20240205SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,styrene-acrylonitrile (san),0,1,0,2.127659574468085
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,acrylonitrile butadiene styrene (abs),0,5,0,0.06994963626189143
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyacrylonitriles (nitriles),0,5,0,0.06994963626189143
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyethersulfones (polysulfone),0,2,0,0.027979854504756575
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyhydroxy(meth)acrylates,0,3,0,0.041969781757134866
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyimides,0,1,0,0.013989927252378288
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,styrene-acrylonitrile (san),0,1,0,0.013989927252378288
-main,NA,NA,NA,NA,NA,NA,NA,NA,overall,styrene-butadiene,0,1,0,0.013989927252378288
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,acrylonitrile butadiene styrene (abs),0,5,0,0.06942515967786726
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyacrylonitriles (nitriles),0,5,0,0.06942515967786726
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyethersulfones (polysulfone),0,2,0,0.027770063871146902
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyhydroxy(meth)acrylates,0,3,0,0.04165509580672035
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyimides,0,1,0,0.013885031935573451
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,styrene-acrylonitrile (san),0,1,0,0.013885031935573451
+main,NA,NA,NA,NA,NA,NA,NA,NA,overall,styrene-butadiene,0,1,0,0.013885031935573451
 raw,CRR20231207SD,Carmel,subsurface,Season 1,3,634,279,TRUE,sample_counts,NA,NA,NA,NA,NA
 raw,CRR20231207SS,Carmel,surface,Season 1,241,777,351,TRUE,sample_counts,NA,NA,NA,NA,NA
 raw,CRR20240116SS,Carmel,surface,Season 1,10,19,6,TRUE,sample_counts,NA,NA,NA,NA,NA
@@ -1039,7 +1055,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,3,12,3,TRUE,sample_counts,NA,NA,NA
 raw,SRR20240303SS,Salinas,surface,Season 1,116,169,92,TRUE,sample_counts,NA,NA,NA,NA,NA
 raw,SRR20240429SD,Salinas,subsurface,Season 1,49,80,31,TRUE,sample_counts,NA,NA,NA,NA,NA
 raw,SRR20240429SS,Salinas,surface,Season 1,2,8,3,TRUE,sample_counts,NA,NA,NA,NA,NA
-raw,SRR20250303SD,Salinas,subsurface,Season 2,47,0,NA,FALSE,sample_counts,NA,NA,NA,NA,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,47,54,23,TRUE,sample_counts,NA,NA,NA,NA,NA
 raw,SRR20250303SS,Salinas,surface,Season 2,12,21,9,TRUE,sample_counts,NA,NA,NA,NA,NA
 raw,SRR20250314SS,Salinas,surface,Season 2,8,11,5,TRUE,sample_counts,NA,NA,NA,NA,NA
 raw,SRR20250403SD,Salinas,subsurface,Season 2,61,149,72,TRUE,sample_counts,NA,NA,NA,NA,NA
@@ -1096,7 +1112,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,acrylonitrile b
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,acrylonitrile butadiene styrene (abs),0,0,0,0
@@ -1153,7 +1169,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,cellulose deriv
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,cellulose derivatives (ether cellulose),0,0,0,0
@@ -1210,7 +1226,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,ethylene-vinyl 
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,ethylene-vinyl acetate,0,0,0,0
@@ -1267,7 +1283,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(acrylamide
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,15,14,12.931034482758621,8.284023668639053
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,15,21,30.612244897959183,26.25
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,1,2,50,25
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,23,0,48.93617021276596,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,23,19,48.93617021276596,35.18518518518518
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,0,3,0,14.285714285714286
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,4,6,50,54.54545454545455
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(acrylamide/amid)s,0,0,0,0
@@ -1324,7 +1340,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(esters/eth
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,15,11,12.931034482758621,6.508875739644971
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,2,1,4.081632653061225,1.25
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,0,1,0,12.5
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,1,0,2.127659574468085,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,1,0,2.127659574468085,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,1,1,8.333333333333334,4.761904761904762
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(esters/ethers/diglycidylethers/terephthalates)s,3,2,4.918032786885246,1.342281879194631
@@ -1381,7 +1397,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(ether)keto
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(ether)ketones (polyketones),0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(ether)ketones (polyketones),0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(ether)ketones (polyketones),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(ether)ketones (polyketones),0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(ether)ketones (polyketones),0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(ether)ketones (polyketones),0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(ether)ketones (polyketones),0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(ether)ketones (polyketones),0,0,0,0
@@ -1438,7 +1454,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(ethylene),
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(ethylene),14,14,12.068965517241379,8.284023668639053
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(ethylene),4,10,8.16326530612245,12.5
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(ethylene),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),3,0,6.382978723404255,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),3,3,6.382978723404255,5.555555555555555
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),1,4,8.333333333333334,19.047619047619047
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),1,1,12.5,9.090909090909092
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(ethylene),7,14,11.475409836065573,9.395973154362416
@@ -1495,7 +1511,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(propylene)
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(propylene),42,104,36.206896551724135,61.53846153846154
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(propylene),16,37,32.6530612244898,46.25
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(propylene),0,3,0,37.5
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(propylene),16,0,34.04255319148936,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(propylene),16,22,34.04255319148936,40.74074074074074
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(propylene),5,11,41.666666666666664,52.38095238095238
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(propylene),1,3,12.5,27.272727272727273
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(propylene),22,52,36.0655737704918,34.899328859060404
@@ -1552,7 +1568,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(tetrafluor
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,1,0,0.591715976331361
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),2,0,4.25531914893617,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),2,4,4.25531914893617,7.407407407407407
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,poly(tetrafluoroethylene),1,1,1.639344262295082,0.6711409395973155
@@ -1609,7 +1625,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyacrylates (
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyacrylates (propenoates),12,0,10.344827586206897,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyacrylates (propenoates),7,0,14.285714285714286,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,1,0,1.8518518518518519
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),1,0,8.333333333333334,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyacrylates (propenoates),1,0,1.639344262295082,0
@@ -1666,7 +1682,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyacrylonitri
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyacrylonitriles (nitriles),0,0,0,0
@@ -1723,7 +1739,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polycarbonates,
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polycarbonates,0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polycarbonates,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polycarbonates,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polycarbonates,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polycarbonates,0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polycarbonates,0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polycarbonates,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polycarbonates,0,0,0,0
@@ -1780,7 +1796,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyethersulfon
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyethersulfones (polysulfone),0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyethersulfones (polysulfone),0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyethersulfones (polysulfone),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyethersulfones (polysulfone),0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyethersulfones (polysulfone),0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyethersulfones (polysulfone),0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyethersulfones (polysulfone),0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyethersulfones (polysulfone),0,0,0,0
@@ -1837,7 +1853,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyhaloolefins
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),2,0,1.7241379310344827,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),0,1,0,1.8518518518518519
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),1,0,8.333333333333334,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),1,0,12.5,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyhaloolefins (vinylhalides),2,0,3.278688524590164,0
@@ -1894,7 +1910,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyhydroxy(met
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyhydroxy(meth)acrylates,0,0,0,0
@@ -1951,7 +1967,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyimides,0,0,
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyimides,0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyimides,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyimides,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyimides,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyimides,0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyimides,0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyimides,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyimides,0,0,0,0
@@ -2008,7 +2024,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polymethacrylat
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polymethacrylates,3,3,2.586206896551724,1.7751479289940828
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,0,1,0,1.8518518518518519
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,0,1,0,4.761904761904762
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polymethacrylates,0,0,0,0
@@ -2065,7 +2081,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polysiloxanes,0
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,1,1,12.5,9.090909090909092
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polysiloxanes,0,0,0,0
@@ -2122,7 +2138,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,"polystyrenes (
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",12,19,10.344827586206897,11.242603550295858
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",5,11,10.204081632653061,13.75
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",1,2,50,25
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",2,0,4.25531914893617,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",2,2,4.25531914893617,3.7037037037037037
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",1,0,8.333333333333334,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,"polystyrenes (polyphenylethylenes, -methylstyrene)",21,78,34.42622950819672,52.348993288590606
@@ -2179,7 +2195,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyurethanes (
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,1,0,1.8518518518518519
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),2,1,16.666666666666668,4.761904761904762
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyurethanes (isocyanates),3,1,4.918032786885246,0.6711409395973155
@@ -2236,7 +2252,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylalcoho
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylalcohols,0,0,0,0
@@ -2293,7 +2309,7 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylesters
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylesters,1,1,0.8620689655172413,0.591715976331361
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylesters,1,1,1.639344262295082,0.6711409395973155
@@ -2350,35 +2366,35 @@ raw,SRR20240303SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylethers
 raw,SRR20240303SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylethers,0,2,0,1.183431952662722
 raw,SRR20240429SD,Salinas,subsurface,Season 1,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 raw,SRR20240429SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
-raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,NA
+raw,SRR20250303SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 raw,SRR20250303SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 raw,SRR20250314SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 raw,SRR20250403SD,Salinas,subsurface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
 raw,SRR20250403SS,Salinas,surface,Season 2,NA,NA,NA,NA,sample,polyvinylethers,0,0,0,0
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,acrylonitrile butadiene styrene (abs),3,5,0.07942811755361398,0.06994963626189143
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,cellulose derivatives (ether cellulose),16,14,0.4236166269526079,0.19585898153329603
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,ethylene-vinyl acetate,6,7,0.15885623510722796,0.09792949076664802
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(acrylamide/amid)s,1103,946,29.203071220545407,13.23447118074986
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(esters/ethers/diglycidylethers/terephthalates)s,176,636,4.659782896478687,8.897593732512592
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,acrylonitrile butadiene styrene (abs),3,5,0.07942811755361398,0.06942515967786726
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,cellulose derivatives (ether cellulose),16,14,0.4236166269526079,0.19439044709802833
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,ethylene-vinyl acetate,6,7,0.15885623510722796,0.09719522354901416
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(acrylamide/amid)s,1103,965,29.203071220545407,13.399055817828382
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(esters/ethers/diglycidylethers/terephthalates)s,176,636,4.659782896478687,8.830880311024716
 raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(ether)ketones (polyketones),1,0,0.026476039184537992,0
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(ethylene),456,1256,12.073073868149326,17.571348628987128
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(propylene),1298,2574,34.36589886153031,36.01007274762171
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(tetrafluoroethylene),25,30,0.6619009796134498,0.4196978175713486
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyacrylates (propenoates),130,12,3.441885093989939,0.16787912702853947
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyacrylonitriles (nitriles),2,5,0.052952078369075985,0.06994963626189143
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(ethylene),456,1259,12.073073868149326,17.481255206886974
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(propylene),1298,2596,34.36589886153031,36.04554290474868
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,poly(tetrafluoroethylene),25,34,0.6619009796134498,0.4720910858094974
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyacrylates (propenoates),130,13,3.441885093989939,0.18050541516245489
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyacrylonitriles (nitriles),2,5,0.052952078369075985,0.06942515967786726
 raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polycarbonates,1,0,0.026476039184537992,0
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyethersulfones (polysulfone),1,2,0.026476039184537992,0.027979854504756575
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyhaloolefins (vinylhalides),60,30,1.5885623510722795,0.4196978175713486
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyhydroxy(meth)acrylates,6,3,0.15885623510722796,0.041969781757134866
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyimides,4,1,0.10590415673815197,0.013989927252378288
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polymethacrylates,31,22,0.8207572147206778,0.30777839955232233
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polysiloxanes,26,20,0.6883770187979878,0.27979854504756574
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,"polystyrenes (polyphenylethylenes, -methylstyrene)",334,1454,8.84299708763569,20.34135422495803
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyurethanes (isocyanates),67,52,1.7738946253640455,0.7274762171236709
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylalcohols,6,9,0.15885623510722796,0.1259093452714046
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylesters,24,57,0.6354249404289118,0.7974258533855624
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylethers,1,11,0.026476039184537992,0.15388919977616117
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyethersulfones (polysulfone),1,2,0.026476039184537992,0.027770063871146902
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyhaloolefins (vinylhalides),60,31,1.5885623510722795,0.430435990002777
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyhydroxy(meth)acrylates,6,3,0.15885623510722796,0.04165509580672035
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyimides,4,1,0.10590415673815197,0.013885031935573451
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polymethacrylates,31,23,0.8207572147206778,0.3193557345181894
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polysiloxanes,26,20,0.6883770187979878,0.27770063871146905
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,"polystyrenes (polyphenylethylenes, -methylstyrene)",334,1456,8.84299708763569,20.216606498194945
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyurethanes (isocyanates),67,53,1.7738946253640455,0.735906692585393
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylalcohols,6,9,0.15885623510722796,0.12496528742016107
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylesters,24,57,0.6354249404289118,0.7914468203276868
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,polyvinylethers,1,11,0.026476039184537992,0.15273535129130797
 raw,PRR20231218SS,Pajaro,surface,Season 1,NA,NA,NA,NA,sample,styrene-butadiene,0,1,0,0.18248175182481752
 raw,SRR20240205SS,Salinas,surface,Season 1,NA,NA,NA,NA,sample,styrene-acrylonitrile (san),0,1,0,2.127659574468085
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,styrene-acrylonitrile (san),0,1,0,0.013989927252378288
-raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,styrene-butadiene,0,1,0,0.013989927252378288
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,styrene-acrylonitrile (san),0,1,0,0.013885031935573451
+raw,NA,NA,NA,NA,NA,NA,NA,NA,overall,styrene-butadiene,0,1,0,0.013885031935573451

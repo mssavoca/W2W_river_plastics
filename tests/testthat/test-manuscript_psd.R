@@ -15,10 +15,10 @@ testthat::test_that("the forced legacy window recovers the reference differentia
   legacy <- c(lo = 100, hi = 500)
   fits <- psd_fit_groups(psd_groups, "length_um", psd_length_windows(legacy))
   headline <- filter(fits, river == PSD_POOLED, shape == "all")
-  testthat::expect_equal(round(headline$slope, 4), -2.3938)
-  testthat::expect_equal(round(headline$se, 4), 0.0399)
+  testthat::expect_equal(round(headline$slope, 4), -2.3945)
+  testthat::expect_equal(round(headline$se, 4), 0.0397)
   rivers <- filter(fits, river != PSD_POOLED, shape == "all")
-  testthat::expect_equal(round(psd_cochran_q(rivers$slope, rivers$se, "particle-level SE")$Q, 1), 19.9)
+  testthat::expect_equal(round(psd_cochran_q(rivers$slope, rivers$se, "particle-level SE")$Q, 1), 19.7)
 })
 
 testthat::test_that("the shared limits produce the expected headline counts and rescaling", {
@@ -26,18 +26,18 @@ testthat::test_that("the shared limits produce the expected headline counts and 
   chosen <- filter(limits, used)
   lim <- c(lo = chosen$window_lo, hi = chosen$window_hi)
   testthat::expect_identical(limits$bin_um, c(5, 10, 25, 50))
-  testthat::expect_identical(limits$failed, c(FALSE, FALSE, FALSE, TRUE))
+  testthat::expect_identical(limits$failed, rep(FALSE, 4))
   testthat::expect_equal(lim, size_limits(psd_particles))
   fits <- psd_fit_groups(psd_groups, "length_um", psd_length_windows(lim))
   headline <- filter(fits, river == PSD_POOLED, shape == "all")
-  testthat::expect_equal(headline$n_window, 3062L)
+  testthat::expect_equal(headline$n_window, 3085L)
   testthat::expect_equal(round(headline$slope, 3), -2.509)
-  testthat::expect_equal(round(headline$se, 4), 0.0489)
+  testthat::expect_equal(round(headline$se, 4), 0.0487)
   testthat::expect_true(all(fits$window_lo[fits$shape == "fiber"] == FIBER_FLOOR_UM))
   testthat::expect_true(all(fits$window_hi == lim[["hi"]]))
 
   all_slopes <- filter(fits, shape == "all")
-  testthat::expect_equal(round(all_slopes$slope, 3), c(-2.509, -2.580, -2.802, -2.365, -2.187))
+  testthat::expect_equal(round(all_slopes$slope, 3), c(-2.509, -2.580, -2.802, -2.372, -2.187))
   rescaled <- psd_rescaling_tables(psd_concentrations, all_slopes, lim,
                                     psd_boot$sampled, psd_all_draws$slopes)
   rows <- rescaled$rescaled_concentrations
@@ -48,16 +48,16 @@ testthat::test_that("the shared limits produce the expected headline counts and 
   testthat::expect_equal(main$river, "All rivers, river-specific slopes")
   testthat::expect_equal(main$bootstrap_replicates, 10000)
   testthat::expect_true(all(is.na(c(main$slope, main$se, main$CF))))
-  testthat::expect_equal(round(main$mean_conc_L, 4), 0.3657)
-  testthat::expect_equal(round(main$mean_1_5000_L, 1), 892.7)
-  testthat::expect_equal(round(main$median_1_5000_L, 1), 210.3)
-  testthat::expect_equal(round(c(main$q25_1_5000_L, main$q75_1_5000_L), 1), c(45.9, 513.3))
-  testthat::expect_equal(round(pooled$CF), 1455)
-  testthat::expect_equal(round(pooled$mean_1_5000_L, 1), 532.3)
-  testthat::expect_equal(round(pooled$median_1_5000_L, 1), 234.1)
+  testthat::expect_equal(round(main$mean_conc_L, 4), 0.3613)
+  testthat::expect_equal(round(main$mean_1_5000_L, 1), 880.0)
+  testthat::expect_equal(round(main$median_1_5000_L, 1), 201.1)
+  testthat::expect_equal(round(c(main$q25_1_5000_L, main$q75_1_5000_L), 1), c(47.0, 504.9))
+  testthat::expect_equal(round(pooled$CF), 1456)
+  testthat::expect_equal(round(pooled$mean_1_5000_L, 1), 526.2)
+  testthat::expect_equal(round(pooled$median_1_5000_L, 1), 225.7)
   testthat::expect_equal(rivers$slope, all_slopes$slope[all_slopes$river != PSD_POOLED])
   testthat::expect_equal(rivers$median_1_5000_L, rivers$median_conc_L * rivers$CF)
-  testthat::expect_equal(main$mean_1_5000_L, mean(rivers$mean_1_5000_L))
+  testthat::expect_equal(main$mean_1_5000_L, weighted.mean(rivers$mean_1_5000_L, table(psd_concentrations$river)[rivers$river]))
   testthat::expect_true(all(c("concentration_low95_L", "concentration_high95_L",
                              "median_concentration_low95_L", "median_concentration_high95_L",
                              "median_slope_low95_L", "median_slope_high95_L") %in% names(rows)))
@@ -65,7 +65,7 @@ testthat::test_that("the shared limits produce the expected headline counts and 
                         main$mean_1_5000_L < main$combined_high95_L)
   testthat::expect_true(main$median_combined_low95_L < main$median_1_5000_L &&
                         main$median_1_5000_L < main$median_combined_high95_L)
-  testthat::expect_equal(rescaled$rescaling_inputs$n_samples[1], 56L)
+  testthat::expect_equal(rescaled$rescaling_inputs$n_samples[1], 57L)
   testthat::expect_equal(rescaled$rescaling_inputs$n_particles[1], headline$n_window)
 })
 
@@ -127,7 +127,7 @@ testthat::test_that("the range refits river slopes and preserves the pooled comp
   lim <- size_limits(psd_particles)
   d <- psd_rescaling_range(psd_groups, psd_samples, lim, psd_size_limits(psd_particles))
   cases <- filter(d, !is.na(window_lo))
-  testthat::expect_equal(nrow(cases), 9L)
+  testthat::expect_equal(nrow(cases), 25L)
   testthat::expect_equal(cases$n_window, as.integer(rowSums(select(cases, n_san_lorenzo, n_pajaro,
                                                                 n_salinas, n_carmel))))
   testthat::expect_false(any(cases$any_river_n_below_100))
@@ -135,10 +135,10 @@ testthat::test_that("the range refits river slopes and preserves the pooled comp
                      scenario == "Lower limit")
   testthat::expect_equal(round(c(headline$mean_1_5000_L, headline$median_1_5000_L,
                                 headline$pooled_mean_1_5000_L, headline$pooled_median_1_5000_L), 1),
-                         c(892.7, 210.3, 532.3, 234.1))
+                         c(880.0, 201.1, 526.2, 225.7))
   bounds <- filter(d, is.na(window_lo))
-  testthat::expect_equal(round(bounds$mean_1_5000_L, 1), c(379.6, 8442.0))
-  testthat::expect_equal(round(bounds$median_1_5000_L, 1), c(100.2, 629.8))
+  testthat::expect_equal(round(bounds$mean_1_5000_L, 1), c(80.5, 8294.3))
+  testthat::expect_equal(round(bounds$median_1_5000_L, 1), c(19.5, 629.8))
 })
 
 testthat::test_that("leave-one-out and floor-share tables use the individual river slopes", {
@@ -147,17 +147,17 @@ testthat::test_that("leave-one-out and floor-share tables use the individual riv
   s <- sample_concentrations(psd_particles, psd_samples, lim)
   leave_one <- psd_leave_one_river(s, fits, lim)
   testthat::expect_equal(sum(leave_one$share_of_headline_mean), 1)
-  testthat::expect_true(all(leave_one$n_samples == 42))
+  testthat::expect_equal(leave_one$n_samples, c(43, 43, 42, 43))
   pajaro <- filter(leave_one, river_omitted == "Pajaro")
-  testthat::expect_equal(round(c(pajaro$mean_1_5000_L, pajaro$median_1_5000_L), 1), c(413.4, 133.5))
-  testthat::expect_equal(round(pajaro$share_of_headline_mean, 3), 0.653)
+  testthat::expect_equal(round(c(pajaro$mean_1_5000_L, pajaro$median_1_5000_L), 1), c(407.7, 130.5))
+  testthat::expect_equal(round(pajaro$share_of_headline_mean, 3), 0.650)
 
   shares <- psd_floor_share(fits, lim)
   testthat::expect_equal(unique(shares$cutoff_um), c(10, 50, lim[["lo"]]))
   testthat::expect_equal(nrow(shares), 12L)
   testthat::expect_true(all(shares$share_below_cutoff > 0 & shares$share_below_cutoff < 1))
   below_10 <- filter(shares, cutoff_um == 10)
-  testthat::expect_equal(round(below_10$share_below_cutoff, 3), c(0.974, 0.984, 0.957, 0.935))
+  testthat::expect_equal(round(below_10$share_below_cutoff, 3), c(0.974, 0.984, 0.958, 0.935))
 })
 
 testthat::test_that("depth comparison reports a two-sided z test and the 80 percent power effect", {

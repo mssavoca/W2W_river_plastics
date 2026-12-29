@@ -10,10 +10,10 @@ large <- river_large_variants(read_large_river_samples())
 testthat::test_that("both bases use their prescribed inventory and concentrations", {
   main <- bases$main$samples
   raw <- bases$raw$samples
-  testthat::expect_equal(nrow(main), 56L)
+  testthat::expect_equal(nrow(main), 57L)
   testthat::expect_equal(nrow(raw), 57L)
   testthat::expect_equal(sum(raw$observed_particles), 3777)
-  testthat::expect_equal(setdiff(raw$id, main$id), "SRR20250303SD")
+  testthat::expect_equal(sort(main$id), sort(raw$id))
   testthat::expect_equal(main$observed_particles, main$n_window)
   testthat::expect_equal(sum(main$n_window), sum(in_limits(inputs$particles$length_um, inputs$lim)))
   testthat::expect_equal(main$conc_L, main$n_window * main$aliquot_factor / main$volume_L)
@@ -28,9 +28,9 @@ testthat::test_that("both bases use their prescribed inventory and concentration
   }
   comparison <- river_basis_comparison(inputs, matrices) |>
     filter(basis == "main", scope == "sample_counts", id == "SRR20250303SD")
-  testthat::expect_false(comparison$has_particle_records)
-  testthat::expect_equal(comparison$qc_all_lengths_count, 0L)
-  testthat::expect_true(is.na(comparison$inside_limits_count))
+  testthat::expect_true(comparison$has_particle_records)
+  testthat::expect_equal(comparison$qc_all_lengths_count, 54L)
+  testthat::expect_equal(comparison$inside_limits_count, 23L)
 })
 
 testthat::test_that("raw ANOVA reproduces the manuscript and main fits the same model", {
@@ -48,10 +48,10 @@ testthat::test_that("raw ANOVA reproduces the manuscript and main fits the same 
 
   main <- river_concentration_anova(bases$main$samples)$anova
   overall <- filter(main, term == "overall")
-  testthat::expect_equal(c(overall$df, overall$df_residual), c(5, 50))
-  testthat::expect_equal(round(overall$f, 3), .387)
+  testthat::expect_equal(c(overall$df, overall$df_residual), c(5, 51))
+  testthat::expect_equal(round(overall$f, 3), .403)
   testthat::expect_equal(main$n_zero, rep(0L, 4))
-  testthat::expect_equal(main$df_residual, rep(50L, 4))
+  testthat::expect_equal(main$df_residual, rep(51L, 4))
   samples <- bases$main$samples
   samples$conc_L[1] <- 0
   explicit <- river_concentration_anova(samples)
@@ -179,7 +179,7 @@ testthat::test_that("blank correction scenarios retain zero blanks and floor cor
     testthat::expect_true(all(rows$percent_change <= 0))
     if (name == "main") {
       testthat::expect_equal(round(filter(rows, grouping == "overall")$corrected_mean_L, 3),
-                             c(.287, .260, .313, .282))
+                             c(.283, .256, .308, .278))
     }
   }
 })
