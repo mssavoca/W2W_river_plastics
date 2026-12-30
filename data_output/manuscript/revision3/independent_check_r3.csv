@@ -1,0 +1,181 @@
+quantity,python_value,r_value,relative_difference,tolerance,agrees
+label_readings / used / n_samples / estimate,57.0,57.0,0.0,0.0,True
+label_readings / used / particles / estimate,3085.0,3085.0,0.0,0.0,True
+label_readings / used / mean_L / estimate,0.3613498790182357,0.3613498790182356,1.5362161288687312e-16,0.001,True
+label_readings / used / median_L / estimate,0.155,0.155,0.0,0.001,True
+label_readings / used / mean_San Lorenzo / estimate,0.4744666111609916,0.4744666111609916,0.0,0.001,True
+label_readings / used / mean_Pajaro / estimate,0.4175,0.4175,0.0,0.001,True
+label_readings / used / mean_Salinas / estimate,0.21207521367521368,0.2120752136752136,3.926282822206987e-16,0.001,True
+label_readings / used / mean_Carmel / estimate,0.35202016733266733,0.3520201673326673,1.576930993808616e-16,0.001,True
+label_readings / used / carmel_dec7_mean_L / estimate,1.575,1.575,0.0,0.001,True
+label_readings / used / n_below_mda / estimate,43.0,43.0,0.0,0.0,True
+label_readings / used / flux_San Lorenzo / estimate,66953521821.620575,66953411657.5711,1.645383659312993e-06,0.001,True
+label_readings / used / flux_Pajaro / estimate,107528556203.23221,107528379277.79404,1.645383659269233e-06,0.001,True
+label_readings / used / flux_Salinas / estimate,57774980352.4352,57774885290.583015,1.6453836595259309e-06,0.001,True
+label_readings / used / flux_Carmel / estimate,50377792553.5243,50377709662.86403,1.6453836592693263e-06,0.001,True
+label_readings / used / flux_Total / estimate,282634850930.8123,282634385888.8122,1.6453836593860766e-06,0.001,True
+label_readings / used / flux_interpolated_Total / estimate,138170415177.26862,138170187834.29932,1.6453836595485966e-06,0.001,True
+label_readings / by_number / n_samples / estimate,57.0,57.0,0.0,0.0,True
+label_readings / by_number / particles / estimate,3085.0,3085.0,0.0,0.0,True
+label_readings / by_number / mean_L / estimate,0.3613498790182356,0.3613498790182356,0.0,0.001,True
+label_readings / by_number / median_L / estimate,0.155,0.155,0.0,0.001,True
+label_readings / by_number / mean_San Lorenzo / estimate,0.4744666111609916,0.4744666111609916,0.0,0.001,True
+label_readings / by_number / mean_Pajaro / estimate,0.4175,0.4175,0.0,0.001,True
+label_readings / by_number / mean_Salinas / estimate,0.22974188034188037,0.2297418803418803,2.416239962372178e-16,0.001,True
+label_readings / by_number / mean_Carmel / estimate,0.33309159590409587,0.3330915959040958,1.666543134496875e-16,0.001,True
+label_readings / by_number / carmel_dec7_mean_L / estimate,1.4425,1.4425,0.0,0.001,True
+label_readings / by_number / n_below_mda / estimate,42.0,42.0,0.0,0.0,True
+label_readings / by_number / flux_San Lorenzo / estimate,66953521821.620575,66953411657.5711,1.645383659312993e-06,0.001,True
+label_readings / by_number / flux_Pajaro / estimate,107528556203.23221,107528379277.79404,1.645383659269233e-06,0.001,True
+label_readings / by_number / flux_Salinas / estimate,65442945190.529686,65442837511.95422,1.6453836593297475e-06,0.001,True
+label_readings / by_number / flux_Carmel / estimate,46919213531.06732,46919136331.08709,1.6453836593980221e-06,0.001,True
+label_readings / by_number / flux_Total / estimate,286844236746.4498,286843764778.40643,1.6453836595005038e-06,0.001,True
+label_readings / by_number / flux_interpolated_Total / estimate,137861552514.22565,137861325679.45312,1.6453836592968447e-06,0.001,True
+label_readings / other_way / n_samples / estimate,55.0,55.0,0.0,0.0,True
+label_readings / other_way / particles / estimate,3085.0,3085.0,0.0,0.0,True
+label_readings / other_way / mean_L / estimate,0.3744898746188987,0.3744898746188987,0.0,0.001,True
+label_readings / other_way / median_L / estimate,0.15,0.15,0.0,0.001,True
+label_readings / other_way / mean_San Lorenzo / estimate,0.4744666111609916,0.4744666111609916,0.0,0.001,True
+label_readings / other_way / mean_Pajaro / estimate,0.4496153846153846,0.4496153846153846,0.0,0.001,True
+label_readings / other_way / mean_Salinas / estimate,0.20650915750915752,0.2065091575091575,1.3440360684439921e-16,0.001,True
+label_readings / other_way / mean_Carmel / estimate,0.3727344530469531,0.3727344530469531,0.0,0.001,True
+label_readings / other_way / carmel_dec7_mean_L / estimate,1.72,1.72,0.0,0.001,True
+label_readings / other_way / n_below_mda / estimate,41.0,41.0,0.0,0.0,True
+label_readings / other_way / flux_San Lorenzo / estimate,66953521821.620575,66953411657.5711,1.645383659312993e-06,0.001,True
+label_readings / other_way / flux_Pajaro / estimate,122889778517.97966,122889576317.47893,1.645383658985423e-06,0.001,True
+label_readings / other_way / flux_Salinas / estimate,54870691783.42946,54870601500.23837,1.6453836593248065e-06,0.001,True
+label_readings / other_way / flux_Carmel / estimate,54162652615.83572,54162563497.63879,1.6453836593944957e-06,0.001,True
+label_readings / other_way / flux_Total / estimate,298876644738.86536,298876152972.9272,1.6453836590165555e-06,0.001,True
+label_readings / other_way / flux_interpolated_Total / estimate,141490430396.7348,141490197591.0757,1.6453836594459504e-06,0.001,True
+label_readings / by_number_no_early / n_samples / estimate,57.0,57.0,0.0,0.0,True
+label_readings / by_number_no_early / particles / estimate,2872.0,2872.0,0.0,0.0,True
+label_readings / by_number_no_early / mean_L / estimate,0.34266566849191976,0.3426656684919198,1.6199799494231152e-16,0.001,True
+label_readings / by_number_no_early / median_L / estimate,0.15,0.15,0.0,0.001,True
+label_readings / by_number_no_early / mean_San Lorenzo / estimate,0.4744666111609916,0.4744666111609916,0.0,0.001,True
+label_readings / by_number_no_early / mean_Pajaro / estimate,0.37928571428571434,0.3792857142857143,1.4635708422553853e-16,0.001,True
+label_readings / by_number_no_early / mean_Salinas / estimate,0.19440854700854704,0.194408547008547,1.4276931772145113e-16,0.001,True
+label_readings / by_number_no_early / mean_Carmel / estimate,0.33309159590409587,0.3330915959040958,1.666543134496875e-16,0.001,True
+label_readings / by_number_no_early / carmel_dec7_mean_L / estimate,1.4425,1.4425,0.0,0.001,True
+label_readings / by_number_no_early / n_below_mda / estimate,44.0,44.0,0.0,0.0,True
+label_readings / by_number_no_early / flux_San Lorenzo / estimate,66953521821.620575,66953411657.5711,1.645383659312993e-06,0.001,True
+label_readings / by_number_no_early / flux_Pajaro / estimate,94912815508.33546,94912659340.59673,1.6453836592925015e-06,0.001,True
+label_readings / by_number_no_early / flux_Salinas / estimate,50107015514.34071,50106933069.211815,1.645383659477634e-06,0.001,True
+label_readings / by_number_no_early / flux_Carmel / estimate,46919213531.06732,46919136331.08709,1.6453836593980221e-06,0.001,True
+label_readings / by_number_no_early / flux_Total / estimate,258892566375.36407,258892140398.4667,1.645383659441164e-06,0.001,True
+label_readings / by_number_no_early / flux_interpolated_Total / estimate,136511314198.55423,136511089585.43813,1.6453836592048258e-06,0.001,True
+label_readings / by_number_last / n_samples / estimate,57.0,57.0,0.0,0.0,True
+label_readings / by_number_last / particles / estimate,2768.0,2768.0,0.0,0.0,True
+label_readings / by_number_last / mean_L / estimate,0.333542861474376,0.3335428614743759,3.328576782358894e-16,0.001,True
+label_readings / by_number_last / median_L / estimate,0.15,0.15,0.0,0.001,True
+label_readings / by_number_last / mean_San Lorenzo / estimate,0.46375232544670586,0.4637523254467058,1.196999954184319e-16,0.001,True
+label_readings / by_number_last / mean_Pajaro / estimate,0.37928571428571434,0.3792857142857143,1.4635708422553853e-16,0.001,True
+label_readings / by_number_last / mean_Salinas / estimate,0.19440854700854704,0.194408547008547,1.4276931772145113e-16,0.001,True
+label_readings / by_number_last / mean_Carmel / estimate,0.3066630244755245,0.3066630244755244,3.6203354692791353e-16,0.001,True
+label_readings / by_number_last / carmel_dec7_mean_L / estimate,1.2574999999999998,1.2574999999999998,0.0,0.001,True
+label_readings / by_number_last / n_below_mda / estimate,44.0,44.0,0.0,0.0,True
+label_readings / by_number_last / flux_San Lorenzo / estimate,64389911148.568085,64389805202.634766,1.64538365950448e-06,0.001,True
+label_readings / by_number_last / flux_Pajaro / estimate,94912815508.33546,94912659340.59673,1.6453836592925015e-06,0.001,True
+label_readings / by_number_last / flux_Salinas / estimate,50107015514.34071,50106933069.211815,1.645383659477634e-06,0.001,True
+label_readings / by_number_last / flux_Carmel / estimate,42090254141.221725,42090184886.7193,1.6453836592197842e-06,0.001,True
+label_readings / by_number_last / flux_Total / estimate,251499996312.466,251499582499.1626,1.6453836594624947e-06,0.001,True
+label_readings / by_number_last / flux_interpolated_Total / estimate,135435173875.83348,135434951033.37814,1.6453836593672528e-06,0.001,True
+blank_sets / particle_9 / n,9.0,9.0,0.0,0.0,True
+blank_sets / particle_9 / mean,12.11111111111111,12.11111111111111,0.0,0.001,True
+blank_sets / particle_9 / sd,18.79790177416381,18.79790177416381,0.0,0.001,True
+blank_sets / particle_9 / median,4.0,4.0,0.0,0.001,True
+blank_sets / particle_9 / max,45.0,45.0,0.0,0.0,True
+blank_sets / particle_9 / mda_particles,80.30156715064173,80.30156715064174,1.7696858504072714e-16,0.001,True
+blank_sets / particle_9 / mda_L,0.40150783575320864,0.4015078357532087,1.3825670706306807e-16,0.001,True
+blank_sets / particle_9 / n_below,43.0,43.0,0.0,0.0,True
+blank_sets / particle_water_6 / n,6.0,6.0,0.0,0.0,True
+blank_sets / particle_water_6 / mean,16.5,16.5,0.0,0.001,True
+blank_sets / particle_water_6 / sd,22.187834504520715,22.187834504520715,0.0,0.001,True
+blank_sets / particle_water_6 / median,4.5,4.5,0.0,0.001,True
+blank_sets / particle_water_6 / max,45.0,45.0,0.0,0.0,True
+blank_sets / particle_water_6 / mda_particles,98.34682514217045,98.34682514217045,0.0,0.001,True
+blank_sets / particle_water_6 / mda_L,0.49173412571085223,0.4917341257108522,1.128885475479473e-16,0.001,True
+blank_sets / particle_water_6 / n_below,44.0,44.0,0.0,0.0,True
+blank_sets / mixed_22 / n,22.0,22.0,0.0,0.0,True
+blank_sets / mixed_22 / mean,7.409090909090909,7.409090909090909,0.0,0.001,True
+blank_sets / mixed_22 / sd,13.390327322394544,13.390327322394542,1.326597025323942e-16,0.001,True
+blank_sets / mixed_22 / median,3.5,3.5,0.0,0.001,True
+blank_sets / mixed_22 / max,45.0,45.0,0.0,0.0,True
+blank_sets / mixed_22 / mda_particles,55.45337292682444,55.45337292682444,0.0,0.001,True
+blank_sets / mixed_22 / mda_L,0.2772668646341222,0.2772668646341222,0.0,0.001,True
+blank_sets / mixed_22 / n_below,41.0,41.0,0.0,0.0,True
+blank_sets / summary_9 / n,9.0,9.0,0.0,0.0,True
+blank_sets / summary_9 / mean,15.11111111111111,15.11111111111111,0.0,0.001,True
+blank_sets / summary_9 / sd,24.745931203151578,24.74593120315158,1.4356758893551097e-16,0.001,True
+blank_sets / summary_9 / median,4.0,4.0,0.0,0.001,True
+blank_sets / summary_9 / max,59.0,59.0,0.0,0.0,True
+blank_sets / summary_9 / mda_particles,103.92912205920067,103.92912205920068,1.3673602195068229e-16,0.001,True
+blank_sets / summary_9 / mda_L,0.5196456102960033,0.5196456102960034,2.1365003429794108e-16,0.001,True
+blank_sets / summary_9 / n_below,43.0,43.0,0.0,0.0,True
+blank_sets / summary_22 / n,22.0,22.0,0.0,0.0,True
+blank_sets / summary_22 / mean,8.636363636363637,8.636363636363637,0.0,0.001,True
+blank_sets / summary_22 / sd,17.097884732845237,17.09788473284524,2.0778673703278016e-16,0.001,True
+blank_sets / summary_22 / median,3.0,3.0,0.0,0.001,True
+blank_sets / summary_22 / max,59.0,59.0,0.0,0.0,True
+blank_sets / summary_22 / mda_particles,69.1526530645489,69.1526530645489,0.0,0.001,True
+blank_sets / summary_22 / mda_L,0.3457632653227445,0.3457632653227445,0.0,0.001,True
+blank_sets / summary_22 / n_below,38.0,38.0,0.0,0.0,True
+polymer_shares / all / poly(propylene) / percent,37.53768505943036,37.53768505943035,1.892878409084513e-16,0.001,True
+"polymer_shares / all / polystyrenes (polyphenylethylenes, -methylstyrene) / percent",20.447395934706595,20.44739593470659,1.7374895513077374e-16,0.001,True
+polymer_shares / all / poly(ethylene) / percent,16.422962816234342,16.422962816234346,2.1632598932079356e-16,0.001,True
+polymer_shares / all / poly(acrylamide/amid)s / percent,14.622066804516825,14.622066804516828,2.4296932344085927e-16,0.001,True
+polymer_shares / all / poly(esters/ethers/diglycidylethers/terephthalates)s / percent,6.666349778272821,6.666349778272822,1.3323309595828657e-16,0.001,True
+polymer_shares / no_preds / poly(propylene) / percent,41.49504639789576,41.49504639789576,0.0,0.001,True
+"polymer_shares / no_preds / polystyrenes (polyphenylethylenes, -methylstyrene) / percent",17.38710043091421,17.387100430914213,2.043304283492713e-16,0.001,True
+polymer_shares / no_preds / poly(ethylene) / percent,14.056480396101007,14.056480396101009,1.2637280381317766e-16,0.001,True
+polymer_shares / no_preds / poly(acrylamide/amid)s / percent,16.720655620835256,16.720655620835256,0.0,0.001,True
+polymer_shares / no_preds / poly(esters/ethers/diglycidylethers/terephthalates)s / percent,5.522563747429672,5.522563747429672,0.0,0.001,True
+polymer_shares / last_stage / poly(propylene) / percent,41.90035204370724,41.90035204370723,1.6957918038944316e-16,0.001,True
+"polymer_shares / last_stage / polystyrenes (polyphenylethylenes, -methylstyrene) / percent",16.67362268667379,16.67362268667379,0.0,0.001,True
+polymer_shares / last_stage / poly(ethylene) / percent,13.75922652446133,13.75922652446133,0.0,0.001,True
+polymer_shares / last_stage / poly(acrylamide/amid)s / percent,17.075412298595896,17.075412298595896,0.0,0.001,True
+polymer_shares / last_stage / poly(esters/ethers/diglycidylethers/terephthalates)s / percent,5.629753029716959,5.629753029716959,0.0,0.001,True
+season_comparison / San Lorenzo / water_L / season1,136725902562.7999,,,0.001,
+season_comparison / San Lorenzo / water_L / season2,67086583981.788055,,,0.001,
+season_comparison / San Lorenzo / water_L / ratio,2.0380513427232603,,,0.001,
+season_comparison / San Lorenzo / particles / season1,66953521821.620575,,,0.001,
+season_comparison / San Lorenzo / particles / season2,30468490225.062077,,,0.001,
+season_comparison / San Lorenzo / particles / ratio,2.1974676568170572,,,0.001,
+season_comparison / San Lorenzo / conc_L / season1,0.4896915695317352,,,0.001,
+season_comparison / San Lorenzo / conc_L / season2,0.45416666666666666,,,0.001,
+season_comparison / San Lorenzo / conc_L / ratio,1.07821996961116,,,0.001,
+season_comparison / Pajaro / water_L / season1,188646589830.23196,,,0.001,
+season_comparison / Pajaro / water_L / season2,56945332109.7414,,,0.001,
+season_comparison / Pajaro / water_L / ratio,3.3127665225779053,,,0.001,
+season_comparison / Pajaro / particles / season1,107528556203.23221,,,0.001,
+season_comparison / Pajaro / particles / season2,12195791960.169615,,,0.001,
+season_comparison / Pajaro / particles / ratio,8.816857204059485,,,0.001,
+season_comparison / Pajaro / conc_L / season1,0.57,,,0.001,
+season_comparison / Pajaro / conc_L / season2,0.21416666666666664,,,0.001,
+season_comparison / Pajaro / conc_L / ratio,2.6614785992217898,,,0.001,
+season_comparison / Salinas / water_L / season1,289357163701.6788,,,0.001,
+season_comparison / Salinas / water_L / season2,22504319835.939835,,,0.001,
+season_comparison / Salinas / water_L / ratio,12.857849773338618,,,0.001,
+season_comparison / Salinas / particles / season1,57774980352.4352,,,0.001,
+season_comparison / Salinas / particles / season2,5331100258.981563,,,0.001,
+season_comparison / Salinas / particles / ratio,10.837346428647425,,,0.001,
+season_comparison / Salinas / conc_L / season1,0.1996666666666667,,,0.001,
+season_comparison / Salinas / conc_L / season2,0.23689230769230768,,,0.001,
+season_comparison / Salinas / conc_L / ratio,0.8428583798761745,,,0.001,
+season_comparison / Carmel / water_L / season1,117461174347.59552,,,0.001,
+season_comparison / Carmel / water_L / season2,41691579581.1293,,,0.001,
+season_comparison / Carmel / water_L / ratio,2.8173836426375534,,,0.001,
+season_comparison / Carmel / particles / season1,50377792553.5243,,,0.001,
+season_comparison / Carmel / particles / season2,8907675660.802769,,,0.001,
+season_comparison / Carmel / particles / ratio,5.655548593355969,,,0.001,
+season_comparison / Carmel / conc_L / season1,0.4288888888888889,,,0.001,
+season_comparison / Carmel / conc_L / season2,0.21365646853146852,,,0.001,
+season_comparison / Carmel / conc_L / ratio,2.007376101630734,,,0.001,
+season_comparison / Total / water_L / season1,732190830442.3062,732189625709.4604,1.6453836593707407e-06,0.001,True
+season_comparison / Total / water_L / season2,188227815508.5986,188227505802.13632,1.6453836593140384e-06,0.001,True
+season_comparison / Total / water_L / ratio,3.889918333610254,3.889918333610253,2.2832829471661485e-16,0.001,True
+season_comparison / Total / particles / season1,282634850930.8123,282634385888.8122,1.6453836593860766e-06,0.001,True
+season_comparison / Total / particles / season2,56903058105.01602,56902964477.808105,1.6453836592779616e-06,0.001,True
+season_comparison / Total / particles / ratio,4.966953628558989,4.966953628558988,1.7881753809684818e-16,0.001,True
+season_comparison / Total / conc_L / season1,0.386012551891802,0.386012551891802,0.0,0.001,True
+season_comparison / Total / conc_L / season2,0.302309506973036,0.302309506973036,0.0,0.001,True
+season_comparison / Total / conc_L / ratio,1.2768786392358866,1.2768786392358866,0.0,0.001,True

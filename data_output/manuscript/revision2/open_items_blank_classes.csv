@@ -1,0 +1,234 @@
+sample_type,id,material_simple,material_class,raw_rows,qc_all_sizes,qc_115_to_480_um,summary_count
+field blank,20240917_4ozWaterBlank,mineral,mineral,5,5,2,2
+field blank,20240917_4ozWaterBlank,organic matter,organic matter,5,5,2,2
+field blank,20240917_4ozWaterBlank,plastic,poly(propylene),2,2,2,2
+field blank,20240917_4ozWaterBlank,plastic,polyurethanes (isocyanates),1,1,1,
+field blank,CR20240904_AirBlank,mineral,mineral,6,1,0,3
+field blank,CR20240904_AirBlank,organic matter,organic matter,21,21,5,7
+field blank,CR20240904_AirBlank,plastic,ethylene-vinyl acetate,1,0,0,
+field blank,CR20240904_AirBlank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,1,1,1,1
+field blank,CR20240904_AirBlank,plastic,poly(ethylene),2,2,1,
+field blank,CR20240904_AirBlank,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",5,5,2,3
+field blank,CRO20250611 Airblank,mineral,mineral,,,,2
+field blank,CRO20250611 Airblank,organic matter,organic matter,,,,3
+field blank,CRO20250611 Airblank,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",,,,2
+field blank,CRO20250611_WaterBlank,mineral,mineral,,,,2
+field blank,CRO20250611_WaterBlank,organic matter,organic matter,,,,1
+field blank,CRO20250611_WaterBlank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,1
+field blank,CRR20240124_WaterBlank,mineral,mineral,35,22,14,43
+field blank,CRR20240124_WaterBlank,organic matter,organic matter,49,45,22,37
+field blank,CRR20240124_WaterBlank,plastic,ethylene-vinyl acetate,,,,1
+field blank,CRR20240124_WaterBlank,plastic,poly(acrylamide/amid)s,2,2,1,4
+field blank,CRR20240124_WaterBlank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,2,2,2,
+field blank,CRR20240124_WaterBlank,plastic,poly(ethylene),5,3,1,
+field blank,CRR20240124_WaterBlank,plastic,poly(propylene),60,57,28,36
+field blank,CRR20240124_WaterBlank,plastic,polyhaloolefins (vinylhalides),1,0,0,
+field blank,CRR20240124_WaterBlank,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",32,32,12,16
+field blank,CRR20240124_WaterBlank,plastic,polyurethanes (isocyanates),1,1,1,1
+field blank,CRR20240124_WaterBlank,plastic,styrene-isoprene,1,0,0,
+field blank,CRU20250711 Air blank,mineral,mineral,,,,2
+field blank,CRU20250711 Air blank,organic matter,organic matter,,,,4
+field blank,CRU20250711 Air blank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,1
+field blank,CRU20250711 Air blank,plastic,poly(propylene),,,,2
+field blank,CRU20250711 Air blank,plastic,poly(tetrafluoroethylene),,,,1
+field blank,PRB20250709 Airblank,mineral,mineral,,,,6
+field blank,PRB20250709 Airblank,organic matter,organic matter,,,,12
+field blank,PRM20251202 Airblank,organic matter,organic matter,,,,9
+field blank,PRM20251202 Airblank,plastic,poly(acrylamide/amid)s,,,,1
+field blank,PRO20250616 Airblank,organic matter,organic matter,,,,7
+field blank,PRO20250616 Airblank,plastic,poly(propylene),,,,1
+field blank,PRO20251210 Airblank,mineral,mineral,,,,1
+field blank,PRO20251210 Airblank,organic matter,organic matter,,,,6
+field blank,PRO20251210 Airblank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,1
+field blank,PRO20251210 Airblank,plastic,poly(propylene),,,,3
+field blank,PRO20251210 Airblank,plastic,polyvinylesters,,,,1
+field blank,PRU20241204_WaterBlank,mineral,mineral,677,627,194,
+field blank,PRU20241204_WaterBlank,organic matter,organic matter,45,35,14,
+field blank,PRU20241204_WaterBlank,plastic,cellulose derivatives (ether cellulose),3,0,0,
+field blank,PRU20241204_WaterBlank,plastic,poly(acrylamide/amid)s,2,0,0,
+field blank,PRU20241204_WaterBlank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,1,0,0,
+field blank,PRU20241204_WaterBlank,plastic,poly(ethylene),8,6,4,
+field blank,PRU20241204_WaterBlank,plastic,poly(propylene),5,2,2,
+field blank,PRU20241204_WaterBlank,plastic,polyhaloolefins (vinylhalides),1,1,0,
+field blank,PRU20241204_WaterBlank,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",3,2,0,
+field blank,PRU20241204_WaterBlank,plastic,polyurethanes (isocyanates),1,0,0,
+field blank,SL20240903_AirBlank,mineral,mineral,447,430,203,703
+field blank,SL20240903_AirBlank,plastic,poly(ethylene),1,0,0,
+field blank,SL20240903_AirBlank,plastic,poly(propylene),1,0,0,
+field blank,SLO202501/22 Airblank,mineral,mineral,,,,3
+field blank,SLO202501/22 Airblank,organic matter,organic matter,,,,16
+field blank,SLO202501/22 Airblank,plastic,poly(acrylamide/amid)s,,,,1
+field blank,SLO202501/22 Airblank,plastic,poly(ethylene),,,,2
+field blank,SLO202501/22 Airblank,plastic,poly(tetrafluoroethylene),,,,1
+field blank,SLO20250616 Airblank,mineral,mineral,,,,1
+field blank,SLO20250616 Airblank,organic matter,organic matter,,,,4
+field blank,SLO20250616 Airblank,plastic,poly(acrylamide/amid)s,,,,1
+field blank,SLO20250616 Airblank,plastic,poly(propylene),,,,1
+field blank,SLO20250616 Airblank,plastic,polyhaloolefins (vinylhalides),,,,2
+field blank,SLR20240122_WaterBlank,mineral,mineral,2,2,1,
+field blank,SLR20240122_WaterBlank,organic matter,organic matter,8,7,3,
+field blank,SLR20240122_WaterBlank,plastic,poly(acrylamide/amid)s,1,1,0,
+field blank,SLR20240122_WaterBlank,plastic,poly(ethylene),1,1,0,
+field blank,SLR20240122_WaterBlank,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",1,1,0,
+field blank,SLU20251202 Airblank,mineral,mineral,,,,3
+field blank,SLU20251202 Airblank,organic matter,organic matter,,,,2
+field blank,SLU20251202 Airblank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,1
+field blank,SR20240904_AirBlank,mineral,mineral,3,3,1,3
+field blank,SR20240904_AirBlank,organic matter,organic matter,12,12,3,5
+field blank,SR20240904_AirBlank,plastic,poly(ethylene),4,4,1,2
+field blank,SR20240904_AirBlank,plastic,poly(propylene),4,3,2,3
+field blank,SR20240904_AirBlank,plastic,polyhaloolefins (vinylhalides),4,4,3,3
+field blank,SR20240904_AirBlank,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",1,1,0,
+field blank,SR20240904_WaterBlank,mineral,mineral,35,25,8,28
+field blank,SR20240904_WaterBlank,organic matter,organic matter,40,38,12,22
+field blank,SR20240904_WaterBlank,plastic,poly(acrylamide/amid)s,7,7,3,17
+field blank,SR20240904_WaterBlank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,7,5,5,5
+field blank,SR20240904_WaterBlank,plastic,poly(ethylene),14,13,4,9
+field blank,SR20240904_WaterBlank,plastic,poly(propylene),47,47,27,19
+field blank,SR20240904_WaterBlank,plastic,poly(tetrafluoroethylene),5,5,0,1
+field blank,SR20240904_WaterBlank,plastic,polyhaloolefins (vinylhalides),1,1,1,3
+field blank,SR20240904_WaterBlank,plastic,polymethacrylates,2,2,0,
+field blank,SR20240904_WaterBlank,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",4,3,2,1
+field blank,SR20240904_WaterBlank,plastic,polyurethanes (isocyanates),8,6,1,4
+field blank,SR20240904_WaterBlank,plastic,polyvinylalcohols,3,3,1,
+field blank,SR20240904_WaterBlank,plastic,polyvinylesters,2,2,1,
+field blank,SR20240904_WaterBlank,plastic,polyvinylethers,2,0,0,
+field blank,SRO20250616 Airblank,mineral,mineral,,,,9
+field blank,SRR20240205_WaterBlank,mineral,mineral,2,2,1,
+field blank,SRR20240205_WaterBlank,organic matter,organic matter,10,10,1,
+field blank,SRR20250403_blank,mineral,mineral,,,,546
+field blank,SRR20250403_blank,organic matter,organic matter,,,,87
+field blank,SRR20250403_blank,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,2
+field blank,SRR20250403_blank,plastic,poly(ethylene),,,,4
+field blank,SRR20250403_blank,plastic,poly(propylene),,,,10
+field blank,SRR20250403_blank,plastic,poly(tetrafluoroethylene),,,,1
+field blank,SRR20250403_blank,plastic,polyhaloolefins (vinylhalides),,,,2
+field blank,SRR20250403_blank,plastic,polyurethanes (isocyanates),,,,6
+field blank,SRR20250403_blank,plastic,polyvinylesters,,,,2
+field blank,SRU20251203 Airblank,mineral,mineral,,,,1
+field blank,SRU20251203 Airblank,plastic,poly(ethylene),,,,2
+field blank,SRU20251203 Airblank,plastic,poly(propylene),,,,1
+field blank,SRU20251203 Airblank,plastic,polyurethanes (isocyanates),,,,1
+lab blank,MIPPR_LFB01_28APR26,mineral,mineral,,,,6
+lab blank,MIPPR_LFB01_28APR26,organic matter,organic matter,,,,9
+lab blank,MIPPR_LFB01_28APR26,plastic,poly(ethylene),,,,1
+lab blank,MIPPR_LFB02_03SEP24_Redo,mineral,mineral,,,,69
+lab blank,MIPPR_LFB02_03SEP24_Redo,organic matter,organic matter,,,,5
+lab blank,MIPPR_LFB02_03SEP24_Redo,plastic,poly(acrylamide/amid)s,,,,1
+lab blank,MIPPR_LFB02_03SEP24_Redo,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,7
+lab blank,MIPPR_LFB02_03SEP24_Redo,plastic,poly(ethylene),,,,24
+lab blank,MIPPR_LFB02_03SEP24_Redo,plastic,polyacrylates (propenoates),,,,2
+lab blank,MIPPR_LFB02_03SEP24_Redo,plastic,polymethacrylates,,,,1
+lab blank,MIPPR_LFB02_03SEP24_Redo,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",,,,2
+lab blank,MIPPR_LFB02_03SEP24_Redo,plastic,polyvinylesters,,,,7
+lab blank,MIPPR_LFB02_03SEP24_Redo,plastic,polyvinylethers,,,,15
+lab blank,MIPPR_LFB02_18JUL24,mineral,mineral,,,,5
+lab blank,MIPPR_LFB02_18JUL24,organic matter,organic matter,,,,9
+lab blank,MIPPR_LFB02_18JUL24,plastic,poly(ethylene),,,,28
+lab blank,MIPPR_LFB02_18JUL24,plastic,poly(propylene),,,,3
+lab blank,MIPPR_LFB02_28APR26,organic matter,organic matter,,,,1
+lab blank,MIPPR_LFB03_16JUL25,mineral,mineral,,,,4
+lab blank,MIPPR_LFB03_16JUL25,organic matter,organic matter,,,,42
+lab blank,MIPPR_LFB03_16JUL25,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,1
+lab blank,MIPPR_LFB03_16JUL25,plastic,poly(propylene),,,,1
+lab blank,MIPPR_LFB03_16JUL25,plastic,polyhaloolefins (vinylhalides),,,,3
+lab blank,MIPPR_LFB03_16JUL25,plastic,polyurethanes (isocyanates),,,,1
+lab blank,MIPPR_LFB04_15DEC25,mineral,mineral,,,,1
+lab blank,MIPPR_LFB04_15DEC25,organic matter,organic matter,,,,1
+lab blank,MIPPR_LFB04_15DEC25,plastic,poly(propylene),,,,2
+lab blank,MIPPR_LFB04_16JUL25,mineral,mineral,,,,19
+lab blank,MIPPR_LFB04_16JUL25,organic matter,organic matter,,,,5
+lab blank,MIPPR_LFB04_16JUL25,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,3
+lab blank,MIPPR_LFB04_16JUL25,plastic,polyhaloolefins (vinylhalides),,,,2
+lab blank,MIPPR_LFB04_16JUL25,plastic,polyurethanes (isocyanates),,,,2
+lab blank,MIPPR_LFB05_16JUL25,organic matter,organic matter,,,,7
+lab blank,MIPPR_LFB05_16JUL25,plastic,polyhaloolefins (vinylhalides),,,,1
+lab blank,MIPPR_LFB05_31JAN25,mineral,mineral,,,,12
+lab blank,MIPPR_LFB05_31JAN25,organic matter,organic matter,,,,8
+lab blank,MIPPR_LFB05_31JAN25,plastic,poly(ethylene),,,,1
+lab blank,MIPPR_LFB05_31JAN25,plastic,polyhaloolefins (vinylhalides),,,,1
+lab blank,MIPPR_LFB06_03SEP24,mineral,mineral,,,,88
+lab blank,MIPPR_LFB06_03SEP24,organic matter,organic matter,,,,2
+lab blank,MIPPR_LFB06_03SEP24,plastic,poly(propylene),,,,2
+lab blank,MIPPR_LFB06_06MAR25,mineral,mineral,,,,1
+lab blank,MIPPR_LFB06_06MAR25,organic matter,organic matter,,,,4
+lab blank,MIPPR_LFB06_06MAR25,plastic,poly(ethylene),,,,6
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,mineral,mineral,,,,148
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,organic matter,organic matter,,,,112
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,plastic,ethylene-vinyl acetate,,,,1
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,plastic,poly(acrylamide/amid)s,,,,2
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,1
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,plastic,poly(ethylene),,,,19
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,plastic,poly(propylene),,,,14
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",,,,2
+lab blank,MIPPR_MBMS_LFB3_12MAR24_PstDS,plastic,polyvinylesters,,,,1
+lab blank,MIPPR_MBMS_LFB4_12MAR24,mineral,mineral,,,,126
+lab blank,MIPPR_MBMS_LFB4_12MAR24,organic matter,organic matter,,,,66
+lab blank,MIPPR_MBMS_LFB4_12MAR24,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,2
+lab blank,MIPPR_MBMS_LFB4_12MAR24,plastic,poly(ethylene),,,,12
+lab blank,MIPPR_MBMS_LFB4_12MAR24,plastic,poly(propylene),,,,1
+lab blank,MIPPR_MBMS_LFB4_12MAR24,plastic,polyacrylonitriles (nitriles),,,,1
+lab blank,MIPPR_MBMS_LFB4_12MAR24,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",,,,1
+lab blank,MIPPR_MBMS_LFB4_12MAR24,plastic,polyurethanes (isocyanates),,,,1
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstDS,mineral,mineral,147,129,75,87
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstDS,organic matter,organic matter,13,13,3,8
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstDS,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,1,1,1,
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstDS,plastic,poly(propylene),,,,1
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstDS,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",5,4,3,
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,mineral,mineral,58,57,26,307
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,organic matter,organic matter,14,12,3,25
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,plastic,poly(acrylamide/amid)s,,,,2
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,21,21,7,
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,plastic,poly(ethylene),217,216,101,3
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,plastic,poly(propylene),9,7,2,1
+lab blank,MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",20,18,2,5
+lab blank,MIPPR_PB_05AUG25,organic matter,organic matter,9,9,2,4
+lab blank,MIPPR_PB_05AUG25,plastic,polyhaloolefins (vinylhalides),2,2,1,2
+lab blank,MIPPR_PB_06MAY26,mineral,mineral,,,,10
+lab blank,MIPPR_PB_06MAY26,organic matter,organic matter,,,,14
+lab blank,MIPPR_PB_06MAY26,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,6
+lab blank,MIPPR_PB_06MAY26,plastic,poly(ethylene),,,,2
+lab blank,MIPPR_PB_06MAY26,plastic,polyhaloolefins (vinylhalides),,,,1
+lab blank,MIPPR_PB_06MAY26,plastic,polyhydroxy(meth)acrylates,,,,1
+lab blank,MIPPR_PB_06MAY26,plastic,polymethacrylates,,,,3
+lab blank,MIPPR_PB_06MAY26,plastic,"polystyrenes (polyphenylethylenes, -methylstyrene)",,,,1
+lab blank,MIPPR_PB_06MAY26,plastic,polyurethanes (isocyanates),,,,3
+lab blank,MIPPR_PB_06MAY26,plastic,polyvinylesters,,,,2
+lab blank,MIPPR_PB_08JAN25_Redo,mineral,mineral,,,,4
+lab blank,MIPPR_PB_08JAN25_Redo,organic matter,organic matter,,,,7
+lab blank,MIPPR_PB_08JAN25_Redo,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,1
+lab blank,MIPPR_PB_08JAN25_Redo,plastic,poly(ethylene),,,,1
+lab blank,MIPPR_PB_08JAN25_Redo,plastic,polymethacrylates,,,,1
+lab blank,MIPPR_PB_13MAR25,mineral,mineral,,,,20
+lab blank,MIPPR_PB_13MAR25,organic matter,organic matter,,,,8
+lab blank,MIPPR_PB_13MAR25,plastic,poly(ethylene),,,,15
+lab blank,MIPPR_PB_15AUG25,mineral,mineral,4,2,0,2
+lab blank,MIPPR_PB_15AUG25,organic matter,organic matter,8,8,4,6
+lab blank,MIPPR_PB_15AUG25,plastic,poly(acrylamide/amid)s,1,0,0,
+lab blank,MIPPR_PB_15AUG25,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,1
+lab blank,MIPPR_PB_15AUG25,plastic,poly(ethylene),1,1,0,
+lab blank,MIPPR_PB_15AUG25,plastic,polyhaloolefins (vinylhalides),5,4,4,3
+lab blank,MIPPR_PB_15AUG25,plastic,polymethacrylates,1,1,0,
+lab blank,MIPPR_PB_15AUG25,plastic,polyurethanes (isocyanates),2,1,0,
+lab blank,MIPPR_PB_23JUL24,mineral,mineral,2,2,1,1
+lab blank,MIPPR_PB_23JUL24,organic matter,organic matter,6,6,1,3
+lab blank,MIPPR_PB_23JUL24,plastic,poly(ethylene),2,2,1,
+lab blank,MIPPR_PB_23JUL24,plastic,poly(propylene),2,2,0,1
+lab blank,MIPPR_PB_24APR26,organic matter,organic matter,,,,3
+lab blank,MIPPR_PB_27AUG25,mineral,mineral,43,43,20,16
+lab blank,MIPPR_PB_27AUG25,organic matter,organic matter,24,24,9,12
+lab blank,MIPPR_PB_27AUG25,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,1,1,0,1
+lab blank,MIPPR_PB_27AUG25,plastic,poly(tetrafluoroethylene),1,1,0,
+lab blank,MIPPR_PB_27AUG25,plastic,polymethacrylates,1,1,0,1
+lab blank,MIPPR_PB_29APR26,mineral,mineral,,,,42
+lab blank,MIPPR_PB_29APR26,organic matter,organic matter,,,,10
+lab blank,MIPPR_PB_29APR26,plastic,poly(ethylene),,,,2
+lab blank,MIPPR_PB_29APR26,plastic,poly(propylene),,,,4
+lab blank,MIPPR_PB_29APR26,plastic,polyhaloolefins (vinylhalides),,,,2
+lab blank,MIPPR_PB_30JAN25_REDO,mineral,mineral,,,,1
+lab blank,MIPPR_PB_30JAN25_REDO,organic matter,organic matter,,,,2
+lab blank,MIPPR_PB_7FEB25,mineral,mineral,,,,5
+lab blank,MIPPR_PB_7FEB25,organic matter,organic matter,,,,4
+lab blank,MIPPR_PB_7FEB25,plastic,acrylonitrile butadiene styrene (abs),,,,1
+lab blank,MIPPR_PB_7FEB25,plastic,poly(esters/ethers/diglycidylethers/terephthalates)s,,,,7
+lab blank,MIPPR_PB_7FEB25,plastic,polyvinylethers,,,,1

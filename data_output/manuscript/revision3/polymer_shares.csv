@@ -1,0 +1,16 @@
+case,polymer,label,percent
+all,poly(propylene),polypropylene,37.53768505943035
+all,poly(ethylene),polyethylene,16.422962816234346
+all,"polystyrenes (polyphenylethylenes, -methylstyrene)",polystyrene,20.44739593470659
+all,poly(acrylamide/amid)s,polyamides,14.622066804516827
+all,poly(esters/ethers/diglycidylethers/terephthalates)s,polyesters,6.666349778272822
+no_preds,poly(propylene),polypropylene,41.49504639789576
+no_preds,poly(ethylene),polyethylene,14.056480396101007
+no_preds,"polystyrenes (polyphenylethylenes, -methylstyrene)",polystyrene,17.387100430914213
+no_preds,poly(acrylamide/amid)s,polyamides,16.720655620835256
+no_preds,poly(esters/ethers/diglycidylethers/terephthalates)s,polyesters,5.522563747429672
+last_stage,poly(propylene),polypropylene,41.90035204370723
+last_stage,poly(ethylene),polyethylene,13.75922652446133
+last_stage,"polystyrenes (polyphenylethylenes, -methylstyrene)",polystyrene,16.67362268667379
+last_stage,poly(acrylamide/amid)s,polyamides,17.075412298595896
+last_stage,poly(esters/ethers/diglycidylethers/terephthalates)s,polyesters,5.629753029716959

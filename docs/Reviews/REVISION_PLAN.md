@@ -9,6 +9,8 @@ This plan covers the revision itself. A response letter is out of scope.
 
 **Update, later on 29 December: the current files are the `R1_v2` versions, made after comments on the R1 main text.** `REVISION_PLAN_SC_COMMENTS.md` lists each comment and change. Where that file differs from this one, it applies: the detection limit is now the SWB-MP1-rev1 MDA (item 5.2), results are also shown with field blanks subtracted, and the match cut-off sensitivity (5.4) and polyamide library check (5.5) are out of the paper until Win agrees (`email_to_Win_draft.md`).
 
+**Update: the journal has since assessed R1_v2. `REVISION_PLAN_R2.md` gives the current status.**
+
 ## 1. Outputs
 
 | Output | Path |

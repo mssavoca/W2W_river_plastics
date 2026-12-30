@@ -1,0 +1,4 @@
+counting_rule,n_inventory,n_measured,mda_whole_particles,merged_blank_count
+separate_scans,13,6,183.0269796412285,
+one_blank_sum_both_scans,12,5,212.02617029012978,116
+one_blank_final_stage_only,12,5,11.742493604001414,4

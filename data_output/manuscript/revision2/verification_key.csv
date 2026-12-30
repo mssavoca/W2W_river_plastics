@@ -1,0 +1,271 @@
+sample_id,particle_id,river_sample_id,polymer_group,length_class,material_class,max_cor_val
+MBMS_06_52_1of1,86,CRR20240206SS,PP,"[115,150)",poly(propylene),0.749669287
+MBMS_06_32_1of3,44,PRR20240123SS,PE,"[212,480)",poly(ethylene),0.828360122
+MBMS_14_07DEC23_Pst3DS_2of2_rt,516,PRR20231218SS,polyamide,"[150,212)",poly(acrylamide/amid)s,0.660949389
+MBMS_11_07DEC23_Pst3DS_1of2_lft,341,SRR20231207SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.660500437
+MBMS_16_07DEC23_PreDS_1of3_lft,241,PRR20231218SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.768124648
+MBMS_20_07DEC23_Pst3DS_2of2_rt,403,SLR20231220SD,polyamide,"[150,212)",poly(acrylamide/amid)s,0.695152461
+MBMS_07B_130,28,CRR20250318SD,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.888432756
+MBMS_09_07DEC23_PreDS_2of3_rt,330,SRR20231207SS,PE,"[150,212)",poly(ethylene),0.81509238
+MBMS_04_07DEC23_PreDS_2of3_lft,302,CRR20231207SD,PE,"[212,480)",poly(ethylene),0.870300207
+MBMS_06_07DEC23_Pst3DS_1of2_lft,252,CRR20231207SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.819729329
+MBMS_06_38_2OF2,54,CRR20240124SS,other,"[212,480)",polyurethanes (isocyanates),0.663747607
+MBMS_11_07DEC23_Pst3DS_1of2_lft,272,SRR20231207SD,PP,"[115,150)",poly(propylene),0.678096777
+MBMS_06_07DEC23_Pst3DS_1of2_lft,177,CRR20231207SS,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.750698236
+MBMS_18_07DEC23_PstDS_2of3_lft,174,SLR20231220SS,PP,"[150,212)",poly(propylene),0.666056131
+MBMS_06_38_2OF2,119,CRR20240124SS,other,"[150,212)",polyurethanes (isocyanates),0.691304293
+MBMS_04_07DEC23_PreDS_2of3_lft,157,CRR20231207SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.849495744
+MBMS_06_26_2of3,48,SLR20240122SD,PP,"[212,480)",poly(propylene),0.955065852
+MBMS_16_07DEC23_PstDS_1of1_lft,146,PRR20231218SD,PP,"[115,150)",poly(propylene),0.710550254
+MBMS_16_07DEC23_PreDS_2of3_rt,10,PRR20231218SS,PE,"[150,212)",poly(ethylene),0.865729061
+MBMS_09_07DEC23_PstDS_1of1_lft,75,SRR20231207SS,other,"[212,480)",ethylene-vinyl acetate,0.665394085
+MBMS_06_34_3of3,385,PRR20240123SD,other,"[212,480)",polyvinylesters,0.755214387
+MBMS_06_70_1OF2C,153,SLR20240330SD,PE,"[150,212)",poly(ethylene),0.967278392
+MBMS_07A_90,36,SLR20250205SS,polyamide,"[212,480)",poly(acrylamide/amid)s,0.758322251
+MBMS_14_07DEC23_Pst3DS_2of2_rt,219,PRR20231218SS,other,"[212,480)",polyhaloolefins (vinylhalides),0.743530906
+MBMS_14_07DEC23_Pst3DS_2of2_rt,580,PRR20231218SS,PP,"[115,150)",poly(propylene),0.747567282
+MBMS_06_07DEC23_Pst3DS_2of2_rt,304,CRR20231207SS,other,"[212,480)",polysiloxanes,0.693005454
+MBMS_06_34_2of3,411,PRR20240123SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.686300026
+MBMS_16_07DEC23_PreDS_1of3_lft,299,PRR20231218SS,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.800838357
+MBMS_06_34_3of3,334,PRR20240123SD,polyamide,"[212,480)",poly(acrylamide/amid)s,0.690823565
+MBMS_11_07DEC23_Pst3DS_1of2_lft,606,SRR20231207SD,PE,"[115,150)",poly(ethylene),0.661394021
+MBMS_18_07DEC23_PstDS_1of3_rt,462,SLR20231220SS,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.905210151
+MBMS_06_34_3of3,434,PRR20240123SD,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.699415196
+MBMS_06_34_2of3,696,PRR20240123SD,PP,"[150,212)",poly(propylene),0.836629279
+MBMS_14_07DEC23_Pst3DS_2of2_rt,459,PRR20231218SS,polyamide,"[212,480)",poly(acrylamide/amid)s,0.685343076
+MBMS_06_34_3of3,554,PRR20240123SD,other,"[115,150)",polyurethanes (isocyanates),0.825952619
+MBMS_02_07DEC23_PreDS_1of1_lft,165,CRR20231207SS,PE,"[150,212)",poly(ethylene),0.758885382
+MBMS_06_26_3of3,52,SLR20240122SD,other,"[115,150)",polyurethanes (isocyanates),0.680571311
+MBMS_06_28_AQ2,54,SLR20240122SS,PP,"[115,150)",poly(propylene),0.763174603
+MBMS_06_34_2of3,749,PRR20240123SD,PP,"[212,480)",poly(propylene),0.866435217
+MBMS_06_70_1OF2A,88,SLR20240330SD,PE,"[212,480)",poly(ethylene),0.738239031
+MBMS_18_07DEC23_PstDS_3of3_rt,298,SLR20231220SS,other,"[150,212)",polyvinylesters,0.710499699
+MBMS_06_07DEC23_Pst3DS_1of2_rt,617,CRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.834073706
+MBMS_18_07DEC23_PstDS_3of3_lft,243,SLR20231220SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.681631298
+MBMS_09_07DEC23_PreDS_2of3_lft,173,SRR20231207SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.802185967
+MBMS_06_07DEC23_Pst3DS_1of2_lft,113,CRR20231207SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.775515965
+MBMS_06_34_2of3,524,PRR20240123SD,PP,"[150,212)",poly(propylene),0.782459235
+MBMS_20_07DEC23_Pst3DS_2of2_rt,67,SLR20231220SD,other,"[115,150)",polyurethanes (isocyanates),0.73258277
+MBMS_07A_108,17,SRR20250303SS,other,"[150,212)",polyurethanes (isocyanates),0.674859318
+MBMS_02_07DEC23_PreDS_1of1_rt,157,CRR20231207SS,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.748302209
+MBMS_18_07DEC23_PstDS_1of3_lft,187,SLR20231220SS,PE,"[115,150)",poly(ethylene),0.727251731
+MBMS_14_07DEC23_Pst3DS_1of2_lft,19,PRR20231218SS,polyamide,"[115,150)",poly(acrylamide/amid)s,0.667357999
+MBMS_06_07DEC23_Pst3DS_1of2_rt,561,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.752070995
+MBMS_18_07DEC23_PstDS_2of3_lft,47,SLR20231220SS,PP,"[115,150)",poly(propylene),0.738978539
+MBMS_06_34_1of3,209,PRR20240123SD,polyamide,"[212,480)",poly(acrylamide/amid)s,0.715793617
+MBMS_07B_138,52,SRR20250403SS,other,"[115,150)",polyhaloolefins (vinylhalides),0.75198981
+MBMS_04_07DEC23_PreDS_1of3_rt,114,CRR20231207SD,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.820892699
+MBMS_11_07DEC23_Pst3DS_1of2_rt,487,CRR20231207SD,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.873154627
+MBMS_07A_94,161,PRR20250207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.803404053
+MBMS_06_48_1OF2,36,SRR20240205SS,PE,"[150,212)",poly(ethylene),0.755813895
+MBMS_04_07DEC23_PreDS_3of3_lft,73,CRR20231207SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.742772492
+MBMS_06_56_1of1,353,PRR20240208SS,PP,"[212,480)",poly(propylene),0.747540989
+MBMS_06_34_1of3,306,PRR20240123SD,other,"[115,150)",polyvinylesters,0.734133438
+MBMS_18_07DEC23_PstDS_3of3_rt,126,SLR20231220SS,PE,"[115,150)",poly(ethylene),0.691092207
+MBMS_06_34_3of3,540,PRR20240123SD,polyamide,"[150,212)",poly(acrylamide/amid)s,0.718381613
+MBMS_06_07DEC23_Pst3DS_2of2_rt,164,CRR20231207SS,other,"[115,150)",polysiloxanes,0.69950587
+MBMS_07A_114,7,PRR20250306SD,PP,"[212,480)",poly(propylene),0.747698562
+MBMS_06_07DEC23_Pst3DS_1of2_lft,275,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.861574844
+MBMS_09_07DEC23_PreDS_2of3_lft,190,SRR20231207SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.823346715
+MBMS_09_07DEC23_PreDS_2of3_rt,1,SRR20231207SS,PP,"[150,212)",poly(propylene),0.926232992
+MBMS_20_07DEC23_Pst3DS_2of2_rt,106,SLR20231220SD,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.696677734
+MBMS_06_32_3of3,217,PRR20240123SS,other,"[150,212)",polyhaloolefins (vinylhalides),0.690033847
+MBMS_18_07DEC23_PstDS_2of3_lft,340,SLR20231220SS,polyamide,"[150,212)",poly(acrylamide/amid)s,0.739364326
+MBMS_06_07DEC23_Pst1DS_1of1_rt,760,CRR20231207SS,PE,"[115,150)",poly(ethylene),0.757209355
+MBMS_04_07DEC23_PreDS_2of3_lft,226,CRR20231207SD,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.829254105
+MBMS_06_64_2of2,429,SRR20240303SS,PP,"[212,480)",poly(propylene),0.727692578
+MBMS_06_64_1of2,135,SRR20240303SS,other,"[150,212)",polyvinylethers,0.712132805
+MBMS_14_07DEC23_Pst3DS_2of2_lft,593,PRR20231218SS,PE,"[115,150)",poly(ethylene),0.849423176
+MBMS_06_32_1of3,682,PRR20240123SS,PE,"[150,212)",poly(ethylene),0.826307205
+MBMS_06_26_1of3,1,SLR20240122SD,other,"[212,480)",polymethacrylates,0.848406734
+MBMS_09_07DEC23_PreDS_2of3_rt,285,SRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.793775983
+MBMS_18_07DEC23_PstDS_2of3_lft,101,SLR20231220SS,polyamide,"[150,212)",poly(acrylamide/amid)s,0.70427787100000006
+MBMS_06_64_2of2,194,SRR20240303SS,polyamide,"[150,212)",poly(acrylamide/amid)s,0.701372095
+MBMS_04_07DEC23_PreDS_2of3_rt,49,CRR20231207SD,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.83759057
+MBMS_04_07DEC23_PreDS_2of3_lft,243,CRR20231207SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.842504526
+MBMS_06_07DEC23_Pst3DS_1of2_rt,139,CRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.863773218
+MBMS_06_07DEC23_Pst1DS_1of1_lft,392,CRR20231207SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.701544455
+MBMS_06_80_1of1,31,PRR20240501SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.820870771
+MBMS_06_34_3of3,522,PRR20240123SD,polyamide,"[150,212)",poly(acrylamide/amid)s,0.71759209
+MBMS_18_07DEC23_PstDS_1of3_rt,408,SLR20231220SS,PP,"[212,480)",poly(propylene),0.706603778
+MBMS_04_07DEC23_PreDS_3of3_rt,37,CRR20231207SD,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.825960334
+MBMS_06_07DEC23_Pst3DS_1of2_rt,95,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.758807257
+MBMS_06_28_AQ2,266,SLR20240122SS,other,"[115,150)",polymethacrylates,0.735052728
+MBMS_07B_134,326,SRR20250403SD,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.842341582
+MBMS_06_34_1of3,289,PRR20240123SD,PP,"[115,150)",poly(propylene),0.753253792
+MBMS_06_48_1OF2,16,SRR20240205SS,PP,"[212,480)",poly(propylene),0.941670601
+MBMS_06_34_2of3,96,PRR20240123SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.924911025
+MBMS_06_56_1of1,245,PRR20240208SS,other,"[115,150)",polyvinylesters,0.689846558
+MBMS_04_07DEC23_PreDS_1of3_rt,150,CRR20231207SD,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.799351792
+MBMS_06_07DEC23_Pst3DS_1of2_lft,668,CRR20231207SS,PE,"[212,480)",poly(ethylene),0.761917485
+MBMS_07B_134,199,SRR20250403SD,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.82861202
+MBMS_18_07DEC23_PstDS_3of3_lft,392,SLR20231220SS,other,"[115,150)",polyvinylalcohols,0.681707801
+MBMS_06_78_1of2,23,SLR20240430SD,PE,"[115,150)",poly(ethylene),0.930605974
+MBMS_06_07DEC23_Pst3DS_1of2_rt,199,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.815187402
+MBMS_20_07DEC23_Pst3DS_1of2_lft,10,SLR20231220SD,PP,"[150,212)",poly(propylene),0.752182503
+MBMS_04_07DEC23_PreDS_2of3_lft,160,CRR20231207SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.78615446
+MBMS_16_07DEC23_PreDS_1of3_rt,214,PRR20231218SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.802782552
+MBMS_20_07DEC23_Pst3DS_1of2_lft,348,SLR20231220SD,polyamide,"[212,480)",poly(acrylamide/amid)s,0.682030234
+MBMS_09_07DEC23_PreDS_2of3_lft,322,SRR20231207SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.674134199
+MBMS_06_32_1of3,18,PRR20240123SS,polyamide,"[115,150)",poly(acrylamide/amid)s,0.6892327
+MBMS_06_68_2of2B,137,SLR20240330SS,other,"[115,150)",polyvinylethers,0.68478780400000006
+MBMS_04_07DEC23_PreDS_3of3_lft,11,CRR20231207SD,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.760345299
+MBMS_06_28_AQ2,197,SLR20240122SS,polyamide,"[115,150)",poly(acrylamide/amid)s,0.750619352
+MBMS_14_07DEC23_Pst3DS_1of2_rt,50,PRR20231218SS,other,"[150,212)",polyhaloolefins (vinylhalides),0.664882924
+MBMS_06_32_3of3,296,PRR20240123SS,PP,"[212,480)",poly(propylene),0.779443404
+MBMS_18_07DEC23_PstDS_3of3_rt,157,SLR20231220SS,PP,"[212,480)",poly(propylene),0.683660093
+MBMS_06_07DEC23_Pst3DS_1of2_lft,473,CRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.785785983
+MBMS_06_34_1of3,227,PRR20240123SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.725989343
+MBMS_16_07DEC23_PstDS_1of1_rt,267,PRR20231218SD,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.708867399
+MBMS_06_74_1of1,51,SRR20240429SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.755630716
+MBMS_06_34_2of3,68,PRR20240123SD,PP,"[150,212)",poly(propylene),0.695940682
+MBMS_06_07DEC23_Pst3DS_2of2_rt,299,CRR20231207SS,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.816435617
+MBMS_02_07DEC23_PreDS_1of1_lft,9,CRR20231207SS,PE,"[212,480)",poly(ethylene),0.756987719
+MBMS_18_07DEC23_PstDS_2of3_lft,538,SLR20231220SS,polyamide,"[212,480)",poly(acrylamide/amid)s,0.714786337
+MBMS_09_07DEC23_PreDS_2of3_lft,236,SRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.780981932
+MBMS_06_07DEC23_Pst3DS_1of2_rt,236,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.742193735
+MBMS_06_28_AQ1,246,SLR20240122SS,PP,"[115,150)",poly(propylene),0.711228653
+MBMS_06_34_1of3,383,PRR20240123SD,PP,"[212,480)",poly(propylene),0.712286353
+MBMS_06_07DEC23_Pst3DS_2of2_lft,39,CRR20231207SS,other,"[150,212)",polysiloxanes,0.842270794
+MBMS_09_07DEC23_PstDS_1of1_lft,87,SRR20231207SS,other,"[212,480)",polysiloxanes,0.676057886
+MBMS_04_07DEC23_PreDS_2of3_lft,285,CRR20231207SD,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.86621322
+MBMS_06_28_AQ1,275,SLR20240122SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.778996705
+MBMS_06_68_2OF2C,8,SLR20240330SS,other,"[115,150)",poly(tetrafluoroethylene),0.805753556
+MBMS_18_07DEC23_PstDS_1of3_lft,24,SLR20231220SS,PP,"[115,150)",poly(propylene),0.725778106
+MBMS_06_07DEC23_Pst1DS_1of1_rt,789,CRR20231207SS,PP,"[115,150)",poly(propylene),0.698246425
+MBMS_06_34_3of3,642,PRR20240123SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.750465572
+MBMS_06_07DEC23_Pst3DS_1of2_rt,80,CRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.799050276
+MBMS_07A_100,58,PRR20250218SS,other,"[150,212)",poly(tetrafluoroethylene),0.673710589
+MBMS_07A_118,237,SLR20250308SD,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.827063042
+MBMS_06_07DEC23_Pst3DS_1of2_lft,625,CRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.850409062
+MBMS_06_34_1of3,353,PRR20240123SD,PP,"[115,150)",poly(propylene),0.740316027
+MBMS_16_07DEC23_PreDS_2of3_lft,40,PRR20231218SS,PE,"[150,212)",poly(ethylene),0.836491466
+MBMS_06_54_1OF2,26,CRR20240206SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.684030706
+MBMS_07A_94,21,PRR20250207SS,PP,"[150,212)",poly(propylene),0.82304166
+MBMS_16_07DEC23_PreDS_1of3_lft,249,PRR20231218SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.744047287
+MBMS_06_34_1of3,186,PRR20240123SD,polyamide,"[212,480)",poly(acrylamide/amid)s,0.725686814
+MBMS_16_07DEC23_PreDS_1of3_rt,133,PRR20231218SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.673406236
+MBMS_18_07DEC23_PstDS_3of3_rt,740,SLR20231220SS,polyamide,"[150,212)",poly(acrylamide/amid)s,0.681421689
+MBMS_18_07DEC23_PstDS_2of3_rt,185,SLR20231220SS,polyamide,"[212,480)",poly(acrylamide/amid)s,0.72082457
+MBMS_04_07DEC23_PreDS_2of3_lft,260,CRR20231207SD,PE,"[212,480)",poly(ethylene),0.822581629
+MBMS_06_34_2of3,55,PRR20240123SD,PP,"[150,212)",poly(propylene),0.771629251
+MBMS_06_68_2OF2C,350,SLR20240330SS,PE,"[212,480)",poly(ethylene),0.663110486
+MBMS_07A_100,123,PRR20250218SS,other,"[150,212)",polyacrylates (propenoates),0.738048945
+MBMS_18_07DEC23_PstDS_1of3_rt,463,SLR20231220SS,polyamide,"[115,150)",poly(acrylamide/amid)s,0.673120997
+MBMS_18_07DEC23_PstDS_3of3_rt,399,SLR20231220SS,other,"[212,480)",polyurethanes (isocyanates),0.674405062
+MBMS_04_07DEC23_PreDS_1of3_lft,124,CRR20231207SD,PE,"[115,150)",poly(ethylene),0.849180035
+MBMS_18_07DEC23_PstDS_2of3_rt,147,SLR20231220SS,other,"[150,212)",cellulose derivatives (ether cellulose),0.666117388
+MBMS_18_07DEC23_PstDS_1of3_rt,300,SLR20231220SS,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.855659962
+MBMS_06_46_2of3,55,SRR20240205SD,PE,"[115,150)",poly(ethylene),0.79899074
+MBMS_06_34_2of3,663,PRR20240123SD,PP,"[212,480)",poly(propylene),0.752093974
+MBMS_06_70_2OF2B,170,SLR20240330SD,other,"[115,150)",polyhaloolefins (vinylhalides),0.725367556
+MBMS_07A_124,73,SRR20250314SS,polyamide,"[115,150)",poly(acrylamide/amid)s,0.691473341
+MBMS_09_07DEC23_PstDS_1of1_lft,59,SRR20231207SS,other,"[150,212)",polysiloxanes,0.691185983
+MBMS_18_07DEC23_PstDS_2of3_lft,243,SLR20231220SS,polyamide,"[212,480)",poly(acrylamide/amid)s,0.708070636
+MBMS_06_46_1of3,420,SRR20240205SD,PE,"[115,150)",poly(ethylene),0.756835201
+MBMS_18_07DEC23_PstDS_3of3_rt,311,SLR20231220SS,polyamide,"[212,480)",poly(acrylamide/amid)s,0.660353378
+MBMS_06_28_AQ2,67,SLR20240122SS,PP,"[212,480)",poly(propylene),0.803514677
+MBMS_09_07DEC23_PstDS_1of1_rt,177,SRR20231207SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.81264141
+MBMS_20_07DEC23_Pst2DS_1of1_rt,1426,SLR20231220SD,PE,"[212,480)",poly(ethylene),0.796335542
+MBMS_06_07DEC23_Pst3DS_1of2_lft,632,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.807985376
+MBMS_02_07DEC23_PreDS_1of1_lft,78,CRR20231207SS,PP,"[150,212)",poly(propylene),0.762394504
+MBMS_14_07DEC23_Pst3DS_1of2_lft,51,PRR20231218SS,PE,"[212,480)",poly(ethylene),0.775358409
+MBMS_06_38_1OF2,1,CRR20240124SS,other,"[212,480)",polymethacrylates,0.845211779
+MBMS_06_28_AQ1,20,SLR20240122SS,other,"[212,480)",polyurethanes (isocyanates),0.699113286
+MBMS_20_07DEC23_Pst3DS_1of2_rt,50,SLR20231220SD,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.673177679
+MBMS_07A_108,58,SRR20250303SS,other,"[150,212)",polymethacrylates,0.746432896
+MBMS_16_07DEC23_PstDS_1of1_rt,262,PRR20231218SD,PP,"[150,212)",poly(propylene),0.791164242
+MBMS_09_07DEC23_PstDS_1of1_rt,146,SRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.848007133
+MBMS_18_07DEC23_PstDS_2of3_lft,322,SLR20231220SS,polyamide,"[150,212)",poly(acrylamide/amid)s,0.692624402
+MBMS_06_34_3of3,8,PRR20240123SD,polyamide,"[150,212)",poly(acrylamide/amid)s,0.712820852
+MBMS_18_07DEC23_PstDS_3of3_lft,649,SLR20231220SS,other,"[212,480)",polyhaloolefins (vinylhalides),0.68033377
+MBMS_02_07DEC23_PreDS_1of1_rt,264,CRR20231207SS,PP,"[150,212)",poly(propylene),0.76555815
+MBMS_06_07DEC23_Pst3DS_1of2_lft,510,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.843111056
+MBMS_06_34_3of3,193,PRR20240123SD,polyamide,"[212,480)",poly(acrylamide/amid)s,0.672832641
+MBMS_06_07DEC23_Pst3DS_1of2_rt,143,CRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.791134128
+MBMS_16_07DEC23_PstDS_1of1_rt,272,PRR20231218SD,polyamide,"[212,480)",poly(acrylamide/amid)s,0.739716629
+MBMS_06_32_1of3,32,PRR20240123SS,polyamide,"[150,212)",poly(acrylamide/amid)s,0.687284977
+MBMS_06_34_2of3,805,PRR20240123SD,PP,"[150,212)",poly(propylene),0.781274621
+MBMS_06_32_2of3,53,PRR20240123SS,polyamide,"[115,150)",poly(acrylamide/amid)s,0.66275447
+MBMS_06_34_3of3,688,PRR20240123SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.742427642
+MBMS_07A_118,180,SLR20250308SD,PP,"[115,150)",poly(propylene),0.665522445
+MBMS_06_07DEC23_Pst1DS_1of1_lft,589,CRR20231207SS,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.743495098
+MBMS_09_07DEC23_PreDS_2of3_lft,314,SRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.821401711
+MBMS_06_07DEC23_Pst3DS_1of2_rt,363,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.793528116
+MBMS_20_07DEC23_Pst3DS_1of2_rt,180,SLR20231220SD,PP,"[150,212)",poly(propylene),0.662471934
+MBMS_16_07DEC23_PreDS_1of3_rt,126,PRR20231218SS,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.768809111
+MBMS_11_07DEC23_Pst3DS_1of2_lft,589,SRR20231207SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.699315543
+MBMS_06_32_3of3,109,PRR20240123SS,PE,"[150,212)",poly(ethylene),0.766883921
+MBMS_06_28_AQ2,76,SLR20240122SS,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.821540754
+MBMS_07A_114,17,PRR20250306SD,PE,"[150,212)",poly(ethylene),0.686155892
+MBMS_06_34_1of3,291,PRR20240123SD,polyamide,"[150,212)",poly(acrylamide/amid)s,0.683315555
+MBMS_06_07DEC23_Pst1DS_1of1_rt,806,CRR20231207SS,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.732375279
+MBMS_06_07DEC23_Pst3DS_1of2_lft,276,CRR20231207SS,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.758461049
+MBMS_06_07DEC23_Pst3DS_1of2_lft,76,CRR20231207SS,other,"[150,212)",polyvinylethers,0.695742299
+MBMS_06_68_2OF2C,168,SLR20240330SS,PE,"[212,480)",poly(ethylene),0.676572988
+MBMS_18_07DEC23_PstDS_3of3_lft,220,SLR20231220SS,PE,"[212,480)",poly(ethylene),0.696273017
+MBMS_06_07DEC23_Pst3DS_1of2_lft,385,CRR20231207SS,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.762172093
+MBMS_06_40_3of3,139,CRR20240124SD,PE,"[115,150)",poly(ethylene),0.830562556
+MBMS_20_07DEC23_Pst3DS_1of2_lft,244,SLR20231220SD,PP,"[115,150)",poly(propylene),0.907956342
+MBMS_06_68_2OF2C,341,SLR20240330SS,other,"[150,212)",polyurethanes (isocyanates),0.791716914
+MBMS_06_64_2of2,261,SRR20240303SS,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.744712698
+MBMS_06_07DEC23_Pst3DS_1of2_lft,71,CRR20231207SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.875644524
+MBMS_06_74_1of1,34,SRR20240429SD,PP,"[150,212)",poly(propylene),0.713272162
+MBMS_06_32_3of3,20,PRR20240123SS,PP,"[212,480)",poly(propylene),0.784469893
+MBMS_20_07DEC23_Pst3DS_2of2_lft,393,SLR20231220SD,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.711898719
+MBMS_04_07DEC23_PreDS_2of3_lft,8,CRR20231207SD,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.800038422
+MBMS_09_07DEC23_PreDS_2of3_rt,69,SRR20231207SS,PE,"[115,150)",poly(ethylene),0.84152283
+MBMS_06_07DEC23_Pst3DS_1of2_lft,166,CRR20231207SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.691094073
+MBMS_16_07DEC23_PstDS_1of1_lft,248,PRR20231218SD,polyamide,"[150,212)",poly(acrylamide/amid)s,0.728896606
+MBMS_16_07DEC23_PreDS_2of3_lft,22,PRR20231218SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.833491397
+MBMS_06_34_2of3,278,PRR20240123SD,PP,"[212,480)",poly(propylene),0.704329077
+MBMS_20_07DEC23_Pst3DS_1of2_lft,185,SLR20231220SD,PE,"[212,480)",poly(ethylene),0.725872099
+MBMS_18_07DEC23_PstDS_3of3_lft,589,SLR20231220SS,polyamide,"[212,480)",poly(acrylamide/amid)s,0.675613241
+MBMS_06_34_3of3,695,PRR20240123SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.695215344
+MBMS_06_34_2of3,424,PRR20240123SD,other,"[150,212)",poly(tetrafluoroethylene),0.80755792
+MBMS_06_34_2of3,179,PRR20240123SD,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.759066825
+MBMS_11_07DEC23_Pst3DS_1of2_lft,158,SRR20231207SD,PE,"[150,212)",poly(ethylene),0.664390244
+MBMS_06_34_2of3,46,PRR20240123SD,PE,"[212,480)",poly(ethylene),0.848596249
+MBMS_07A_110,162,SRR20250303SD,PE,"[150,212)",poly(ethylene),0.956299721
+MBMS_06_56_1of1,188,PRR20240208SS,PE,"[115,150)",poly(ethylene),0.723705732
+MBMS_04_07DEC23_PreDS_2of3_lft,378,CRR20231207SD,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.807773916
+MBMS_18_07DEC23_PstDS_3of3_lft,439,SLR20231220SS,other,"[212,480)",polyurethanes (isocyanates),0.662179179
+MBMS_06_32_1of3,300,PRR20240123SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.741082112
+MBMS_06_34_1of3,218,PRR20240123SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.744460123
+MBMS_07B_138,70,SRR20250403SS,other,"[212,480)",polyhaloolefins (vinylhalides),0.674304161
+MBMS_06_56_1of1,120,PRR20240208SS,PE,"[150,212)",poly(ethylene),0.946657514
+MBMS_06_74_1of1,13,SRR20240429SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.72041176
+MBMS_04_07DEC23_PreDS_2of3_rt,33,CRR20231207SD,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.858626392
+MBMS_18_07DEC23_PstDS_2of3_rt,112,SLR20231220SS,PE,"[212,480)",poly(ethylene),0.912929761
+MBMS_06_34_2of3,94,PRR20240123SD,polyamide,"[212,480)",poly(acrylamide/amid)s,0.710246495
+MBMS_04_07DEC23_PreDS_3of3_lft,10,CRR20231207SD,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.687143493
+MBMS_07A_100,96,PRR20250218SS,polyamide,"[150,212)",poly(acrylamide/amid)s,0.688708535
+MBMS_16_07DEC23_PreDS_1of3_rt,249,PRR20231218SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.739966409
+MBMS_06_07DEC23_Pst3DS_2of2_lft,185,CRR20231207SS,polyester,"[115,150)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.757389457
+MBMS_06_34_3of3,679,PRR20240123SD,PE,"[150,212)",poly(ethylene),0.770843508
+MBMS_06_28_AQ1,229,SLR20240122SS,PE,"[150,212)",poly(ethylene),0.787721401
+MBMS_06_34_3of3,395,PRR20240123SD,polyamide,"[150,212)",poly(acrylamide/amid)s,0.753594206
+MBMS_06_34_3of3,587,PRR20240123SD,PP,"[212,480)",poly(propylene),0.806044481
+MBMS_04_07DEC23_PreDS_2of3_lft,377,CRR20231207SD,PP,"[115,150)",poly(propylene),0.776863108
+MBMS_11_07DEC23_Pst3DS_1of2_lft,393,SRR20231207SD,PP,"[115,150)",poly(propylene),0.77533086
+MBMS_04_07DEC23_PreDS_3of3_rt,1,CRR20231207SD,polyester,"[212,480)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.815862724
+MBMS_07A_118,9,SLR20250308SD,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.848807382
+MBMS_06_86_1of2,4,CRR20240506SD,other,"[212,480)",ethylene-vinyl acetate,0.841660999
+MBMS_06_07DEC23_Pst3DS_1of2_lft,7,CRR20231207SS,polyamide,"[212,480)",poly(acrylamide/amid)s,0.676959461
+MBMS_14_07DEC23_Pst3DS_2of2_rt,472,PRR20231218SS,other,"[115,150)",polyhaloolefins (vinylhalides),0.699004545
+MBMS_06_26_2of3,60,SLR20240122SD,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.761264426
+MBMS_09_07DEC23_PreDS_2of3_lft,330,SRR20231207SS,PS,"[115,150)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.79473357
+MBMS_06_34_2of3,186,PRR20240123SD,polyamide,"[115,150)",poly(acrylamide/amid)s,0.71725257
+MBMS_06_86_1of2,10,CRR20240506SD,PE,"[115,150)",poly(ethylene),0.868833107
+MBMS_06_26_2of3,42,SLR20240122SD,PE,"[115,150)",poly(ethylene),0.811139665
+MBMS_18_07DEC23_PstDS_2of3_lft,118,SLR20231220SS,other,"[115,150)",polyvinylesters,0.729987836
+MBMS_06_28_AQ1,29,SLR20240122SS,other,"[212,480)",ethylene-vinyl acetate,0.775632399
+MBMS_06_40_3of3,123,CRR20240124SD,polyester,"[150,212)",poly(esters/ethers/diglycidylethers/terephthalates)s,0.660780392
+MBMS_16_07DEC23_PreDS_1of3_rt,159,PRR20231218SS,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.783638364
+MBMS_20_07DEC23_Pst3DS_1of2_lft,79,SLR20231220SD,PE,"[115,150)",poly(ethylene),0.743932827
+MBMS_06_32_1of3,393,PRR20240123SS,PE,"[212,480)",poly(ethylene),0.807572417
+MBMS_07A_122,37,CRR20250313SD,other,"[115,150)",polyurethanes (isocyanates),0.722674648
+MBMS_07B_128,202,CRR20250318SS,PS,"[212,480)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.713332593
+MBMS_06_80_1of1,71,PRR20240501SS,PE,"[150,212)",poly(ethylene),0.89684272
+MBMS_20_07DEC23_Pst3DS_1of2_rt,138,SLR20231220SD,PP,"[150,212)",poly(propylene),0.731692255
+MBMS_07B_134,351,SRR20250403SD,PS,"[150,212)","polystyrenes (polyphenylethylenes, -methylstyrene)",0.809696459

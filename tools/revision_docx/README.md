@@ -16,4 +16,12 @@ R1_BASE=<scratch folder> uv run --no-project --with lxml python -X utf8 tools/re
 | `newrefs.py` | References added in this revision |
 | `engine.py`, `wordbase.py` | Tracked changes, Zotero citation fields, tables, images, comments |
 
+## Revision 2
+
+`build_r2.py <output folder>` builds the R2 files from the R1_v2 tracked files, with text in `content_r2.py` and values in `values_r2.py`. The folder must exist. Copy the results to `docs/` only if nobody has edited the R2 files there. Run `R/flux_season.R`, `R/censored_concentration.R`, `R/open_items.R` and `tools/independent_check/check_r2.py` first; the build stops if any checked value disagrees.
+
 The build fails if a replaced phrase is not found exactly once, a comment is not placed, or rejecting every change does not reproduce the source text.
+
+## Revision 3
+
+`build_r3.py <output folder>` builds the R3 files from the R2 tracked files, with text in `content_r3.py` and values in `values_r3.py`. It reuses `build_r2.py`. Run `R/revision3.R` and `tools/independent_check/check_r3.py` first. Existing tables are edited cell by cell, and `NEWROWS` adds rows, so that no deleted tables show as empty grids. Do not copy the results over R3 files that people have edited.

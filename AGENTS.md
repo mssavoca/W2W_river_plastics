@@ -53,6 +53,31 @@ Where these differ from the list above, they apply to the R1 text. Current files
 - **Polymer class** "poly(acrylamide/amid)s" is written "polyamides"; the library spectra are nylon and related polymers.
 - **Word files:** `tools/revision_docx/` built the R1 files as new documents; the originals are unchanged. Do not rebuild over R1 files that people have edited.
 
+### Revision 2 (decision on R1, 2026-12-29; awaiting PI confirmation)
+
+Where these differ from Revision 1, they apply. Current files: `docs/*_R2_*.docx`. Status and open items: `docs/Reviews/REVISION_PLAN_R2.md`.
+
+- **Code:** `R/flux_season.R`, `R/censored_concentration.R`, `R/open_items.R`, `R/verification_score.R` (about 1 minute each or less). Exports: `data_output/manuscript/revision2/`. Independent check: `tools/independent_check/check_r2.py`.
+- **Flux** covers 1 November 2023 to 31 May 2024 in every river. Give the range over the seven concentration assumptions (140–280 billion) before any single value. Do not use the first high-flow period (39 billion).
+- **The rating curve** is a sensitivity case, not an independent estimate.
+- **MDA:** wherever the mean concentration is a headline, say that it is below the MDA and that 43 of 57 samples are too.
+- **Scans before density separation** are included until the Moore Institute answers; Table S24 gives results without them.
+- **Spectra check:** do not show `verification_key.csv` to the analyst before the sheet is filled in.
+- **Not in the paper without Win Cowger's agreement** (added to the Revision 1 list): polyamides before and after density separation.
+
+### Revision 3 (decision on R2, 2026-12-30; awaiting PI confirmation)
+
+Where these differ from Revision 2, they apply. Current files: `docs/*_R3_*.docx`. Status and open items: `docs/Reviews/REVISION_PLAN_R3.md`.
+
+- **Code:** `R/revision3.R` (seconds). Exports: `data_output/manuscript/revision3/`. Independent check: `tools/independent_check/check_r3.py`.
+- **Flux range (140–280 billion):** always say that it covers assumptions about concentration only, not contamination, the MDA or recovery. Give the second season (57 billion, 188 billion L) with it in the main text.
+- **MDA:** say that it rests on nine of at least 22 field blanks. The mean is below 0.40 L⁻¹ but above the 0.28 L⁻¹ that results when summary counts for the other 13 are added.
+- **Laboratory summary counts** may be used to test the MDA and the filter labels, never for a main result.
+- **Filter labels:** MBMS_11 and MBMS_16 are each assigned to two samples. Keep the labels as recorded until the Moore Institute answers; Table S25 has the alternatives. Do not write that a reading is confirmed.
+- **Polymer shares** of all particles are scaled for subsampling (38, 20, 16, 15%). Per-sample means are used only for comparisons with blanks.
+- **Tracked tables:** edit tables in place. A table deleted as a tracked change looks like an empty grid.
+- **Not in the paper without Win Cowger's agreement** (added to the list): polyamides on the two filters scanned at both stages (`separation_pairs.csv`).
+
 ## Manuscript provenance workflow (mandatory)
 
 1. Change the pipeline, then render it: `quarto render R/probabilistic_risk_characterization.qmd` (add `-P budget:quick` while iterating; publication numbers need the default production budget).

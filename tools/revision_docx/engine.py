@@ -68,6 +68,7 @@ class Tok:
         s.kind, s.key, s.text, s.fmt, s.els, s.rpr, s.cites, s.run = kind, key, text, fmt, els, rpr, cites, run
 
 class Doc:
+    rid_prefix = "rIdR1"      # a later revision needs its own prefix
     def __init__(s, path, bibliography_start):
         s.files = load(path)
         s.root = etree.fromstring(s.files["word/document.xml"])
@@ -363,7 +364,7 @@ class Doc:
 
     def image_run(s, path, width_in, alt):
         data = open(path, "rb").read(); w, h = struct.unpack(">II", data[16:24]); name = "r1_" + path.replace("\\", "/").split("/")[-1]
-        rid = "rIdR1" + str(len(s.media) + 1); s.media[name] = data
+        rid = s.rid_prefix + str(len(s.media) + 1); s.media[name] = data
         rel = etree.SubElement(s.rels, "{http://schemas.openxmlformats.org/package/2006/relationships}Relationship")
         rel.set("Id", rid); rel.set("Type", R_NS + "/image"); rel.set("Target", "media/" + name)
         cx = int(width_in * 914400); cy = int(cx * h / w); n = s.nid(); esc = alt.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")

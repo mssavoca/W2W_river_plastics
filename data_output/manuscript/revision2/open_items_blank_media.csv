@@ -1,0 +1,5 @@
+basis,medium,n_in_inventory,n,median,min,max
+particles_115_to_480_um,water,7,6,4.5,0,45
+particles_115_to_480_um,air,14,3,4,0,6
+summary_plastic,water,7,4,30,1,59
+summary_plastic,air,14,14,3,0,8

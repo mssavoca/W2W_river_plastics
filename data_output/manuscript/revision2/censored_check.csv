@@ -1,0 +1,111 @@
+limit,method,statistic,estimate,low95,high95,n_boot_ok,note
+Field blank MDA,Censoring,limit particles/L,0.4015078357532087,NA,NA,0,
+Field blank MDA excluding two highest,Censoring,limit particles/L,0.07696089023406748,NA,NA,0,
+Laboratory blank MDA,Censoring,limit particles/L,0.9151348982061426,NA,NA,0,
+field blank,Blank audit,all sample_prop equal to one,1,NA,NA,0,9 blanks used in MDA. 1662 particle-file records audited. sample_prop values: 1.
+lab blank,Blank audit,all sample_prop equal to one,1,NA,NA,0,6 blanks used in MDA. 620 particle-file records audited. sample_prop values: 1.
+Field blank MDA,Censoring,samples below limit,43,36,50,2000,
+Field blank MDA,Censoring,samples at or above limit,14,7,21,2000,
+Field blank MDA,Reverse KM,unresolved lower-tail mass,0.7543859649122805,0.631578947368421,0.8727272727272727,2000,
+Field blank MDA,Robust ROS,imputations above respective limits,5,0,17,1999,
+Field blank MDA,Log-normal MLE with date effect,date ICC on log scale,0.5567921795020475,0,0.8824756109876741,1999,Marginal mean and median from the random-intercept model. 1/2000 failed draws (optimizer failed 1). 124 successful draws on the zero date-variance boundary.
+Field blank MDA,Log-normal MLE,log scale SD,1.3566039582860503,NA,NA,0,
+Field blank MDA,Log-normal MLE,fitted fraction below limit,0.7446621480851119,NA,NA,0,
+Field blank MDA,Detected tail fit,conditional KS distance,0.3140203875722447,NA,NA,0,Conditional on detection. Descriptive because parameters were fitted and dates are clustered.
+Field blank MDA,Detected values,p25,0.6675,NA,NA,0,
+Field blank MDA,Detected tail fit,p25,0.5371794039191,NA,NA,0,Log-normal quantile conditional on detection.
+Field blank MDA,Detected values,median,0.9225,NA,NA,0,
+Field blank MDA,Detected tail fit,median,0.7696850328615401,NA,NA,0,Log-normal quantile conditional on detection.
+Field blank MDA,Detected values,p75,1.59375,NA,NA,0,
+Field blank MDA,Detected tail fit,p75,1.2991517764586265,NA,NA,0,Log-normal quantile conditional on detection.
+Field blank MDA,Recorded below limit,mean,0.11952117552989647,0.09556700157884751,0.14872599136974135,2000,
+Field blank MDA,ROS below limit,mean,0.20600741979666032,0.12101864224894231,0.38065674785783643,1999,
+Field blank MDA,MLE below limit,mean,0.134349001036102,0.08822993631166735,0.17924247978705843,2000,Log-normal conditional on being below the limit.
+Field blank MDA,ROS minus recorded below limit,mean,0.08648624426676385,0.008781821307865338,0.2575032896864336,1999,
+Field blank MDA,MLE minus recorded below limit,mean,0.014827825506205539,-0.02918484290594583,0.06318697929470743,2000,
+Field blank MDA,Recorded below limit,p25,0.045,0.03,0.06,2000,
+Field blank MDA,ROS below limit,p25,0.09835589500225822,0.038409282445148636,0.24996669694395945,1999,
+Field blank MDA,MLE below limit,p25,0.049039434830905386,0.017975720127092636,0.09291462952125024,2000,Log-normal conditional on being below the limit.
+Field blank MDA,ROS minus recorded below limit,p25,0.05335589500225822,-0.0030355248128508968,0.2055590137821446,1999,
+Field blank MDA,MLE minus recorded below limit,p25,0.004039434830905388,-0.02624351001102827,0.04887262443719116,2000,
+Field blank MDA,Recorded below limit,median,0.11,0.06,0.1525,2000,
+Field blank MDA,ROS below limit,median,0.17799051348954226,0.08547329348529144,0.3665322448263807,1999,
+Field blank MDA,MLE below limit,median,0.10574658548246252,0.050796754776985996,0.16411491055432742,2000,Log-normal conditional on being below the limit.
+Field blank MDA,ROS minus recorded below limit,median,0.06799051348954226,-0.019013514776285025,0.2597596836190835,1999,
+Field blank MDA,MLE minus recorded below limit,median,-0.004253414517537482,-0.060741438587553896,0.07331668330266206,2000,
+Field blank MDA,Recorded below limit,p75,0.185,0.125,0.225,2000,
+Field blank MDA,ROS below limit,p75,0.2943886076375035,0.17446478592826242,0.5026714890670053,1999,
+Field blank MDA,MLE below limit,p75,0.20083990725819503,0.12729226868265428,0.25787745351127567,2000,Log-normal conditional on being below the limit.
+Field blank MDA,ROS minus recorded below limit,p75,0.10938860763750352,-0.008036548248063723,0.3241302618229628,1999,
+Field blank MDA,MLE minus recorded below limit,p75,0.015839907258195035,-0.05778802561562099,0.09311157169060964,2000,
+Field blank MDA excluding two highest,Censoring,samples below limit,19,12.975000000000001,26,2000,
+Field blank MDA excluding two highest,Censoring,samples at or above limit,38,31,45,2000,
+Field blank MDA excluding two highest,Reverse KM,unresolved lower-tail mass,0.33333333333333326,0.21814393939393933,0.44642857142857145,2000,
+Field blank MDA excluding two highest,Robust ROS,imputations above respective limits,0,0,5,2000,
+Field blank MDA excluding two highest,Log-normal MLE with date effect,date ICC on log scale,0.5044644506910446,0.13481220932191867,0.7377417382648532,2000,Marginal mean and median from the random-intercept model. 0/2000 failed draws. 7 successful draws on the zero date-variance boundary.
+Field blank MDA excluding two highest,Log-normal MLE,log scale SD,1.4203796168426568,NA,NA,0,
+Field blank MDA excluding two highest,Log-normal MLE,fitted fraction below limit,0.3213538754709191,NA,NA,0,
+Field blank MDA excluding two highest,Detected tail fit,conditional KS distance,0.11983788634721426,NA,NA,0,Conditional on detection. Descriptive because parameters were fitted and dates are clustered.
+Field blank MDA excluding two highest,Detected values,p25,0.15791666666666665,NA,NA,0,
+Field blank MDA excluding two highest,Detected tail fit,p25,0.14406195244764192,NA,NA,0,Log-normal quantile conditional on detection.
+Field blank MDA excluding two highest,Detected values,median,0.225,NA,NA,0,
+Field blank MDA excluding two highest,Detected tail fit,median,0.26792682746376517,NA,NA,0,Log-normal quantile conditional on detection.
+Field blank MDA excluding two highest,Detected values,p75,0.7025,NA,NA,0,
+Field blank MDA excluding two highest,Detected tail fit,p75,0.577906713485595,NA,NA,0,Log-normal quantile conditional on detection.
+Field blank MDA excluding two highest,Recorded below limit,mean,0.03935494111152006,0.03238633328477079,0.04636594957673905,2000,
+Field blank MDA excluding two highest,ROS below limit,mean,0.03933035349000888,0.03050453853242272,0.05880970803822472,2000,
+Field blank MDA excluding two highest,MLE below limit,mean,0.037776204750730354,0.032029323872747005,0.04457345901750567,2000,Log-normal conditional on being below the limit.
+Field blank MDA excluding two highest,ROS minus recorded below limit,mean,-2.4587621511182323e-5,-0.011303459507038142,0.02114544003072852,2000,
+Field blank MDA excluding two highest,MLE minus recorded below limit,mean,-0.0015787363607897079,-0.009957536420777088,0.008963922431484955,2000,
+Field blank MDA excluding two highest,Recorded below limit,p25,0.025,0.015,0.04,2000,
+Field blank MDA excluding two highest,ROS below limit,p25,0.022298150400051845,0.014990612323342065,0.03911505279896225,2000,
+Field blank MDA excluding two highest,MLE below limit,p25,0.02028188609194238,0.013559840629941346,0.029258084794938296,2000,Log-normal conditional on being below the limit.
+Field blank MDA excluding two highest,ROS minus recorded below limit,p25,-0.0027018495999481563,-0.01738634313312357,0.01638902893077527,2000,
+Field blank MDA excluding two highest,MLE minus recorded below limit,p25,-0.004718113908057622,-0.01930040352522829,0.007692064683196042,2000,
+Field blank MDA excluding two highest,Recorded below limit,median,0.04,0.0275,0.05,2000,
+Field blank MDA excluding two highest,ROS below limit,median,0.03769692696000531,0.028049364890099324,0.058396869574106836,2000,
+Field blank MDA excluding two highest,MLE below limit,median,0.03636741400834988,0.028531042746518864,0.04519539245681194,2000,Log-normal conditional on being below the limit.
+Field blank MDA excluding two highest,ROS minus recorded below limit,median,-0.002303073039994691,-0.016778485931936166,0.023228558514009037,2000,
+Field blank MDA excluding two highest,MLE minus recorded below limit,median,-0.003632585991650124,-0.016947911780270147,0.013926382390789511,2000,
+Field blank MDA excluding two highest,Recorded below limit,p75,0.05223076923076923,0.042499999999999996,0.06,2000,
+Field blank MDA excluding two highest,ROS below limit,p75,0.055446410509885094,0.04375130440851151,0.07953260116764402,2000,
+Field blank MDA excluding two highest,MLE below limit,p75,0.05479784406350367,0.04857023476050881,0.06074259650508277,2000,Log-normal conditional on being below the limit.
+Field blank MDA excluding two highest,ROS minus recorded below limit,p75,0.0032156412791158606,-0.013687719007858581,0.029063631018301398,2000,
+Field blank MDA excluding two highest,MLE minus recorded below limit,p75,0.0025670748327344395,-0.00963498174384857,0.0152525561688656,2000,
+Laboratory blank MDA,Censoring,samples below limit,50,43,56,2000,
+Laboratory blank MDA,Censoring,samples at or above limit,7,1,14,2000,
+Laboratory blank MDA,Reverse KM,unresolved lower-tail mass,0.8771929824561402,0.7586206896551726,0.9818181818181818,2000,
+Laboratory blank MDA,Robust ROS,imputations above respective limits,2,0,18,1789,
+Laboratory blank MDA,Log-normal MLE with date effect,date ICC on log scale,0.8648179433636142,0.6329103064010266,0.9601085015713305,1903,"Marginal mean and median from the random-intercept model. 97/2000 failed draws (fewer than 2 distinct detections 84, optimizer failed 13). 0 successful draws on the zero date-variance boundary."
+Laboratory blank MDA,Log-normal MLE,log scale SD,0.8984317123724321,NA,NA,0,
+Laboratory blank MDA,Log-normal MLE,fitted fraction below limit,0.8740357463324999,NA,NA,0,
+Laboratory blank MDA,Detected tail fit,conditional KS distance,0.29222566027711994,NA,NA,0,Conditional on detection. Descriptive because parameters were fitted and dates are clustered.
+Laboratory blank MDA,Detected values,p25,1.225,NA,NA,0,
+Laboratory blank MDA,Detected tail fit,p25,1.0642548105114373,NA,NA,0,Log-normal quantile conditional on detection.
+Laboratory blank MDA,Detected values,median,1.66,NA,NA,0,
+Laboratory blank MDA,Detected tail fit,median,1.2927787698495703,NA,NA,0,Log-normal quantile conditional on detection.
+Laboratory blank MDA,Detected values,p75,1.8025,NA,NA,0,
+Laboratory blank MDA,Detected tail fit,p75,1.7375444972671867,NA,NA,0,Log-normal quantile conditional on detection.
+Laboratory blank MDA,Recorded below limit,mean,0.1964388620807886,0.14013904255475224,0.2621716543237096,2000,
+Laboratory blank MDA,ROS below limit,mean,0.4421552156860235,0.19195524839761338,0.8145921956040396,1789,
+Laboratory blank MDA,MLE below limit,mean,0.3346941552487135,0.1793269221793173,0.4655536949746775,1916,Log-normal conditional on being below the limit.
+Laboratory blank MDA,ROS minus recorded below limit,mean,0.24571635360523492,-0.008073810391446314,0.6192337457873072,1789,
+Laboratory blank MDA,MLE minus recorded below limit,mean,0.1382552931679249,-0.029512235087861775,0.2850526047044674,1916,
+Laboratory blank MDA,Recorded below limit,p25,0.05,0.035,0.08506249999999967,2000,
+Laboratory blank MDA,ROS below limit,p25,0.25456197278606474,0.061474842633021776,0.6297476096829737,1789,
+Laboratory blank MDA,MLE below limit,p25,0.16262748695549764,0.050492413767914926,0.2956523222777072,1916,Log-normal conditional on being below the limit.
+Laboratory blank MDA,ROS minus recorded below limit,p25,0.20456197278606475,0.009136240003552188,0.5784940983872717,1789,
+Laboratory blank MDA,MLE minus recorded below limit,p25,0.11262748695549764,-0.001467094480062242,0.24767922460432645,1916,
+Laboratory blank MDA,Recorded below limit,median,0.125,0.085,0.1975,2000,
+Laboratory blank MDA,ROS below limit,median,0.3971242882721219,0.12994166016136494,0.7948049319848043,1789,
+Laboratory blank MDA,MLE below limit,median,0.2835322717499394,0.1121055070440216,0.44385097786412103,1916,Log-normal conditional on being below the limit.
+Laboratory blank MDA,ROS minus recorded below limit,median,0.2721242882721219,-0.0015103655206230217,0.6708883577785459,1789,
+Laboratory blank MDA,MLE minus recorded below limit,median,0.1585322717499394,-0.0229957201749195,0.3281414157850871,1916,
+Laboratory blank MDA,Recorded below limit,p75,0.22375,0.17291666666666666,0.38,2000,
+Laboratory blank MDA,ROS below limit,p75,0.5951566692474424,0.26339392186312527,0.9907760414224326,1789,
+Laboratory blank MDA,MLE below limit,p75,0.4684302783952662,0.23948655540521135,0.6263126737426725,1916,Log-normal conditional on being below the limit.
+Laboratory blank MDA,ROS minus recorded below limit,p75,0.37140666924744237,0.03364136218949227,0.7657760414224326,1789,
+Laboratory blank MDA,MLE minus recorded below limit,p75,0.24468027839526618,0.0018209756867991478,0.4145316892508275,1916,
+Field blank MDA scaled by aliquot factor,Censoring,samples below limit,47,40,54,2000,Sample limits span 0.40150784 to 4.0150784 particles/L (9 distinct).
+Field blank MDA scaled by aliquot factor,Censoring,samples at or above limit,10,4,17,2000,Sample limits span 0.40150784 to 4.0150784 particles/L (9 distinct).
+Field blank MDA scaled by aliquot factor,Robust ROS,imputations above respective limits,5,0,18,1969,
