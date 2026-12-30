@@ -1,0 +1,49 @@
+"blank_type","polymer","count","n_blanks","n_blanks_in_mean_percent","n_blanks_with_polymer","mean_percent","pooled_percent"
+"field blank","cellulose derivatives (ether cellulose)",0,9,6,0,0,0
+"field blank","ethylene-vinyl acetate",0,9,6,0,0,0
+"field blank","poly(acrylamide/amid)s",4,9,6,2,1.48148148148148,3.6697247706422
+"field blank","poly(esters/ethers/diglycidylethers/terephthalates)s",8,9,6,3,6.75925925925926,7.3394495412844
+"field blank","poly(ethylene)",11,9,6,5,19.9074074074074,10.0917431192661
+"field blank","poly(propylene)",61,9,6,5,42.5925925925926,55.9633027522936
+"field blank","poly(tetrafluoroethylene)",0,9,6,0,0,0
+"field blank","polyacrylates (propenoates)",0,9,6,0,0,0
+"field blank","polyhaloolefins (vinylhalides)",4,9,6,2,8.7037037037037,3.6697247706422
+"field blank","polymethacrylates",0,9,6,0,0,0
+"field blank","polysiloxanes",0,9,6,0,0,0
+"field blank","polystyrenes (polyphenylethylenes, -methylstyrene)",16,9,6,3,13.5185185185185,14.6788990825688
+"field blank","polyurethanes (isocyanates)",3,9,6,3,6.2962962962963,2.75229357798165
+"field blank","polyvinylalcohols",1,9,6,1,0.37037037037037,0.917431192660551
+"field blank","polyvinylesters",1,9,6,1,0.37037037037037,0.917431192660551
+"field blank","polyvinylethers",0,9,6,0,0,0
+"lab blank","cellulose derivatives (ether cellulose)",0,6,5,0,0,0
+"lab blank","ethylene-vinyl acetate",0,6,5,0,0,0
+"lab blank","poly(acrylamide/amid)s",0,6,5,0,0,0
+"lab blank","poly(esters/ethers/diglycidylethers/terephthalates)s",8,6,5,2,6.25,6.55737704918033
+"lab blank","poly(ethylene)",102,6,5,2,38.0357142857143,83.6065573770492
+"lab blank","poly(propylene)",2,6,5,1,0.357142857142857,1.63934426229508
+"lab blank","poly(tetrafluoroethylene)",0,6,5,0,0,0
+"lab blank","polyacrylates (propenoates)",0,6,5,0,0,0
+"lab blank","polyhaloolefins (vinylhalides)",5,6,5,2,40,4.0983606557377
+"lab blank","polymethacrylates",0,6,5,0,0,0
+"lab blank","polysiloxanes",0,6,5,0,0,0
+"lab blank","polystyrenes (polyphenylethylenes, -methylstyrene)",5,6,5,2,15.3571428571429,4.0983606557377
+"lab blank","polyurethanes (isocyanates)",0,6,5,0,0,0
+"lab blank","polyvinylalcohols",0,6,5,0,0,0
+"lab blank","polyvinylesters",0,6,5,0,0,0
+"lab blank","polyvinylethers",0,6,5,0,0,0
+"pooled","cellulose derivatives (ether cellulose)",0,15,11,0,0,0
+"pooled","ethylene-vinyl acetate",0,15,11,0,0,0
+"pooled","poly(acrylamide/amid)s",4,15,11,2,0.808080808080808,1.73160173160173
+"pooled","poly(esters/ethers/diglycidylethers/terephthalates)s",16,15,11,5,6.52777777777778,6.92640692640693
+"pooled","poly(ethylene)",113,15,11,7,28.1475468975469,48.9177489177489
+"pooled","poly(propylene)",63,15,11,6,23.3946608946609,27.2727272727273
+"pooled","poly(tetrafluoroethylene)",0,15,11,0,0,0
+"pooled","polyacrylates (propenoates)",0,15,11,0,0,0
+"pooled","polyhaloolefins (vinylhalides)",9,15,11,4,22.9292929292929,3.8961038961039
+"pooled","polymethacrylates",0,15,11,0,0,0
+"pooled","polysiloxanes",0,15,11,0,0,0
+"pooled","polystyrenes (polyphenylethylenes, -methylstyrene)",21,15,11,5,14.3542568542569,9.09090909090909
+"pooled","polyurethanes (isocyanates)",3,15,11,3,3.43434343434343,1.2987012987013
+"pooled","polyvinylalcohols",1,15,11,1,0.202020202020202,0.432900432900433
+"pooled","polyvinylesters",1,15,11,1,0.202020202020202,0.432900432900433
+"pooled","polyvinylethers",0,15,11,0,0,0

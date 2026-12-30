@@ -1,0 +1,17 @@
+"polymer","material_class","n_particles","median_max_cor_val","n_le_0_70","n_le_0_75","share_le_0_70","share_le_0_75"
+"polypropylene","poly(propylene)",1167,0.744503496,198,636,0.169665809768638,0.544987146529563
+"polystyrene","polystyrenes (polyphenylethylenes, -methylstyrene)",610,0.7840054775,73,204,0.119672131147541,0.334426229508197
+"polyethylene","poly(ethylene)",548,0.8000168875,58,149,0.105839416058394,0.271897810218978
+"polyamide","poly(acrylamide/amid)s",401,0.702925777,188,369,0.468827930174564,0.920199501246883
+"polyester / PET","poly(esters/ethers/diglycidylethers/terephthalates)s",258,0.7618227435,49,105,0.189922480620155,0.406976744186047
+"polyurethanes (isocyanates)","polyurethanes (isocyanates)",20,0.6977023285,13,17,0.65,0.85
+"polyhaloolefins (vinylhalides)","polyhaloolefins (vinylhalides)",18,0.72765521,6,14,0.333333333333333,0.777777777777778
+"polyvinylesters","polyvinylesters",15,0.72492738,5,12,0.333333333333333,0.8
+"poly(tetrafluoroethylene)","poly(tetrafluoroethylene)",12,0.769083539,1,4,0.0833333333333333,0.333333333333333
+"polysiloxanes","polysiloxanes",9,0.693454233,6,7,0.666666666666667,0.777777777777778
+"polymethacrylates","polymethacrylates",8,0.7332421525,3,6,0.375,0.75
+"polyacrylates (propenoates)","polyacrylates (propenoates)",5,0.738048945,0,3,0,0.6
+"polyvinylethers","polyvinylethers",5,0.695742299,3,5,0.6,1
+"cellulose derivatives (ether cellulose)","cellulose derivatives (ether cellulose)",4,0.7422237905,1,2,0.25,0.5
+"ethylene-vinyl acetate","ethylene-vinyl acetate",3,0.775632399,1,1,0.333333333333333,0.333333333333333
+"polyvinylalcohols","polyvinylalcohols",2,0.69563291,1,2,0.5,1

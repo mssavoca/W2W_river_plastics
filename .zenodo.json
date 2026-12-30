@@ -1,0 +1,15 @@
+{
+  "title": "Data and code for: Particle-resolved microplastic concentrations, size distributions, and estimated high-flow export in four seasonal rivers draining to Monterey Bay, California",
+  "upload_type": "dataset",
+  "description": "<p>Particle-level µFTIR records for river-water samples, blanks, and laboratory spikes; USGS river-flow data; analysis code; and the tables and figures of results reported in the paper. Raw spectra and hyperspectral maps are not included.</p>",
+  "creators": [
+    {"name": "Savoca, Matthew S.", "affiliation": "California Marine Sanctuary Foundation; Hopkins Marine Station, Stanford University"},
+    {"name": "Coffin, Scott", "affiliation": "California Office of Environmental Health Hazard Assessment"},
+    {"name": "Krone, Pam", "affiliation": "California Marine Sanctuary Foundation"},
+    {"name": "Roberts, Rebecca", "affiliation": "California Marine Sanctuary Foundation"},
+    {"name": "Anguiano, Angela", "affiliation": "Moore Institute for Plastic Pollution Research"},
+    {"name": "Vaquero, Hazel", "affiliation": "Moore Institute for Plastic Pollution Research"},
+    {"name": "Cowger, Win", "affiliation": "Moore Institute for Plastic Pollution Research"}
+  ],
+  "keywords": ["microplastic", "µFTIR", "rivers", "particle size distribution", "river flux", "Monterey Bay"]
+}

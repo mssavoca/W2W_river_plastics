@@ -1,0 +1,55 @@
+"n_total","n_agree","n_different","n_unmapped","n_mapped","n_polyacrylamide","agreement_all","agreement_mapped","block","material_class_lab","library_material_class","agreement"
+3085,2823,31,231,2854,0,0.915072933549433,0.989138051857043,"overall",,,
+1167,1125,3,39,1128,0,0.96401028277635,0.997340425531915,"by laboratory class","poly(propylene)",,
+610,606,3,1,609,0,0.99344262295082,0.995073891625616,"by laboratory class","polystyrenes (polyphenylethylenes, -methylstyrene)",,
+401,400,0,1,400,0,0.997506234413965,1,"by laboratory class","poly(acrylamide/amid)s",,
+548,398,0,150,398,0,0.726277372262774,1,"by laboratory class","poly(ethylene)",,
+258,248,0,10,248,0,0.961240310077519,1,"by laboratory class","poly(esters/ethers/diglycidylethers/terephthalates)s",,
+15,0,15,0,15,0,0,0,"by laboratory class","polyvinylesters",,
+12,12,0,0,12,0,1,1,"by laboratory class","poly(tetrafluoroethylene)",,
+20,7,1,12,8,0,0.35,0.875,"by laboratory class","polyurethanes (isocyanates)",,
+18,10,4,4,14,0,0.555555555555556,0.714285714285714,"by laboratory class","polyhaloolefins (vinylhalides)",,
+8,3,0,5,3,0,0.375,1,"by laboratory class","polymethacrylates",,
+4,0,0,4,0,0,0,,"by laboratory class","cellulose derivatives (ether cellulose)",,
+5,1,4,0,5,0,0.2,0.2,"by laboratory class","polyacrylates (propenoates)",,
+5,0,1,4,1,0,0,0,"by laboratory class","polyvinylethers",,
+9,9,0,0,9,0,1,1,"by laboratory class","polysiloxanes",,
+3,2,0,1,2,0,0.666666666666667,1,"by laboratory class","ethylene-vinyl acetate",,
+2,2,0,0,2,0,1,1,"by laboratory class","polyvinylalcohols",,
+4,,,,,,,,"laboratory-by-library crosswalk","cellulose derivatives (ether cellulose)",,"unmapped"
+2,,,,,,,,"laboratory-by-library crosswalk","ethylene-vinyl acetate","polyethylene-vinyl acetate","agree"
+1,,,,,,,,"laboratory-by-library crosswalk","ethylene-vinyl acetate",,"unmapped"
+400,,,,,,,,"laboratory-by-library crosswalk","poly(acrylamide/amid)s","polyamides","agree"
+1,,,,,,,,"laboratory-by-library crosswalk","poly(acrylamide/amid)s",,"unmapped"
+1,,,,,,,,"laboratory-by-library crosswalk","poly(esters/ethers/diglycidylethers/terephthalates)s","polydiglycidyl ethers","agree"
+244,,,,,,,,"laboratory-by-library crosswalk","poly(esters/ethers/diglycidylethers/terephthalates)s","polyesters","agree"
+3,,,,,,,,"laboratory-by-library crosswalk","poly(esters/ethers/diglycidylethers/terephthalates)s","polyethers","agree"
+10,,,,,,,,"laboratory-by-library crosswalk","poly(esters/ethers/diglycidylethers/terephthalates)s",,"unmapped"
+398,,,,,,,,"laboratory-by-library crosswalk","poly(ethylene)","polyethylene","agree"
+150,,,,,,,,"laboratory-by-library crosswalk","poly(ethylene)",,"unmapped"
+3,,,,,,,,"laboratory-by-library crosswalk","poly(propylene)","polyesters","different"
+1125,,,,,,,,"laboratory-by-library crosswalk","poly(propylene)","polypropylene","agree"
+39,,,,,,,,"laboratory-by-library crosswalk","poly(propylene)",,"unmapped"
+12,,,,,,,,"laboratory-by-library crosswalk","poly(tetrafluoroethylene)","polytetrafluoroethylene","agree"
+4,,,,,,,,"laboratory-by-library crosswalk","polyacrylates (propenoates)","organic matter","different"
+1,,,,,,,,"laboratory-by-library crosswalk","polyacrylates (propenoates)","polyacrylates","agree"
+1,,,,,,,,"laboratory-by-library crosswalk","polyhaloolefins (vinylhalides)","organic matter","different"
+1,,,,,,,,"laboratory-by-library crosswalk","polyhaloolefins (vinylhalides)","polyesters","different"
+10,,,,,,,,"laboratory-by-library crosswalk","polyhaloolefins (vinylhalides)","polyhaloolefins","agree"
+2,,,,,,,,"laboratory-by-library crosswalk","polyhaloolefins (vinylhalides)","polymethacrylates","different"
+4,,,,,,,,"laboratory-by-library crosswalk","polyhaloolefins (vinylhalides)",,"unmapped"
+3,,,,,,,,"laboratory-by-library crosswalk","polymethacrylates","polymethacrylates","agree"
+5,,,,,,,,"laboratory-by-library crosswalk","polymethacrylates",,"unmapped"
+9,,,,,,,,"laboratory-by-library crosswalk","polysiloxanes","polysiloxanes","agree"
+1,,,,,,,,"laboratory-by-library crosswalk","polystyrenes (polyphenylethylenes, -methylstyrene)","poly(ethylene-propylene-diene) rubber","different"
+1,,,,,,,,"laboratory-by-library crosswalk","polystyrenes (polyphenylethylenes, -methylstyrene)","polyacrylonitrile-butadiene-styrene","different"
+1,,,,,,,,"laboratory-by-library crosswalk","polystyrenes (polyphenylethylenes, -methylstyrene)","polyesters","different"
+606,,,,,,,,"laboratory-by-library crosswalk","polystyrenes (polyphenylethylenes, -methylstyrene)","polystyrenes","agree"
+1,,,,,,,,"laboratory-by-library crosswalk","polystyrenes (polyphenylethylenes, -methylstyrene)",,"unmapped"
+1,,,,,,,,"laboratory-by-library crosswalk","polyurethanes (isocyanates)","polyamides","different"
+7,,,,,,,,"laboratory-by-library crosswalk","polyurethanes (isocyanates)","polyurethanes","agree"
+12,,,,,,,,"laboratory-by-library crosswalk","polyurethanes (isocyanates)",,"unmapped"
+2,,,,,,,,"laboratory-by-library crosswalk","polyvinylalcohols","polyvinylalcohols","agree"
+15,,,,,,,,"laboratory-by-library crosswalk","polyvinylesters","polypropylene","different"
+1,,,,,,,,"laboratory-by-library crosswalk","polyvinylethers","organic matter","different"
+4,,,,,,,,"laboratory-by-library crosswalk","polyvinylethers",,"unmapped"

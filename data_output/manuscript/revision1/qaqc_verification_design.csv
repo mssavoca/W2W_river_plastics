@@ -1,0 +1,7 @@
+"polymer_group","n_available","n_drawn","n_strata","assumed_confirmation","wilson_95_half_width","note"
+"PE",548,45,3,0.9,0.0898243604111837,"Nominal binomial precision at 90% confirmation; not a design-weighted population interval"
+"PP",1167,45,3,0.9,0.0898243604111837,"Nominal binomial precision at 90% confirmation; not a design-weighted population interval"
+"PS",610,45,3,0.9,0.0898243604111837,"Nominal binomial precision at 90% confirmation; not a design-weighted population interval"
+"other",101,45,3,0.9,0.0898243604111837,"Nominal binomial precision at 90% confirmation; not a design-weighted population interval"
+"polyamide",401,45,3,0.9,0.0898243604111837,"Nominal binomial precision at 90% confirmation; not a design-weighted population interval"
+"polyester",258,45,3,0.9,0.0898243604111837,"Nominal binomial precision at 90% confirmation; not a design-weighted population interval"

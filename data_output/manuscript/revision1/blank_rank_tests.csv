@@ -1,0 +1,4 @@
+comparison,test,n,p
+rivers,Kruskal-Wallis,30,0.6504071958313364
+seasons,Wilcoxon rank-sum,30,0.9157051630788438
+depths,Wilcoxon signed-rank,27,0.6659117740735533

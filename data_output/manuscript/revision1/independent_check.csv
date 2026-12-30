@@ -1,0 +1,627 @@
+quantity,python_value,r_value,relative_difference,agrees
+Concentration / Overall / n_samples,57.0,57.0,0.0,True
+Concentration / Overall / observed_particles,3085.0,3085.0,0.0,True
+Concentration / Overall / extrapolated_particles,4119.388620807886,4119.388620807886,0.0,True
+Concentration / Overall / volume_L,11400.0,11400.0,0.0,True
+Concentration / Overall / mean_L,0.3613498790182357,0.3613498790182356,1.5362161288687312e-16,True
+Concentration / Overall / median_L,0.155,0.155,0.0,True
+Concentration / Overall / p25_L,0.054461538461538464,0.0544615384615384,1.146681619713484e-15,True
+Concentration / Overall / p75_L,0.38,0.38,0.0,True
+Concentration / Overall / iqr_L,0.32553846153846155,0.3255384615384615,1.7052102221322113e-16,True
+Concentration / Overall / percent_above_1_L,12.280701754385964,12.280701754385964,0.0,True
+Concentration / Overall / samples above 1 particle/L,7.0,7.0,0.0,True
+Concentration / Overall / mean 95% CI low (particles/L),0.21704148170907556,0.2396432077608064,0.0943140690817749,False
+Concentration / Overall / mean 95% CI high (particles/L),0.5337049415331456,0.4985599383143174,0.07049303507549588,False
+Concentration / Carmel / n_samples,14.0,14.0,0.0,True
+Concentration / Carmel / observed_particles,800.0,800.0,0.0,True
+Concentration / Carmel / extrapolated_particles,985.6564685314685,985.6564685314684,1.1534123840428734e-16,True
+Concentration / Carmel / volume_L,2800.0,2800.0,0.0,True
+Concentration / Carmel / mean_L,0.35202016733266733,0.3520201673326673,1.576930993808616e-16,True
+Concentration / Carmel / median_L,0.13,0.13,0.0,True
+Concentration / Carmel / p25_L,0.04625,0.04625,0.0,True
+Concentration / Carmel / p75_L,0.21875,0.21875,0.0,True
+Concentration / Carmel / iqr_L,0.1725,0.1725,0.0,True
+Concentration / Carmel / percent_above_1_L,14.285714285714285,14.285714285714285,0.0,True
+Concentration / Carmel / samples above 1 particle/L,2.0,2.0,0.0,True
+Concentration / Pajaro / n_samples,14.0,14.0,0.0,True
+Concentration / Pajaro / observed_particles,998.0,998.0,0.0,True
+Concentration / Pajaro / extrapolated_particles,1169.0,1169.0,0.0,True
+Concentration / Pajaro / volume_L,2800.0,2800.0,0.0,True
+Concentration / Pajaro / mean_L,0.4174999999999999,0.4175,1.3296084127247385e-16,True
+Concentration / Pajaro / median_L,0.1925,0.1925,0.0,True
+Concentration / Pajaro / p25_L,0.0425,0.0424999999999999,2.449021377849616e-15,True
+Concentration / Pajaro / p75_L,0.6575,0.6575,0.0,True
+Concentration / Pajaro / iqr_L,0.615,0.615,0.0,True
+Concentration / Pajaro / percent_above_1_L,14.285714285714285,14.285714285714285,0.0,True
+Concentration / Pajaro / samples above 1 particle/L,2.0,2.0,0.0,True
+Concentration / Salinas / n_samples,15.0,15.0,0.0,True
+Concentration / Salinas / observed_particles,484.0,484.0,0.0,True
+Concentration / Salinas / extrapolated_particles,636.225641025641,636.225641025641,0.0,True
+Concentration / Salinas / volume_L,3000.0,3000.0,0.0,True
+Concentration / Salinas / mean_L,0.21207521367521368,0.2120752136752136,3.926282822206987e-16,True
+Concentration / Salinas / median_L,0.115,0.115,0.0,True
+Concentration / Salinas / p25_L,0.05223076923076923,0.0522307692307692,6.642534665006924e-16,True
+Concentration / Salinas / p75_L,0.27,0.27,0.0,True
+Concentration / Salinas / iqr_L,0.21776923076923077,0.2177692307692307,3.8236222147987565e-16,True
+Concentration / Salinas / percent_above_1_L,0.0,0.0,0.0,True
+Concentration / Salinas / samples above 1 particle/L,0.0,0.0,0.0,True
+Concentration / San Lorenzo / n_samples,14.0,14.0,0.0,True
+Concentration / San Lorenzo / observed_particles,803.0,803.0,0.0,True
+Concentration / San Lorenzo / extrapolated_particles,1328.5065112507764,1328.5065112507764,0.0,True
+Concentration / San Lorenzo / volume_L,2800.0,2800.0,0.0,True
+Concentration / San Lorenzo / mean_L,0.47446661116099154,0.4744666111609916,1.1699696021902435e-16,True
+Concentration / San Lorenzo / median_L,0.1975,0.1975,0.0,True
+Concentration / San Lorenzo / p25_L,0.10625000000000001,0.10625,1.3061447348531254e-16,True
+Concentration / San Lorenzo / p75_L,0.5481494171904114,0.5481494171904114,0.0,True
+Concentration / San Lorenzo / iqr_L,0.4418994171904114,0.4418994171904114,0.0,True
+Concentration / San Lorenzo / percent_above_1_L,21.428571428571427,21.428571428571427,0.0,True
+Concentration / San Lorenzo / samples above 1 particle/L,3.0,3.0,0.0,True
+Concentration / Season 1 / n_samples,35.0,35.0,0.0,True
+Concentration / Season 1 / observed_particles,2796.0,2796.0,0.0,True
+Concentration / Season 1 / extrapolated_particles,2866.83984458411,2866.83984458411,0.0,True
+Concentration / Season 1 / volume_L,7000.0,7000.0,0.0,True
+Concentration / Season 1 / mean_L,0.4095485492263014,0.4095485492263014,0.0,True
+Concentration / Season 1 / median_L,0.155,0.155,0.0,True
+Concentration / Season 1 / p25_L,0.055,0.055,0.0,True
+Concentration / Season 1 / p75_L,0.5525,0.5525,0.0,True
+Concentration / Season 1 / iqr_L,0.4975,0.4975,0.0,True
+Concentration / Season 1 / percent_above_1_L,17.142857142857142,17.142857142857142,0.0,True
+Concentration / Season 1 / samples above 1 particle/L,6.0,6.0,0.0,True
+Concentration / Season 2 / n_samples,22.0,22.0,0.0,True
+Concentration / Season 2 / observed_particles,289.0,289.0,0.0,True
+Concentration / Season 2 / extrapolated_particles,1252.5487762237763,1252.5487762237765,1.8152879932446654e-16,True
+Concentration / Season 2 / volume_L,4400.0,4400.0,0.0,True
+Concentration / Season 2 / mean_L,0.28467017641449455,0.2846701764144946,1.9500163989932933e-16,True
+Concentration / Season 2 / median_L,0.16249999999999998,0.1624999999999999,5.124106267500726e-16,True
+Concentration / Season 2 / p25_L,0.05584615384615385,0.0558461538461538,8.697511642638544e-16,True
+Concentration / Season 2 / p75_L,0.24375,0.24375,0.0,True
+Concentration / Season 2 / iqr_L,0.18790384615384614,0.1879038461538461,2.954231771594932e-16,True
+Concentration / Season 2 / percent_above_1_L,4.545454545454546,4.545454545454546,0.0,True
+Concentration / Season 2 / samples above 1 particle/L,1.0,1.0,0.0,True
+Sample / CRR20231207SD / observed_particles,279.0,279.0,0.0,True
+Sample / CRR20231207SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20231207SD / extrapolated_particles,279.0,279.0,0.0,True
+Sample / CRR20231207SD / conc_L,1.395,1.395,0.0,True
+Sample / CRR20231207SD / volume_L,200.0,200.0,0.0,True
+Sample / CRR20231207SS / observed_particles,351.0,351.0,0.0,True
+Sample / CRR20231207SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20231207SS / extrapolated_particles,351.0,351.0,0.0,True
+Sample / CRR20231207SS / conc_L,1.755,1.755,0.0,True
+Sample / CRR20231207SS / volume_L,200.0,200.0,0.0,True
+Sample / CRR20240116SS / observed_particles,6.0,6.0,0.0,True
+Sample / CRR20240116SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20240116SS / extrapolated_particles,6.0,6.0,0.0,True
+Sample / CRR20240116SS / conc_L,0.03,0.03,0.0,True
+Sample / CRR20240116SS / volume_L,200.0,200.0,0.0,True
+Sample / CRR20240124SD / observed_particles,27.0,27.0,0.0,True
+Sample / CRR20240124SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20240124SD / extrapolated_particles,27.0,27.0,0.0,True
+Sample / CRR20240124SD / conc_L,0.135,0.135,0.0,True
+Sample / CRR20240124SD / volume_L,200.0,200.0,0.0,True
+Sample / CRR20240124SS / observed_particles,40.0,40.0,0.0,True
+Sample / CRR20240124SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20240124SS / extrapolated_particles,40.0,40.0,0.0,True
+Sample / CRR20240124SS / conc_L,0.2,0.2,0.0,True
+Sample / CRR20240124SS / volume_L,200.0,200.0,0.0,True
+Sample / CRR20240206SD / observed_particles,23.0,23.0,0.0,True
+Sample / CRR20240206SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20240206SD / extrapolated_particles,23.0,23.0,0.0,True
+Sample / CRR20240206SD / conc_L,0.115,0.115,0.0,True
+Sample / CRR20240206SD / volume_L,200.0,200.0,0.0,True
+Sample / CRR20240206SS / observed_particles,8.0,8.0,0.0,True
+Sample / CRR20240206SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20240206SS / extrapolated_particles,8.0,8.0,0.0,True
+Sample / CRR20240206SS / conc_L,0.04,0.04,0.0,True
+Sample / CRR20240206SS / volume_L,200.0,200.0,0.0,True
+Sample / CRR20240506SD / observed_particles,13.0,13.0,0.0,True
+Sample / CRR20240506SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20240506SD / extrapolated_particles,13.0,13.0,0.0,True
+Sample / CRR20240506SD / conc_L,0.065,0.065,0.0,True
+Sample / CRR20240506SD / volume_L,200.0,200.0,0.0,True
+Sample / CRR20240506SS / observed_particles,25.0,25.0,0.0,True
+Sample / CRR20240506SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / CRR20240506SS / extrapolated_particles,25.0,25.0,0.0,True
+Sample / CRR20240506SS / conc_L,0.125,0.125,0.0,True
+Sample / CRR20240506SS / volume_L,200.0,200.0,0.0,True
+Sample / CRR20250214SD / observed_particles,3.0,3.0,0.0,True
+Sample / CRR20250214SD / aliquot_factor,10.0,10.0,0.0,True
+Sample / CRR20250214SD / extrapolated_particles,30.0,30.0,0.0,True
+Sample / CRR20250214SD / conc_L,0.15,0.15,0.0,True
+Sample / CRR20250214SD / volume_L,200.0,200.0,0.0,True
+Sample / CRR20250214SS / observed_particles,1.0,1.0,0.0,True
+Sample / CRR20250214SS / aliquot_factor,5.0,5.0,0.0,True
+Sample / CRR20250214SS / extrapolated_particles,5.0,5.0,0.0,True
+Sample / CRR20250214SS / conc_L,0.025,0.025,0.0,True
+Sample / CRR20250214SS / volume_L,200.0,200.0,0.0,True
+Sample / CRR20250313SD / observed_particles,2.0,2.0,0.0,True
+Sample / CRR20250313SD / aliquot_factor,1.8282342657342663,1.8282342657342656,3.6435911264772055e-16,True
+Sample / CRR20250313SD / extrapolated_particles,3.6564685314685326,3.656468531468532,1.2145303754924016e-16,True
+Sample / CRR20250313SD / conc_L,0.018282342657342663,0.0182823426573426,3.4158666810723904e-15,True
+Sample / CRR20250313SD / volume_L,200.0,200.0,0.0,True
+Sample / CRR20250318SD / observed_particles,13.0,13.0,0.0,True
+Sample / CRR20250318SD / aliquot_factor,10.0,10.0,0.0,True
+Sample / CRR20250318SD / extrapolated_particles,130.0,130.0,0.0,True
+Sample / CRR20250318SD / conc_L,0.65,0.65,0.0,True
+Sample / CRR20250318SD / volume_L,200.0,200.0,0.0,True
+Sample / CRR20250318SS / observed_particles,9.0,9.0,0.0,True
+Sample / CRR20250318SS / aliquot_factor,5.0,5.0,0.0,True
+Sample / CRR20250318SS / extrapolated_particles,45.0,45.0,0.0,True
+Sample / CRR20250318SS / conc_L,0.225,0.225,0.0,True
+Sample / CRR20250318SS / volume_L,200.0,200.0,0.0,True
+Sample / PRR20231218SD / observed_particles,76.0,76.0,0.0,True
+Sample / PRR20231218SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20231218SD / extrapolated_particles,76.0,76.0,0.0,True
+Sample / PRR20231218SD / conc_L,0.38,0.38,0.0,True
+Sample / PRR20231218SD / volume_L,200.0,200.0,0.0,True
+Sample / PRR20231218SS / observed_particles,162.0,162.0,0.0,True
+Sample / PRR20231218SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20231218SS / extrapolated_particles,162.0,162.0,0.0,True
+Sample / PRR20231218SS / conc_L,0.81,0.81,0.0,True
+Sample / PRR20231218SS / volume_L,200.0,200.0,0.0,True
+Sample / PRR20240123SD / observed_particles,405.0,405.0,0.0,True
+Sample / PRR20240123SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20240123SD / extrapolated_particles,405.0,405.0,0.0,True
+Sample / PRR20240123SD / conc_L,2.025,2.025,0.0,True
+Sample / PRR20240123SD / volume_L,200.0,200.0,0.0,True
+Sample / PRR20240123SS / observed_particles,211.0,211.0,0.0,True
+Sample / PRR20240123SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20240123SS / extrapolated_particles,211.0,211.0,0.0,True
+Sample / PRR20240123SS / conc_L,1.055,1.055,0.0,True
+Sample / PRR20240123SS / volume_L,200.0,200.0,0.0,True
+Sample / PRR20240208SD / observed_particles,5.0,5.0,0.0,True
+Sample / PRR20240208SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20240208SD / extrapolated_particles,5.0,5.0,0.0,True
+Sample / PRR20240208SD / conc_L,0.025,0.025,0.0,True
+Sample / PRR20240208SD / volume_L,200.0,200.0,0.0,True
+Sample / PRR20240208SS / observed_particles,42.0,42.0,0.0,True
+Sample / PRR20240208SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20240208SS / extrapolated_particles,42.0,42.0,0.0,True
+Sample / PRR20240208SS / conc_L,0.21,0.21,0.0,True
+Sample / PRR20240208SS / volume_L,200.0,200.0,0.0,True
+Sample / PRR20240501SD / observed_particles,3.0,3.0,0.0,True
+Sample / PRR20240501SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20240501SD / extrapolated_particles,3.0,3.0,0.0,True
+Sample / PRR20240501SD / conc_L,0.015,0.015,0.0,True
+Sample / PRR20240501SD / volume_L,200.0,200.0,0.0,True
+Sample / PRR20240501SS / observed_particles,8.0,8.0,0.0,True
+Sample / PRR20240501SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20240501SS / extrapolated_particles,8.0,8.0,0.0,True
+Sample / PRR20240501SS / conc_L,0.04,0.04,0.0,True
+Sample / PRR20240501SS / volume_L,200.0,200.0,0.0,True
+Sample / PRR20250207SD / observed_particles,2.0,2.0,0.0,True
+Sample / PRR20250207SD / aliquot_factor,5.0,5.0,0.0,True
+Sample / PRR20250207SD / extrapolated_particles,10.0,10.0,0.0,True
+Sample / PRR20250207SD / conc_L,0.05,0.05,0.0,True
+Sample / PRR20250207SD / volume_L,200.0,200.0,0.0,True
+Sample / PRR20250207SS / observed_particles,12.0,12.0,0.0,True
+Sample / PRR20250207SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20250207SS / extrapolated_particles,12.0,12.0,0.0,True
+Sample / PRR20250207SS / conc_L,0.06,0.06,0.0,True
+Sample / PRR20250207SS / volume_L,200.0,200.0,0.0,True
+Sample / PRR20250218SD / observed_particles,15.0,15.0,0.0,True
+Sample / PRR20250218SD / aliquot_factor,10.0,10.0,0.0,True
+Sample / PRR20250218SD / extrapolated_particles,150.0,150.0,0.0,True
+Sample / PRR20250218SD / conc_L,0.75,0.75,0.0,True
+Sample / PRR20250218SD / volume_L,200.0,200.0,0.0,True
+Sample / PRR20250218SS / observed_particles,7.0,7.0,0.0,True
+Sample / PRR20250218SS / aliquot_factor,5.0,5.0,0.0,True
+Sample / PRR20250218SS / extrapolated_particles,35.0,35.0,0.0,True
+Sample / PRR20250218SS / conc_L,0.175,0.175,0.0,True
+Sample / PRR20250218SS / volume_L,200.0,200.0,0.0,True
+Sample / PRR20250306SD / observed_particles,44.0,44.0,0.0,True
+Sample / PRR20250306SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20250306SD / extrapolated_particles,44.0,44.0,0.0,True
+Sample / PRR20250306SD / conc_L,0.22,0.22,0.0,True
+Sample / PRR20250306SD / volume_L,200.0,200.0,0.0,True
+Sample / PRR20250306SS / observed_particles,6.0,6.0,0.0,True
+Sample / PRR20250306SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / PRR20250306SS / extrapolated_particles,6.0,6.0,0.0,True
+Sample / PRR20250306SS / conc_L,0.03,0.03,0.0,True
+Sample / PRR20250306SS / volume_L,200.0,200.0,0.0,True
+Sample / SLR20231220SD / observed_particles,207.0,207.0,0.0,True
+Sample / SLR20231220SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / SLR20231220SD / extrapolated_particles,207.0,207.0,0.0,True
+Sample / SLR20231220SD / conc_L,1.035,1.035,0.0,True
+Sample / SLR20231220SD / volume_L,200.0,200.0,0.0,True
+Sample / SLR20231220SS / observed_particles,332.0,332.0,0.0,True
+Sample / SLR20231220SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SLR20231220SS / extrapolated_particles,332.0,332.0,0.0,True
+Sample / SLR20231220SS / conc_L,1.66,1.66,0.0,True
+Sample / SLR20231220SS / volume_L,200.0,200.0,0.0,True
+Sample / SLR20240122SD / observed_particles,25.0,25.0,0.0,True
+Sample / SLR20240122SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / SLR20240122SD / extrapolated_particles,25.0,25.0,0.0,True
+Sample / SLR20240122SD / conc_L,0.125,0.125,0.0,True
+Sample / SLR20240122SD / volume_L,200.0,200.0,0.0,True
+Sample / SLR20240122SS / observed_particles,89.0,89.0,0.0,True
+Sample / SLR20240122SS / aliquot_factor,1.4551293398963638,1.4551293398963638,0.0,True
+Sample / SLR20240122SS / extrapolated_particles,129.50651125077638,129.50651125077638,0.0,True
+Sample / SLR20240122SS / conc_L,0.647532556253882,0.647532556253882,0.0,True
+Sample / SLR20240122SS / volume_L,200.0,200.0,0.0,True
+Sample / SLR20240330SD / observed_particles,35.0,35.0,0.0,True
+Sample / SLR20240330SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / SLR20240330SD / extrapolated_particles,35.0,35.0,0.0,True
+Sample / SLR20240330SD / conc_L,0.175,0.175,0.0,True
+Sample / SLR20240330SD / volume_L,200.0,200.0,0.0,True
+Sample / SLR20240330SS / observed_particles,39.0,39.0,0.0,True
+Sample / SLR20240330SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SLR20240330SS / extrapolated_particles,39.0,39.0,0.0,True
+Sample / SLR20240330SS / conc_L,0.195,0.195,0.0,True
+Sample / SLR20240330SS / volume_L,200.0,200.0,0.0,True
+Sample / SLR20240430SD / observed_particles,14.0,14.0,0.0,True
+Sample / SLR20240430SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / SLR20240430SD / extrapolated_particles,14.0,14.0,0.0,True
+Sample / SLR20240430SD / conc_L,0.07,0.07,0.0,True
+Sample / SLR20240430SD / volume_L,200.0,200.0,0.0,True
+Sample / SLR20240430SS / observed_particles,2.0,2.0,0.0,True
+Sample / SLR20240430SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SLR20240430SS / extrapolated_particles,2.0,2.0,0.0,True
+Sample / SLR20240430SS / conc_L,0.01,0.01,0.0,True
+Sample / SLR20240430SS / volume_L,200.0,200.0,0.0,True
+Sample / SLR20250205SD / observed_particles,2.0,2.0,0.0,True
+Sample / SLR20250205SD / aliquot_factor,10.0,10.0,0.0,True
+Sample / SLR20250205SD / extrapolated_particles,20.0,20.0,0.0,True
+Sample / SLR20250205SD / conc_L,0.1,0.1,0.0,True
+Sample / SLR20250205SD / volume_L,200.0,200.0,0.0,True
+Sample / SLR20250205SS / observed_particles,2.0,2.0,0.0,True
+Sample / SLR20250205SS / aliquot_factor,10.0,10.0,0.0,True
+Sample / SLR20250205SS / extrapolated_particles,20.0,20.0,0.0,True
+Sample / SLR20250205SS / conc_L,0.1,0.1,0.0,True
+Sample / SLR20250205SS / volume_L,200.0,200.0,0.0,True
+Sample / SLR20250220SD / observed_particles,5.0,5.0,0.0,True
+Sample / SLR20250220SD / aliquot_factor,8.0,8.0,0.0,True
+Sample / SLR20250220SD / extrapolated_particles,40.0,40.0,0.0,True
+Sample / SLR20250220SD / conc_L,0.2,0.2,0.0,True
+Sample / SLR20250220SD / volume_L,200.0,200.0,0.0,True
+Sample / SLR20250220SS / observed_particles,5.0,5.0,0.0,True
+Sample / SLR20250220SS / aliquot_factor,10.0,10.0,0.0,True
+Sample / SLR20250220SS / extrapolated_particles,50.0,50.0,0.0,True
+Sample / SLR20250220SS / conc_L,0.25,0.25,0.0,True
+Sample / SLR20250220SS / volume_L,200.0,200.0,0.0,True
+Sample / SLR20250308SD / observed_particles,37.0,37.0,0.0,True
+Sample / SLR20250308SD / aliquot_factor,10.0,10.0,0.0,True
+Sample / SLR20250308SD / extrapolated_particles,370.0,370.0,0.0,True
+Sample / SLR20250308SD / conc_L,1.85,1.85,0.0,True
+Sample / SLR20250308SD / volume_L,200.0,200.0,0.0,True
+Sample / SLR20250308SS / observed_particles,9.0,9.0,0.0,True
+Sample / SLR20250308SS / aliquot_factor,5.0,5.0,0.0,True
+Sample / SLR20250308SS / extrapolated_particles,45.0,45.0,0.0,True
+Sample / SLR20250308SS / conc_L,0.225,0.225,0.0,True
+Sample / SLR20250308SS / volume_L,200.0,200.0,0.0,True
+Sample / SRR20231207SD / observed_particles,58.0,58.0,0.0,True
+Sample / SRR20231207SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20231207SD / extrapolated_particles,58.0,58.0,0.0,True
+Sample / SRR20231207SD / conc_L,0.29,0.29,0.0,True
+Sample / SRR20231207SD / volume_L,200.0,200.0,0.0,True
+Sample / SRR20231207SS / observed_particles,129.0,129.0,0.0,True
+Sample / SRR20231207SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20231207SS / extrapolated_particles,129.0,129.0,0.0,True
+Sample / SRR20231207SS / conc_L,0.645,0.645,0.0,True
+Sample / SRR20231207SS / volume_L,200.0,200.0,0.0,True
+Sample / SRR20240205SD / observed_particles,12.0,12.0,0.0,True
+Sample / SRR20240205SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20240205SD / extrapolated_particles,12.0,12.0,0.0,True
+Sample / SRR20240205SD / conc_L,0.06,0.06,0.0,True
+Sample / SRR20240205SD / volume_L,200.0,200.0,0.0,True
+Sample / SRR20240205SS / observed_particles,22.0,22.0,0.0,True
+Sample / SRR20240205SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20240205SS / extrapolated_particles,22.0,22.0,0.0,True
+Sample / SRR20240205SS / conc_L,0.11,0.11,0.0,True
+Sample / SRR20240205SS / volume_L,200.0,200.0,0.0,True
+Sample / SRR20240221SD / observed_particles,10.0,10.0,0.0,True
+Sample / SRR20240221SD / aliquot_factor,3.333333333333337,3.333333333333333,1.1990408665951691e-15,True
+Sample / SRR20240221SD / extrapolated_particles,33.33333333333337,33.333333333333336,1.0658141036401502e-15,True
+Sample / SRR20240221SD / conc_L,0.16666666666666685,0.1666666666666666,1.498801083243962e-15,True
+Sample / SRR20240221SD / volume_L,200.0,200.0,0.0,True
+Sample / SRR20240221SS / observed_particles,9.0,9.0,0.0,True
+Sample / SRR20240221SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20240221SS / extrapolated_particles,9.0,9.0,0.0,True
+Sample / SRR20240221SS / conc_L,0.045,0.045,0.0,True
+Sample / SRR20240221SS / volume_L,200.0,200.0,0.0,True
+Sample / SRR20240303SD / observed_particles,3.0,3.0,0.0,True
+Sample / SRR20240303SD / aliquot_factor,3.3333333333333335,3.333333333333333,1.332267629550188e-16,True
+Sample / SRR20240303SD / extrapolated_particles,10.0,10.0,0.0,True
+Sample / SRR20240303SD / conc_L,0.05,0.05,0.0,True
+Sample / SRR20240303SD / volume_L,200.0,200.0,0.0,True
+Sample / SRR20240303SS / observed_particles,92.0,92.0,0.0,True
+Sample / SRR20240303SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20240303SS / extrapolated_particles,92.0,92.0,0.0,True
+Sample / SRR20240303SS / conc_L,0.46,0.46,0.0,True
+Sample / SRR20240303SS / volume_L,200.0,200.0,0.0,True
+Sample / SRR20240429SD / observed_particles,31.0,31.0,0.0,True
+Sample / SRR20240429SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20240429SD / extrapolated_particles,31.0,31.0,0.0,True
+Sample / SRR20240429SD / conc_L,0.155,0.155,0.0,True
+Sample / SRR20240429SD / volume_L,200.0,200.0,0.0,True
+Sample / SRR20240429SS / observed_particles,3.0,3.0,0.0,True
+Sample / SRR20240429SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20240429SS / extrapolated_particles,3.0,3.0,0.0,True
+Sample / SRR20240429SS / conc_L,0.015,0.015,0.0,True
+Sample / SRR20240429SS / volume_L,200.0,200.0,0.0,True
+Sample / SRR20250303SD / observed_particles,23.0,23.0,0.0,True
+Sample / SRR20250303SD / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20250303SD / extrapolated_particles,23.0,23.0,0.0,True
+Sample / SRR20250303SD / conc_L,0.115,0.115,0.0,True
+Sample / SRR20250303SD / volume_L,200.0,200.0,0.0,True
+Sample / SRR20250303SS / observed_particles,9.0,9.0,0.0,True
+Sample / SRR20250303SS / aliquot_factor,1.0,1.0,0.0,True
+Sample / SRR20250303SS / extrapolated_particles,9.0,9.0,0.0,True
+Sample / SRR20250303SS / conc_L,0.045,0.045,0.0,True
+Sample / SRR20250303SS / volume_L,200.0,200.0,0.0,True
+Sample / SRR20250314SS / observed_particles,5.0,5.0,0.0,True
+Sample / SRR20250314SS / aliquot_factor,10.0,10.0,0.0,True
+Sample / SRR20250314SS / extrapolated_particles,50.0,50.0,0.0,True
+Sample / SRR20250314SS / conc_L,0.25,0.25,0.0,True
+Sample / SRR20250314SS / volume_L,200.0,200.0,0.0,True
+Sample / SRR20250403SD / observed_particles,72.0,72.0,0.0,True
+Sample / SRR20250403SD / aliquot_factor,2.0,2.0,0.0,True
+Sample / SRR20250403SD / extrapolated_particles,144.0,144.0,0.0,True
+Sample / SRR20250403SD / conc_L,0.72,0.72,0.0,True
+Sample / SRR20250403SD / volume_L,200.0,200.0,0.0,True
+Sample / SRR20250403SS / observed_particles,6.0,6.0,0.0,True
+Sample / SRR20250403SS / aliquot_factor,1.8153846153846156,1.815384615384616,2.4462541220554286e-16,True
+Sample / SRR20250403SS / extrapolated_particles,10.892307692307693,10.892307692307693,0.0,True
+Sample / SRR20250403SS / conc_L,0.054461538461538464,0.0544615384615384,1.146681619713484e-15,True
+Sample / SRR20250403SS / volume_L,200.0,200.0,0.0,True
+Rescaling input / All rivers / n_samples,57.0,57.0,0.0,True
+Rescaling input / All rivers / n_dates,29.0,29.0,0.0,True
+Rescaling input / All rivers / n_river_dates,30.0,30.0,0.0,True
+Rescaling input / All rivers / n_particles,3085.0,3085.0,0.0,True
+Rescaling input / All rivers / n_zero_samples,0.0,0.0,0.0,True
+Rescaling input / All rivers / mean_conc_L,0.3613498790182357,0.3613498790182356,1.5362161288687312e-16,True
+Rescaling input / All rivers / median_conc_L,0.155,0.155,0.0,True
+Rescaling input / All rivers / sd_conc_L,0.5035068731553326,0.5035068731553326,0.0,True
+Rescaling input / All rivers / min_conc_L,0.01,0.01,0.0,True
+Rescaling input / All rivers / max_conc_L,2.025,2.025,0.0,True
+Rescaling input / San Lorenzo / n_samples,14.0,14.0,0.0,True
+Rescaling input / San Lorenzo / n_dates,7.0,7.0,0.0,True
+Rescaling input / San Lorenzo / n_river_dates,7.0,7.0,0.0,True
+Rescaling input / San Lorenzo / n_particles,803.0,803.0,0.0,True
+Rescaling input / San Lorenzo / n_zero_samples,0.0,0.0,0.0,True
+Rescaling input / San Lorenzo / mean_conc_L,0.47446661116099154,0.4744666111609916,1.1699696021902435e-16,True
+Rescaling input / San Lorenzo / median_conc_L,0.1975,0.1975,0.0,True
+Rescaling input / San Lorenzo / sd_conc_L,0.6063360010319455,0.6063360010319455,0.0,True
+Rescaling input / San Lorenzo / min_conc_L,0.01,0.01,0.0,True
+Rescaling input / San Lorenzo / max_conc_L,1.85,1.85,0.0,True
+Rescaling input / Pajaro / n_samples,14.0,14.0,0.0,True
+Rescaling input / Pajaro / n_dates,7.0,7.0,0.0,True
+Rescaling input / Pajaro / n_river_dates,7.0,7.0,0.0,True
+Rescaling input / Pajaro / n_particles,998.0,998.0,0.0,True
+Rescaling input / Pajaro / n_zero_samples,0.0,0.0,0.0,True
+Rescaling input / Pajaro / mean_conc_L,0.4174999999999999,0.4175,1.3296084127247385e-16,True
+Rescaling input / Pajaro / median_conc_L,0.1925,0.1925,0.0,True
+Rescaling input / Pajaro / sd_conc_L,0.5730443330950125,0.5730443330950126,1.9374120997390233e-16,True
+Rescaling input / Pajaro / min_conc_L,0.015,0.015,0.0,True
+Rescaling input / Pajaro / max_conc_L,2.025,2.025,0.0,True
+Rescaling input / Salinas / n_samples,15.0,15.0,0.0,True
+Rescaling input / Salinas / n_dates,8.0,8.0,0.0,True
+Rescaling input / Salinas / n_river_dates,8.0,8.0,0.0,True
+Rescaling input / Salinas / n_particles,484.0,484.0,0.0,True
+Rescaling input / Salinas / n_zero_samples,0.0,0.0,0.0,True
+Rescaling input / Salinas / mean_conc_L,0.21207521367521368,0.2120752136752136,3.926282822206987e-16,True
+Rescaling input / Salinas / median_conc_L,0.115,0.115,0.0,True
+Rescaling input / Salinas / sd_conc_L,0.22495323214242974,0.2249532321424297,1.2338376004331158e-16,True
+Rescaling input / Salinas / min_conc_L,0.015,0.015,0.0,True
+Rescaling input / Salinas / max_conc_L,0.72,0.72,0.0,True
+Rescaling input / Carmel / n_samples,14.0,14.0,0.0,True
+Rescaling input / Carmel / n_dates,8.0,8.0,0.0,True
+Rescaling input / Carmel / n_river_dates,8.0,8.0,0.0,True
+Rescaling input / Carmel / n_particles,800.0,800.0,0.0,True
+Rescaling input / Carmel / n_zero_samples,0.0,0.0,0.0,True
+Rescaling input / Carmel / mean_conc_L,0.35202016733266733,0.3520201673326673,1.576930993808616e-16,True
+Rescaling input / Carmel / median_conc_L,0.13,0.13,0.0,True
+Rescaling input / Carmel / sd_conc_L,0.5464275213482411,0.5464275213482411,0.0,True
+Rescaling input / Carmel / min_conc_L,0.018282342657342663,0.0182823426573426,3.4158666810723904e-15,True
+Rescaling input / Carmel / max_conc_L,1.755,1.755,0.0,True
+ANOVA / overall / df,5.0,5.0,0.0,True
+ANOVA / overall / f,0.40281685278621826,0.4028168527862225,1.0473363923069436e-14,True
+ANOVA / overall / p,0.8446166151621171,0.8446166151621144,3.1547274956092936e-15,True
+ANOVA / river / df,3.0,3.0,0.0,True
+ANOVA / river / f,0.4905432827231215,0.4905432827231215,0.0,True
+ANOVA / river / p,0.6904012403271353,0.6904012403271359,8.040418815724423e-16,True
+ANOVA / season / df,1.0,1.0,0.0,True
+ANOVA / season / f,0.1863422454294448,0.1863422454294254,1.0411566797756835e-13,True
+ANOVA / season / p,0.6677980027384898,0.6677980027385062,2.4605196027946826e-14,True
+ANOVA / depth / df,1.0,1.0,0.0,True
+ANOVA / depth / f,0.40391215378559875,0.4039121537855891,2.3913467875903953e-14,True
+ANOVA / depth / p,0.527917303424656,0.527917303424661,9.46361026320514e-15,True
+ANOVA / overall / n_model,57.0,57.0,0.0,True
+ANOVA / overall / r2,0.037991493994387504,0.0379914939943879,1.0410671203957858e-14,True
+ANOVA / residual degrees of freedom,51.0,51.0,0.0,True
+ANOVA / n_samples,57.0,57.0,0.0,True
+ANOVA / n_zero,0.0,0.0,0.0,True
+Length PSD / All rivers / all / slope,-2.5090863601183506,-2.5090856342882253,2.8928073056480597e-07,True
+Length PSD / All rivers / all / n_window,3085.0,3085.0,0.0,True
+Length PSD / All rivers / all / n,7202.0,7202.0,0.0,True
+Length PSD / All rivers / all / n_dates,30.0,30.0,0.0,True
+Length PSD / All rivers / all / window_lo,115.0,115.0,0.0,True
+Length PSD / All rivers / all / window_hi,480.0,480.0,0.0,True
+Length PSD / All rivers / fragment / slope,-3.247101694299384,-3.2470966194877,1.5628767107688667e-06,True
+Length PSD / All rivers / fragment / n_window,2253.0,2253.0,0.0,True
+Length PSD / All rivers / fragment / n,5929.0,5929.0,0.0,True
+Length PSD / All rivers / fragment / n_dates,30.0,30.0,0.0,True
+Length PSD / All rivers / fragment / window_lo,115.0,115.0,0.0,True
+Length PSD / All rivers / fragment / window_hi,480.0,480.0,0.0,True
+Length PSD / All rivers / fiber / slope,-1.9431220352883036,-1.943134078799629,6.197982659422259e-06,True
+Length PSD / All rivers / fiber / n_window,569.0,569.0,0.0,True
+Length PSD / All rivers / fiber / n,1273.0,1273.0,0.0,True
+Length PSD / All rivers / fiber / n_dates,23.0,23.0,0.0,True
+Length PSD / All rivers / fiber / window_lo,200.0,200.0,0.0,True
+Length PSD / All rivers / fiber / window_hi,480.0,480.0,0.0,True
+Length PSD / San Lorenzo / all / slope,-2.5797560740973298,-2.5797550754305334,3.871169034151456e-07,True
+Length PSD / San Lorenzo / all / n_window,803.0,803.0,0.0,True
+Length PSD / San Lorenzo / all / n,1923.0,1923.0,0.0,True
+Length PSD / San Lorenzo / all / n_dates,7.0,7.0,0.0,True
+Length PSD / San Lorenzo / all / window_lo,115.0,115.0,0.0,True
+Length PSD / San Lorenzo / all / window_hi,480.0,480.0,0.0,True
+Length PSD / San Lorenzo / fragment / slope,-3.286151149635,-3.2861468756056067,1.3006203177471464e-06,True
+Length PSD / San Lorenzo / fragment / n_window,578.0,578.0,0.0,True
+Length PSD / San Lorenzo / fragment / n,1555.0,1555.0,0.0,True
+Length PSD / San Lorenzo / fragment / n_dates,7.0,7.0,0.0,True
+Length PSD / San Lorenzo / fragment / window_lo,115.0,115.0,0.0,True
+Length PSD / San Lorenzo / fragment / window_hi,480.0,480.0,0.0,True
+Length PSD / San Lorenzo / fiber / slope,-2.1896266749322644,-2.189625594054841,4.936357277242413e-07,True
+Length PSD / San Lorenzo / fiber / n_window,148.0,148.0,0.0,True
+Length PSD / San Lorenzo / fiber / n,368.0,368.0,0.0,True
+Length PSD / San Lorenzo / fiber / n_dates,5.0,5.0,0.0,True
+Length PSD / San Lorenzo / fiber / window_lo,200.0,200.0,0.0,True
+Length PSD / San Lorenzo / fiber / window_hi,480.0,480.0,0.0,True
+Length PSD / Pajaro / all / slope,-2.8015189959662936,-2.801516619226378,8.483761614093876e-07,True
+Length PSD / Pajaro / all / n_window,998.0,998.0,0.0,True
+Length PSD / Pajaro / all / n,2350.0,2350.0,0.0,True
+Length PSD / Pajaro / all / n_dates,7.0,7.0,0.0,True
+Length PSD / Pajaro / all / window_lo,115.0,115.0,0.0,True
+Length PSD / Pajaro / all / window_hi,480.0,480.0,0.0,True
+Length PSD / Pajaro / fragment / slope,-3.5916694087324808,-3.591669484709753,2.115374823680029e-08,True
+Length PSD / Pajaro / fragment / n_window,750.0,750.0,0.0,True
+Length PSD / Pajaro / fragment / n,1975.0,1975.0,0.0,True
+Length PSD / Pajaro / fragment / n_dates,7.0,7.0,0.0,True
+Length PSD / Pajaro / fragment / window_lo,115.0,115.0,0.0,True
+Length PSD / Pajaro / fragment / window_hi,480.0,480.0,0.0,True
+Length PSD / Pajaro / fiber / slope,-2.4131577019217105,-2.41315570959465,8.256106527817917e-07,True
+Length PSD / Pajaro / fiber / n_window,170.0,170.0,0.0,True
+Length PSD / Pajaro / fiber / n,375.0,375.0,0.0,True
+Length PSD / Pajaro / fiber / n_dates,6.0,6.0,0.0,True
+Length PSD / Pajaro / fiber / window_lo,200.0,200.0,0.0,True
+Length PSD / Pajaro / fiber / window_hi,480.0,480.0,0.0,True
+Length PSD / Salinas / all / slope,-2.3722412404838034,-2.3722416917622744,1.902329229789351e-07,True
+Length PSD / Salinas / all / n_window,484.0,484.0,0.0,True
+Length PSD / Salinas / all / n,1039.0,1039.0,0.0,True
+Length PSD / Salinas / all / n_dates,8.0,8.0,0.0,True
+Length PSD / Salinas / all / window_lo,115.0,115.0,0.0,True
+Length PSD / Salinas / all / window_hi,480.0,480.0,0.0,True
+Length PSD / Salinas / fragment / slope,-3.25219413699115,-3.252189120761466,1.5424163532209667e-06,True
+Length PSD / Salinas / fragment / n_window,352.0,352.0,0.0,True
+Length PSD / Salinas / fragment / n,862.0,862.0,0.0,True
+Length PSD / Salinas / fragment / n_dates,8.0,8.0,0.0,True
+Length PSD / Salinas / fragment / window_lo,115.0,115.0,0.0,True
+Length PSD / Salinas / fragment / window_hi,480.0,480.0,0.0,True
+Length PSD / Salinas / fiber / slope,-1.685677568532389,-1.6856632793001975,8.476919659435833e-06,True
+Length PSD / Salinas / fiber / n_window,99.0,99.0,0.0,True
+Length PSD / Salinas / fiber / n,177.0,177.0,0.0,True
+Length PSD / Salinas / fiber / n_dates,7.0,7.0,0.0,True
+Length PSD / Salinas / fiber / window_lo,200.0,200.0,0.0,True
+Length PSD / Salinas / fiber / window_hi,480.0,480.0,0.0,True
+Length PSD / Carmel / all / slope,-2.18663856796316,-2.186641447351352,1.3168085674798127e-06,True
+Length PSD / Carmel / all / n_window,800.0,800.0,0.0,True
+Length PSD / Carmel / all / n,1890.0,1890.0,0.0,True
+Length PSD / Carmel / all / n_dates,8.0,8.0,0.0,True
+Length PSD / Carmel / all / window_lo,115.0,115.0,0.0,True
+Length PSD / Carmel / all / window_hi,480.0,480.0,0.0,True
+Length PSD / Carmel / fragment / slope,-2.813525678896107,-2.813523219388176,8.741736745400393e-07,True
+Length PSD / Carmel / fragment / n_window,573.0,573.0,0.0,True
+Length PSD / Carmel / fragment / n,1537.0,1537.0,0.0,True
+Length PSD / Carmel / fragment / n_dates,8.0,8.0,0.0,True
+Length PSD / Carmel / fragment / window_lo,115.0,115.0,0.0,True
+Length PSD / Carmel / fragment / window_hi,480.0,480.0,0.0,True
+Length PSD / Carmel / fiber / slope,-1.3682226530738564,-1.368220766822018,1.3786165829511346e-06,True
+Length PSD / Carmel / fiber / n_window,152.0,152.0,0.0,True
+Length PSD / Carmel / fiber / n,353.0,353.0,0.0,True
+Length PSD / Carmel / fiber / n_dates,5.0,5.0,0.0,True
+Length PSD / Carmel / fiber / window_lo,200.0,200.0,0.0,True
+Length PSD / Carmel / fiber / window_hi,480.0,480.0,0.0,True
+Polymer / cellulose derivatives (ether cellulose) / pooled count,4.0,4.0,0.0,True
+Polymer / cellulose derivatives (ether cellulose) / pooled percent (observed),0.12965964343598055,0.1296596434359805,4.281297538710762e-16,True
+Polymer / cellulose derivatives (ether cellulose) / mean sample percent,0.023756090816092836,0.0237560908160928,1.4604452301568693e-15,True
+Polymer / cellulose derivatives (ether cellulose) / pooled percent (subsampling-weighted),0.09710178786714055,,,
+Polymer / cellulose derivatives (ether cellulose) / estimated particle count after subsampling correction,4.0,,,
+Polymer / ethylene-vinyl acetate / pooled count,3.0,3.0,0.0,True
+Polymer / ethylene-vinyl acetate / pooled percent (observed),0.0972447325769854,0.0972447325769854,0.0,True
+Polymer / ethylene-vinyl acetate / mean sample percent,0.16826485958553128,0.1682648595855312,4.948551174142286e-16,True
+Polymer / ethylene-vinyl acetate / pooled percent (subsampling-weighted),0.08387480905403752,,,
+Polymer / ethylene-vinyl acetate / estimated particle count after subsampling correction,3.455129339896364,,,
+Polymer / poly(acrylamide/amid)s / pooled count,401.0,401.0,0.0,True
+Polymer / poly(acrylamide/amid)s / pooled percent (observed),12.998379254457051,12.998379254457053,1.3665987155984468e-16,True
+Polymer / poly(acrylamide/amid)s / mean sample percent,14.924945356106331,14.924945356106337,3.5705795840789696e-16,True
+Polymer / poly(acrylamide/amid)s / pooled percent (subsampling-weighted),14.622066804516825,,,
+Polymer / poly(acrylamide/amid)s / estimated particle count after subsampling correction,602.3397560721934,,,
+Polymer / poly(esters/ethers/diglycidylethers/terephthalates)s / pooled count,258.0,258.0,0.0,True
+Polymer / poly(esters/ethers/diglycidylethers/terephthalates)s / pooled percent (observed),8.363047001620744,8.363047001620746,2.124054592848749e-16,True
+Polymer / poly(esters/ethers/diglycidylethers/terephthalates)s / mean sample percent,7.784943003740928,7.784943003740928,0.0,True
+Polymer / poly(esters/ethers/diglycidylethers/terephthalates)s / pooled percent (subsampling-weighted),6.666349778272821,,,
+Polymer / poly(esters/ethers/diglycidylethers/terephthalates)s / estimated particle count after subsampling correction,274.6128541894223,,,
+Polymer / poly(ethylene) / pooled count,548.0,548.0,0.0,True
+Polymer / poly(ethylene) / pooled percent (observed),17.763371150729334,17.763371150729334,0.0,True
+Polymer / poly(ethylene) / mean sample percent,18.513726255741645,18.51372625574164,1.9189619797358199e-16,True
+Polymer / poly(ethylene) / pooled percent (subsampling-weighted),16.422962816234342,,,
+Polymer / poly(ethylene) / estimated particle count after subsampling correction,676.5256614514678,,,
+Polymer / poly(propylene) / pooled count,1167.0,1167.0,0.0,True
+Polymer / poly(propylene) / pooled percent (observed),37.82820097244732,37.82820097244733,1.8783413366066057e-16,True
+Polymer / poly(propylene) / mean sample percent,36.51179986136079,36.51179986136079,0.0,True
+Polymer / poly(propylene) / pooled percent (subsampling-weighted),37.53768505943036,,,
+Polymer / poly(propylene) / estimated particle count after subsampling correction,1546.323126852876,,,
+Polymer / poly(tetrafluoroethylene) / pooled count,12.0,12.0,0.0,True
+Polymer / poly(tetrafluoroethylene) / pooled percent (observed),0.3889789303079416,0.3889789303079417,1.4270991795702533e-16,True
+Polymer / poly(tetrafluoroethylene) / mean sample percent,1.4607531163491183,1.4607531163491183,0.0,True
+Polymer / poly(tetrafluoroethylene) / pooled percent (subsampling-weighted),0.7150364301904512,,,
+Polymer / poly(tetrafluoroethylene) / estimated particle count after subsampling correction,29.455129339896363,,,
+Polymer / polyacrylates (propenoates) / pooled count,5.0,5.0,0.0,True
+Polymer / polyacrylates (propenoates) / pooled percent (observed),0.1620745542949757,0.1620745542949757,0.0,True
+Polymer / polyacrylates (propenoates) / mean sample percent,1.1636113695610262,1.1636113695610264,1.9082368111339258e-16,True
+Polymer / polyacrylates (propenoates) / pooled percent (subsampling-weighted),0.7768143029371244,,,
+Polymer / polyacrylates (propenoates) / estimated particle count after subsampling correction,32.0,,,
+Polymer / polyhaloolefins (vinylhalides) / pooled count,18.0,18.0,0.0,True
+Polymer / polyhaloolefins (vinylhalides) / pooled percent (observed),0.5834683954619124,0.5834683954619124,0.0,True
+Polymer / polyhaloolefins (vinylhalides) / mean sample percent,1.1246667164779296,1.1246667164779298,1.9743147162778925e-16,True
+Polymer / polyhaloolefins (vinylhalides) / pooled percent (subsampling-weighted),0.4765456973787359,,,
+Polymer / polyhaloolefins (vinylhalides) / estimated particle count after subsampling correction,19.630769230769232,,,
+Polymer / polymethacrylates / pooled count,8.0,8.0,0.0,True
+Polymer / polymethacrylates / pooled percent (observed),0.2593192868719611,0.2593192868719611,0.0,True
+Polymer / polymethacrylates / mean sample percent,0.4212750192560898,0.4212750192560898,0.0,True
+Polymer / polymethacrylates / pooled percent (subsampling-weighted),0.20525204388796317,,,
+Polymer / polymethacrylates / estimated particle count after subsampling correction,8.455129339896363,,,
+Polymer / polysiloxanes / pooled count,9.0,9.0,0.0,True
+Polymer / polysiloxanes / pooled percent (observed),0.2917341977309562,0.2917341977309562,0.0,True
+Polymer / polysiloxanes / mean sample percent,0.4080664790579111,0.4080664790579111,0.0,True
+Polymer / polysiloxanes / pooled percent (subsampling-weighted),0.43695804540213246,,,
+Polymer / polysiloxanes / estimated particle count after subsampling correction,18.0,,,
+"Polymer / polystyrenes (polyphenylethylenes, -methylstyrene) / pooled count",610.0,610.0,0.0,True
+"Polymer / polystyrenes (polyphenylethylenes, -methylstyrene) / pooled percent (observed)",19.773095623987032,19.773095623987032,0.0,True
+"Polymer / polystyrenes (polyphenylethylenes, -methylstyrene) / mean sample percent",15.119076074951204,15.119076074951202,1.1749109737884454e-16,True
+"Polymer / polystyrenes (polyphenylethylenes, -methylstyrene) / pooled percent (subsampling-weighted)",20.447395934706595,,,
+"Polymer / polystyrenes (polyphenylethylenes, -methylstyrene) / estimated particle count after subsampling correction",842.3077013858376,,,
+Polymer / polyurethanes (isocyanates) / pooled count,20.0,20.0,0.0,True
+Polymer / polyurethanes (isocyanates) / pooled percent (observed),0.6482982171799028,0.6482982171799028,0.0,True
+Polymer / polyurethanes (isocyanates) / mean sample percent,1.905704691025065,1.905704691025065,0.0,True
+Polymer / polyurethanes (isocyanates) / pooled percent (subsampling-weighted),0.7351421871843575,,,
+Polymer / polyurethanes (isocyanates) / estimated particle count after subsampling correction,30.28336360563063,,,
+Polymer / polyvinylalcohols / pooled count,2.0,2.0,0.0,True
+Polymer / polyvinylalcohols / pooled percent (observed),0.06482982171799027,0.0648298217179902,1.0703243846776912e-15,True
+Polymer / polyvinylalcohols / mean sample percent,0.01056859015007398,0.0105685901500739,7.55041862365863e-15,True
+Polymer / polyvinylalcohols / pooled percent (subsampling-weighted),0.048550893933570274,,,
+Polymer / polyvinylalcohols / estimated particle count after subsampling correction,2.0,,,
+Polymer / polyvinylesters / pooled count,15.0,15.0,0.0,True
+Polymer / polyvinylesters / pooled percent (observed),0.48622366288492713,0.4862236628849271,1.1416793436562026e-16,True
+Polymer / polyvinylesters / mean sample percent,0.36240655894710716,0.3624065589471071,1.531736936343904e-16,True
+Polymer / polyvinylesters / pooled percent (subsampling-weighted),0.6068861741696284,,,
+Polymer / polyvinylesters / estimated particle count after subsampling correction,25.0,,,
+Polymer / polyvinylethers / pooled count,5.0,5.0,0.0,True
+Polymer / polyvinylethers / pooled percent (observed),0.1620745542949757,0.1620745542949757,0.0,True
+Polymer / polyvinylethers / mean sample percent,0.09643595687316156,0.0964359568731615,5.756271107909418e-16,True
+Polymer / polyvinylethers / pooled percent (subsampling-weighted),0.12137723483392568,,,
+Polymer / polyvinylethers / estimated particle count after subsampling correction,5.0,,,
+Buoyant polymers / surface / n,1641.0,1641.0,0.0,True
+Buoyant polymers / surface / k,894.0,894.0,0.0,True
+Buoyant polymers / surface / n_samples,29.0,29.0,0.0,True
+Buoyant polymers / surface / prop,0.5447897623400365,0.5447897623400365,0.0,True
+Buoyant polymers / surface / subsampling-weighted proportion,0.5335279279557484,,,
+Buoyant polymers / subsurface / n,1444.0,1444.0,0.0,True
+Buoyant polymers / subsurface / k,821.0,821.0,0.0,True
+Buoyant polymers / subsurface / n_samples,28.0,28.0,0.0,True
+Buoyant polymers / subsurface / prop,0.5685595567867036,0.5685595567867036,0.0,True
+Buoyant polymers / subsurface / subsampling-weighted proportion,0.5448021413624016,,,
+Filter waterfall / summary input,1479.0,,,
+Filter waterfall / summary river water,497.0,,,
+Filter waterfall / summary sample,497.0,,,
+Filter waterfall / summary plastic,375.0,,,
+Filter waterfall / summary after excluding Blank IDs,375.0,,,
+Filter waterfall / summary unique corrected sample IDs,57.0,57.0,0.0,True
+Filter waterfall / particle input,77335.0,,,
+Filter waterfall / particle plastic,23687.0,,,
+Filter waterfall / particle confident plastic,22893.0,,,
+Filter waterfall / particle confident plastic with good spectra,20732.0,,,
+Filter waterfall / particle linked to an eligible river sample,7202.0,7202.0,0.0,True
+Filter waterfall / particle in 115–480 µm window,3085.0,3085.0,0.0,True
+Filter waterfall / particle fragments in window,2253.0,2253.0,0.0,True
+Filter waterfall / particle fibers in window,832.0,,,
+Filter waterfall / particle fibers in 200–480 µm window,569.0,569.0,0.0,True

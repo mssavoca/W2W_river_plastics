@@ -1,0 +1,31 @@
+"block","step","n_rows","n_removed","rule","particle_total","expected_rows","matches_expected","id","season","length_class"
+"waterfall","all_raw",77335,0,"All raw particle records",77335,,,,,
+"waterfall","river_water",36355,40980,"sample_type == river water",36355,,,,,
+"waterfall","plastic",8918,27437,"material_class excludes mineral and organic matter",8918,,,,,
+"waterfall","sample_set",8903,15,"Normalized ID belongs to the 57 river water samples; excludes blank IDs",8903,,,,,
+"waterfall","confident",8406,497,"acc_analy_conf == confident",8406,,,,,
+"waterfall","spectra_qc",7202,1204,"max_cor_val > 0.66 and bad_spectra == FALSE",7202,,,,,
+"waterfall","length_window",3085,4117,"115 <= max_length_um < 480",3085,,,,,
+"waterfall","subsampling_corrected",3085,0,"Weight retained rows by the sample's summary extrap_count / count",4119.38862080789,,,,,
+"pre-typo-fix","legacy_plastic",8840,,"Membership using the original year in the particle IDs",,8840,TRUE,,,
+"pre-typo-fix","legacy_qc_pass",7148,,"Confident and correlation > 0.66",,7148,TRUE,,,
+"pre-typo-fix","legacy_confident_low_correlation",1195,,"Confident and correlation <= 0.66 (the draft's about 1,200)",,1195,TRUE,,,
+"pre-typo-fix","legacy_possible",497,,"Analyst rating possible",,497,TRUE,,,
+"pre-typo-fix","restored_plastic",63,,"Plastic rows restored by correcting the sample year",,63,TRUE,,,
+"pre-typo-fix","restored_qc_pass",54,,"QC-passed rows restored by correcting the sample year",,54,TRUE,,,
+"excluded river plastic IDs",,13,,"Outside the eligible river sample set",,,,"CRR20250313SS",,
+"excluded river plastic IDs",,2,,"Outside the eligible river sample set",,,,"SRR20250314SD",,
+"QC by season",,6545,,"Sum across length classes",,,,,"Season 1",
+"QC by season",,657,,"Sum across length classes",,,,,"Season 2",
+"QC by length",,3832,,"Sum across seasons",,,,,,"<115 um"
+"QC by length",,3085,,"Sum across seasons",,,,,,"[115,480) um"
+"QC by length",,21,,"Sum across seasons",,,,,,"[480,500] um"
+"QC by length",,264,,"Sum across seasons",,,,,,">500 um"
+"QC by length and season",,3478,,"QC-passed river particles",,,,,"Season 1","<115 um"
+"QC by length and season",,2796,,"QC-passed river particles",,,,,"Season 1","[115,480) um"
+"QC by length and season",,18,,"QC-passed river particles",,,,,"Season 1","[480,500] um"
+"QC by length and season",,253,,"QC-passed river particles",,,,,"Season 1",">500 um"
+"QC by length and season",,354,,"QC-passed river particles",,,,,"Season 2","<115 um"
+"QC by length and season",,289,,"QC-passed river particles",,,,,"Season 2","[115,480) um"
+"QC by length and season",,3,,"QC-passed river particles",,,,,"Season 2","[480,500] um"
+"QC by length and season",,11,,"QC-passed river particles",,,,,"Season 2",">500 um"

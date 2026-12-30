@@ -34,6 +34,25 @@ These override anything older in this file for the river manuscript. The risk re
 - **Blanks:** lab-fortified (LFB) samples are spike recoveries, not blanks. Blanks are not subtracted in the headline; the effect is a sensitivity analysis.
 - **Word files:** the "SC tracked" copies in `docs/` were built once by script at the PI's request, from the exports above. Further edits are made in Word.
 
+### Revision 1 (decision letter of 2026-12-29; awaiting PI confirmation)
+
+Where these differ from the list above, they apply to the R1 text. Current files: `docs/*_R1_v2_*.docx`. Plan and open items: `docs/Reviews/REVISION_PLAN.md`; changes made for the PI's comments: `docs/Reviews/REVISION_PLAN_SC_COMMENTS.md`.
+
+- **Code:** `R/flux_scenarios.R`, `R/psd_lattice.R`, `R/qaqc_revision.R`, `R/effect_sizes.R`, `R/blank_correction.R`, `R/psd_extrapolation.R` (about 1 minute each or less; run from the repository root). Exports: `data_output/manuscript/revision1/`. `tools/independent_check/` recomputes the main numbers in Python with separate code.
+- **1–5000 µm values are an illustration only,** given as a range. Never quote one as a result in the abstract, synopsis or conclusions.
+- **Slopes:** interval likelihood on the 25 µm measurement lattice, weighted by the subsampling factor. Rescaling uses slopes partially pooled among rivers.
+- **Flux** covers the first high-flow period of 2023–2024 in each river, defined from discharge alone (90th percentile of daily flow). Always give the size range, the constant-concentration assumption, the share of November–May discharge and "past the gauges" with it. Do not write "to the ocean" or "storm-driven".
+- **Flux intervals:** log-normal date means with a variance shared by the rivers. The percentile bootstrap covers only 59–63%.
+- **Detection limit:** the SWB-MP1-rev1 MDA (mean + 3 + 3.29 SD √(1 + 1/n)) from field blanks, not mean + 3 SD. `qaqc_lod.csv` holds the old limits and is not used. The MDA describes the data; it does not exclude samples.
+- **Blanks:** main results are uncorrected (the method does not permit blank correction). Give the field-blank-subtracted value beside the mean concentration and the flux.
+- **Extrapolation:** 50–5000 µm is the widest range to estimate; tests on other data support about 50 µm within roughly threefold.
+- **Not in the paper without Win Cowger's agreement:** the spectral match cut-off sensitivity (`qaqc_threshold.csv`) and the polyamide library check (`library_identity.csv`).
+- **Tracked changes and comments** in the Word files are authored "Scott Coffin".
+- **Not used for results:** the laboratory 50–500 µm summary (except the subsampling factor) and the 500–5000 µm counts.
+- **Null results** need an effect size, its interval and the smallest detectable difference. Do not write that rivers are "the same".
+- **Polymer class** "poly(acrylamide/amid)s" is written "polyamides"; the library spectra are nylon and related polymers.
+- **Word files:** `tools/revision_docx/` built the R1 files as new documents; the originals are unchanged. Do not rebuild over R1 files that people have edited.
+
 ## Manuscript provenance workflow (mandatory)
 
 1. Change the pipeline, then render it: `quarto render R/probabilistic_risk_characterization.qmd` (add `-P budget:quick` while iterating; publication numbers need the default production budget).
