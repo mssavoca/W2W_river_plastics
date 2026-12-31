@@ -430,24 +430,30 @@ censored_comparisons <- function(samples, limit, dates, n_perm) {
            "Surface/subsurface labels swapped within complete river-date pairs."))
 }
 
-run_censored_concentration <- function(out = "data_output/manuscript/revision2",
+run_censored_concentration <- function(out = river_output_path("revision2"),
                                        n_boot = CENSORED_BOOT, n_perm = CENSORED_PERM) {
+  river_check_output(out)
   set.seed(20040329L)
   inputs <- read_river_concentration_bases()
   samples <- inputs$main$samples
   blanks <- filter(inputs$blank_inventory, used, in_main_basis)
   field <- blanks$plastic_count_main[blanks$type == "field blank"]
   lab <- blanks$plastic_count_main[blanks$type == "lab blank"]
-  mda <- read.csv("data_output/manuscript/revision1/blank_mda.csv")
+  mda <- read.csv(river_output_path("revision1", "blank_mda.csv"))
   mda <- mda[mda$blank_type == "field blank" | (mda$blank_type == "lab blank" & mda$n_excluded == 0), ]
   mda <- mda[order(mda$blank_type, mda$n_excluded), ]
-  counts <- list(field, head(sort(field), -2L), lab)
-  stopifnot(identical(as.integer(mda$n_excluded), c(0L, 2L, 0L)),
+  n_highest <- sum(field == max(field))
+  counts <- list(field, field[field < max(field)], lab)
+  stopifnot(identical(as.integer(mda$n_excluded), c(0L, n_highest, 0L)),
             all(mda$n_blanks == lengths(counts)),
             isTRUE(all.equal(mda$mean_count, vapply(counts, mean, numeric(1)))),
             isTRUE(all.equal(mda$sd_count, vapply(counts, sd, numeric(1)))))
+  reduced_label <- switch(as.character(n_highest),
+                          "1" = "Field blank MDA excluding highest",
+                          "2" = "Field blank MDA excluding two highest",
+                          sprintf("Field blank MDA excluding %d tied highest", n_highest))
   limits <- setNames(mda$mda_count / SAMPLE_VOLUME_L,
-                    c("Field blank MDA", "Field blank MDA excluding two highest", "Laboratory blank MDA"))
+                    c("Field blank MDA", reduced_label, "Laboratory blank MDA"))
   dates <- censored_dates(samples)
   first <- vapply(dates, head, integer(1), n = 1L)
   boot <- censored_bootstrap(dates, samples$river[first], n_boot)
@@ -456,7 +462,7 @@ run_censored_concentration <- function(out = "data_output/manuscript/revision2",
     censored_scenario(samples, all_limits[[label]], label, dates, boot, common = label %in% names(limits))
   })
   # Blank counts used in MDA are observed counts in the main analysis window.
-  props <- readRDS("data_input/Part_dets_comb.rds") |>
+  props <- read_river_records() |>
     filter(sample_type %in% RIVER_BLANK_TYPES) |>
     summarise(n_records = n(), props = paste(sort(unique(sample_prop), na.last = TRUE), collapse = " | "),
               whole = all(!is.na(sample_prop) & sample_prop == 1), .by = sample_type)

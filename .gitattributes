@@ -1,0 +1,5 @@
+# Preserve the supplied bytes and the literal multiline client IDs.
+/data_input/lab_raw/full_particle_data_06182026.csv -text
+/data_input/lab_raw/*.xlsx -text
+/data_input/lab_raw/sample_id_corrections.csv -text
+/archive/W2W_MBNMS/* -text

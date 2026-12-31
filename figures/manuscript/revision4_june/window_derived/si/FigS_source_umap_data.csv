@@ -1,0 +1,926 @@
+panel,date_id,river,season,umap1,umap2,type
+A) Sampling dates,Carmel 2023-12-07,Carmel,Season 1,1.584743466642168,0.18061961068047339,NA
+A) Sampling dates,Carmel 2024-01-24,Carmel,Season 1,0.35537334945466803,-0.8063732253180618,NA
+A) Sampling dates,Carmel 2024-05-06,Carmel,Season 1,0.13615080383088873,-1.613622294531929,NA
+A) Sampling dates,Carmel 2025-03-18,Carmel,Season 2,1.478537526395586,-0.9636150466071243,NA
+A) Sampling dates,Pajaro 2023-12-18,Pajaro,Season 1,-0.631405625078413,0.40023650063408667,NA
+A) Sampling dates,Pajaro 2024-01-23,Pajaro,Season 1,0.2501268055703907,0.47542942894829565,NA
+A) Sampling dates,Pajaro 2024-02-08,Pajaro,Season 1,-1.2827818724844189,-0.7604814635382766,NA
+A) Sampling dates,Pajaro 2025-03-06,Pajaro,Season 2,-1.779345545503828,-0.07887898551093286,NA
+A) Sampling dates,Salinas 2023-12-07,Salinas,Season 1,1.1079945233133106,0.687879456414116,NA
+A) Sampling dates,Salinas 2024-02-05,Salinas,Season 1,-0.35977581474516107,-0.3329111205206985,NA
+A) Sampling dates,Salinas 2024-03-03,Salinas,Season 1,-0.1443250510427685,1.2060693634880906,NA
+A) Sampling dates,Salinas 2024-04-29,Salinas,Season 1,0.988054242399004,-1.448618517981636,NA
+A) Sampling dates,Salinas 2025-03-03,Salinas,Season 2,-0.6380286547872753,-1.1547523604498977,NA
+A) Sampling dates,Salinas 2025-04-03,Salinas,Season 2,0.691303696897295,1.697269333733452,NA
+A) Sampling dates,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.6540984776284962,-0.09632931815253443,NA
+A) Sampling dates,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-1.365719589922163,0.6599949730767136,NA
+A) Sampling dates,San Lorenzo 2024-03-30,San Lorenzo,Season 1,-2.181607875559065,0.44154013527764135,NA
+A) Sampling dates,San Lorenzo 2025-03-08,San Lorenzo,Season 2,1.1366071369912891,1.5065435303582078,NA
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-1.8456354437306342,0.945768371753599,Polystyrene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,0.29390738923998516,6.087386861972715,Polyethylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,6.130341261820513,0.8015008127020853,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,0.8514430226847712,4.933764711551572,Polyethylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,2.557663887934405,-1.422760739393328,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-0.3446691928341802,5.5314939176367774,Polyethylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-0.6951586304142888,-1.9103637183381064,Polyethylene fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,5.468528479532916,-4.060777887172793,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-0.5424037275746282,0.17077840917577913,Polystyrene fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-1.6124004421666083,1.2684950982855814,Polystyrene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-3.8172293005421576,-1.631674207217787,Polyamide fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,4.028608054117877,-1.6480200285387976,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-1.4305781422093329,1.3975587045477884,Polystyrene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-1.3881217537358221,0.6370074903296488,Polystyrene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-3.9711945352986273,-0.7119414056015951,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-0.46892574409989674,2.427160040073301,Other fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-6.854252129597944,-1.3708925837946875,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,0.16594852899165788,5.903966203861143,Polyethylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,1.1507137717768732,4.222489134006406,Polyethylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-2.870819598241132,-1.2397037590218527,Polyamide fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-6.219728261037153,0.0735223447608011,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-5.753042965932172,-0.15995202905664274,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,2.987595290140826,1.3232236062811868,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-1.5305941400959906,1.1234517251776712,Polystyrene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-0.05829940716771445,-2.284409388370608,Polyester fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,4.064037531809527,2.3579666768836036,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-5.260110169453901,-2.9059344375802025,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,4.304178923563677,-1.3584675336552603,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-2.1247411070301947,-0.7293327296448691,Polyamide fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-3.915296822591108,-1.8400899911595328,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-5.434635430379194,1.5913031255530374,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,1.5234580935999933,-3.0851061189843163,Polyester fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,1.4755009116694513,-2.9992062891198144,Polyester fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,0.07243491728754678,3.042165056400205,Polyethylene fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,0.22282219697685876,-2.8230842197609887,Other fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-2.5355940161183295,-0.9818500722123129,Polyamide fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,0.6345108451411311,-3.290247424907778,Polypropylene fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-0.9758638439610418,-2.389124378032778,Polyamide fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-3.603372603459638,-1.0994087601376517,Polyamide fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,3.500532835917193,-0.034233912296388835,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-3.8744280634358343,-2.3737469161225304,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-3.4785759745076117,-3.0231176460457787,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-4.635665207906049,1.5718674814032572,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-2.3964522180989203,2.6953799878882423,Other fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-0.8224457202389653,2.54719521158209,Other fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,1.5805238189265314,3.603314653568174,Other fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,0.016612664060312893,2.4255345022009864,Other fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-5.555477887196821,-0.47031484491357634,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,1.7270433606669489,-4.099720939464663,Polypropylene fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,1.7011443080470148,0.313950196437742,Polypropylene fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-3.0584993658497748,-2.6842772806359276,Polyamide fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-6.135225564046186,-3.3184978807641015,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,0.8480688633486811,-2.712422832317446,Polyester fiber
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-4.369869977040571,-3.807522043056582,Polyamide fragment
+B) Single particles,Carmel 2023-12-07,Carmel,Season 1,-2.497265368504804,-2.5742826307488427,Polyamide fiber
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,4.861005515055377,-3.1089604938698754,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,0.5462639631793086,4.208397165470029,Polyethylene fiber
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-0.6161482630207952,6.578651205234434,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-4.995333462758344,-3.5044916713906273,Polyamide fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,5.869053572611529,0.49457861536016634,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,0.7909640969798152,-0.0894354427529318,Polypropylene fiber
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-2.4749274549916205,3.1110322629736915,Other fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-4.80619981865434,-0.5755391562653525,Polyamide fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,0.29918482919188183,-0.25434969312677214,Polypropylene fiber
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,1.4293633403346124,4.322703615360166,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-1.7856602964833197,3.673990980319883,Other fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-0.28450289349107105,5.802925840549375,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-0.6836974320843633,0.726652160816099,Other fiber
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,1.2102745475337091,-2.921654805011843,Polyester fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-1.5762653646901068,1.1513893758582132,Polystyrene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,7.2101804914042535,-1.5230698505712492,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,3.8835112752482477,1.3259256040381449,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,6.388415068583209,0.4264532481955545,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,3.715563982920367,-1.681534662313555,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-0.5789814291432317,6.558305517368223,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,0.08821911384316125,6.411123529605772,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,2.7955949010417047,1.661114469699766,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,3.0709335507914606,2.287804857425596,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-5.803868084950727,-1.0288923824501974,Polyamide fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-0.08541676382569632,6.049544588260557,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,-6.348515301747602,0.3558702623175638,Polyamide fragment
+B) Single particles,San Lorenzo 2024-01-22,San Lorenzo,Season 1,1.0738516749903741,-3.4763601864052758,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.6102927027180608,6.3442146932410255,Polyethylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.2678299846217218,0.9698827420996683,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.270940571828168,-0.13280545122155973,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,7.281710356669146,-1.267254009313677,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.14138421435805,0.11503447645178011,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.36332623680086773,2.0420363103674903,Polystyrene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,7.328890532450396,-2.0797795499039635,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-2.4153614340260443,3.3677699720191017,Other fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.398724823994916,-1.1952949310017569,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-2.1704800425007758,-2.696989759273623,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.5402593908741887,0.3151058112906473,Polystyrene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.404283791585248,-1.358678206272219,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,5.865941256479937,0.9560709153937357,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.827657967610639,-1.9472009087277395,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,2.9489893617198053,-0.5412089670372946,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.25674664954690296,-2.5758861149025902,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,2.360537022547442,-1.0678669954014761,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.668909340901655,-1.4015554780436499,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.054048739568907406,2.8321697866248146,Polyethylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.434661120371539,2.5024063741492286,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,2.2971505822703424,-3.541691883869265,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.2295568285420355,-3.396672948665713,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,7.315166682200152,-2.2019128049088463,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.1542664470240656,0.19756604784002474,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.9934425057932916,-2.7232321346474633,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.46953895668534595,-2.6060095871163353,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,7.284191817240435,-1.2815089071465475,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.499095350308698,0.31355966680517366,Polystyrene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,2.884715765909869,0.04220868700018099,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-3.8441074190571722,-2.113385065860842,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.41568079571275074,-1.5198283786250097,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.139843672709185,-3.55119346029291,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.8808653650715765,-1.5605145128739817,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.8524534406230035,-1.3686846340371115,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.3792933521702704,-2.3497988427353844,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.111483842329699,-2.297549709148501,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,6.6270668210551325,-0.5827795112801535,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,2.307112187342364,1.9606926595496195,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.6710525455042902,1.5939958249854105,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.263765543894488,-3.4985751951409325,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.6318668423130926,1.337543502979185,Polystyrene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.663429647488874,1.6125433599280374,Polystyrene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.9116851987406793,-1.4902791599107725,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,5.432185381846148,-4.163662418193911,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.265904158549029,-0.2519434536171896,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.656736641927045,-3.1597651088906273,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.75724479575606,-3.2204738701058373,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.342360705332476,-3.4967343652916894,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.781026095347125,-1.9258949304295523,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.3117620648905817,0.3851317321585672,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,5.402064532236773,-1.5237729022575361,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.5416915418669764,-0.3730127657128317,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.6503253283068721,-0.9761866772843344,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.53732463736983,0.41364981286993197,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.682940155072492,2.9507277166174903,Other fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.8162995276883062,-0.7182597959710104,Other fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,5.025835246042925,-0.12137018091211149,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-2.420057564778608,3.1941058790015235,Other fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.351483911471087,0.5948472177313822,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.8097002210185114,-4.0057256067467675,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.827432841257769,-1.9248173678589804,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.2767533959910455,-3.5153165901375756,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.731386393503863,-1.354364707536791,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.5979776980444972,-3.0504250372124657,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-3.258667498631757,-2.8941105449868187,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.207157403035444,-3.618646606273745,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.7307751474812445,-0.39256010896692106,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.771499901814741,-2.7529790247155175,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,2.305410832361895,-3.6287209833336815,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.1289009747937139,-2.888059481449221,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.29700878242997486,-1.6078984992874605,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.3712830839589056,0.34711279027929476,Polystyrene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.123620003657061,-1.3009661579800589,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.214700430826861,-1.5559833555545477,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.9919291438624445,-0.7129699433518393,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.1640467347666803,1.14212347620001,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.7861077489420953,-3.9839503610802636,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.194075793223101,-0.48052774316797087,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,5.075687617258746,-1.209527745313738,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,5.3349854650065485,-0.4593920553399069,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-2.4402754602864203,-1.4149152929259283,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.065027504964155,-0.36391137487420866,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.6976850928828302,-0.8192286933136923,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.3424296083018366,0.687573209934141,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.143345803217608,-3.59306095487604,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.9411751927897516,-0.17122529394159147,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.73900535683183,-3.60356424695978,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.21538278480025,-1.660500786669348,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.394612997965533,-3.5514664495659813,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.005276471181196,-2.1756155932618126,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-3.3811087904408392,-0.8376535022927267,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.642199188666064,-3.271308287448977,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.7288096847102228,-4.052214130230044,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.7963658275172297,0.24130667798986605,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.7805379333064142,4.335242048435117,Polyethylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.492157250447553,-3.053490027256106,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.965434760050494,-3.4800879800988183,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.03906621019391379,4.637945905856992,Polyethylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.1940038500264105,-2.829400523967837,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.385231703715045,-0.5125800216866476,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.4260289372965875,0.46046306245794466,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.8471217455432002,-1.0478005850983603,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,7.313360899882037,-2.1434858883095727,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.9785743655726497,-1.2844451213551504,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,5.896924227671343,-0.9756156051827414,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.688932210011762,5.236183420352842,Polyethylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.349566668467242,-2.1054382765961632,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.3332248030140814,1.080125585727598,Polystyrene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,7.211616724924761,-2.169333919353579,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.97000768761186,1.7217183267401712,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.9706761540934625,-1.7922344053460104,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.335601061777789,2.5694744741248146,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.905558377309125,-2.677286490268801,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.4334487618968073,-1.0355787122918112,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.6057985125019965,-2.5155154312325463,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.4200057687327448,-1.1110512161923392,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.9956894816920344,-1.5748911196661932,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.854363709492963,-3.2052445257378563,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-3.307523280186933,-0.7155318105889303,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,2.2955214681193414,-0.49927745706567594,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.8824446497395452,-1.9571713054848654,Polyethylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,2.1119534673258844,-1.5222268956078036,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.2990259828135553,1.286954895191099,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.8060251178309503,-4.0005447710228905,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.718642502827924,1.1585164224432962,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,5.000866145090777,0.23097445123663118,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.367716103596967,-3.450309261150454,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.195076614423078,2.890816465549375,Other fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,7.0447961988017145,-0.9332899892998678,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.664046257929522,2.6446650182532325,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.589360981984418,-0.7435020650101645,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.9846788940861638,0.28985871427526644,Polystyrene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.2123483123347345,1.3314032708930033,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.16349342857452073,-2.8529360140038476,Other fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.6131891312167231,1.9667372857855814,Polystyrene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-3.4448492823079047,-0.7303240144921286,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.5965773163273749,3.4055736219214454,Other fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.010171204610151,-2.466250881023501,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-2.815286665959638,-1.2934859538746817,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-1.940772563023847,3.675561205081846,Other fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.12126871923951468,4.759589925937559,Polyethylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,7.236335963206011,-1.5491321607788844,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.167733937306684,1.4346535360144632,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.68745735268144,-2.275394126243685,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.366846770243365,-3.582131131954287,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.3965537844136175,-1.0186551058960898,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.18097743411513,-1.9076603198719961,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-6.52852705101518,-3.0181979978753075,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.793566018147748,0.6596095716284769,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-3.1041930017903265,-2.1434691990090355,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-5.8482325373127875,-2.8372250641060814,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,3.9494802655741754,-1.6716780359221441,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.832855910258013,-1.415938570566271,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.6469947995707575,0.18244327657690218,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-3.3360114393666205,-2.6689907158089623,Polyamide fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.081434697107989,1.503266111545469,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.929271012349409,-3.7191586340142235,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,1.1734161080882135,-1.6280642072034819,Polypropylene fiber
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.343808918996137,-2.3807011688424096,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.741035193400103,-0.4110381448937399,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.664875298543256,0.4858179246710794,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-4.146898537678998,-3.528500899143313,Polyamide fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,-0.2111894188359197,5.123861566715147,Polyethylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,4.874067992167193,0.6299431478308695,Polypropylene fragment
+B) Single particles,Pajaro 2024-01-23,Pajaro,Season 1,0.16330307369084993,1.6574299489783304,Polystyrene fiber
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,-0.9388621149495061,2.7313201581763282,Other fiber
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,0.9926318826243464,1.0051610624121683,Polypropylene fiber
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,4.540590018229205,-1.1376179600430472,Polypropylene fragment
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,-0.8522702751591619,2.686914220981504,Other fiber
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,-1.5266540346577582,0.18748797529211214,Polystyrene fiber
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,-0.06411160509137473,5.965575472049619,Polyethylene fragment
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,-6.30759838203935,0.31260611169805697,Polyamide fragment
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,1.0976636113688532,3.3829252874182716,Other fragment
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,-3.624283581776899,-3.3687112177086815,Polyamide fragment
+B) Single particles,Carmel 2024-01-24,Carmel,Season 1,-2.017106085820478,3.6588328038977638,Other fragment
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,0.5163207056090419,-3.156548961467837,Polypropylene fiber
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,-0.4042538104489263,-1.9712703669739706,Polyethylene fragment
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,5.847544878916461,-1.030687733955477,Polypropylene fragment
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,1.8597571553752008,-0.6198674286080343,Polypropylene fiber
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,1.4010202588603082,1.065533653430845,Polypropylene fiber
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,5.738840311960894,1.050901666812803,Polypropylene fragment
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,-5.9078100023701605,-1.4611312145663244,Polyamide fragment
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,6.250002592997271,-1.3313376004172308,Polypropylene fragment
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,4.385635107950884,2.2943015252875343,Polypropylene fragment
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,3.1878270806834283,1.2800758039282816,Polypropylene fragment
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,1.6711502971217218,-1.918429329462145,Polypropylene fiber
+B) Single particles,Salinas 2024-02-05,Salinas,Season 1,-1.1805891094639716,-0.21535740739831755,Polystyrene fiber
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,-0.5660285649731572,-2.5449049318505272,Polypropylene fiber
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,3.7619545163676325,0.11842371576299837,Polypropylene fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,2.3762354554698053,-3.6290328348351464,Polypropylene fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,-0.08200603704003653,6.464730039768125,Polyethylene fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,1.5503169002101007,4.155441061191465,Polyethylene fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,-3.521848469777387,-3.032694205112551,Polyamide fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,-0.6253377495243962,2.349836126499082,Other fiber
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,-3.9383929071858343,-2.7373475874138817,Polyamide fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,4.100087613062579,-3.3628204906655297,Polypropylene fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,3.226933688120562,0.013574734859372883,Polypropylene fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,1.1849372090861383,1.147442594699766,Polypropylene fiber
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,-0.2190818784668859,6.597510114841367,Polyethylene fragment
+B) Single particles,Pajaro 2024-02-08,Pajaro,Season 1,6.68236801047774,-1.0699136400891287,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,5.2184998693034235,1.7709963475989359,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-0.4067368803456243,6.390054002933408,Polyethylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,4.803353518442828,-2.1700014317704186,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,3.141017168955523,1.7354755555914896,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-6.051055699391645,-2.4475879514885888,Polyamide fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-0.8562368450596746,-1.9553892756176932,Polyethylene fiber
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,5.199623316721636,-3.0514186466408715,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-2.4061484632924017,2.6086661969946876,Other fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,3.608198613123614,1.506754175357725,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-1.8017791805699286,-1.9773684883786184,Polyamide fiber
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-1.6118786631062445,1.3505275403784769,Polystyrene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,1.8638864459559503,4.109936968021299,Polyethylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,1.071033507780749,0.22349609487524202,Polyester fiber
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,5.534082621531207,-0.5032379472924216,Polyester fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-1.5173397360279974,0.44761373155584505,Polystyrene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-0.6428878603413518,5.57632233255377,Polyethylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,0.49538612385245007,-2.787651404209231,Polypropylene fiber
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,5.130078047709185,-0.6328808510972006,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-4.1015146074727,-1.790711730189417,Polyamide fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,4.3022987546488825,-3.357448800869082,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,0.6578696074053828,3.125747934512998,Other fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,0.6052627267405574,-3.2778835142327294,Polypropylene fiber
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,2.0044933261439386,-0.8356678331566794,Polypropylene fiber
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,3.8795804681346002,-3.1929209078026757,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-4.364513665242475,-3.4650502050591454,Polyamide fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-1.4196958837941107,3.369853273563291,Other fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,4.034610718683917,2.2573735868262306,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,3.1496147813365045,-0.08244453317651579,Polypropylene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-0.6684643326237615,-1.9188866162968619,Polyethylene fiber
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-1.9310789404347357,2.975866094760801,Other fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-1.737476140065473,1.5399727975653665,Polystyrene fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,-1.1783448753788885,2.844692484073545,Other fragment
+B) Single particles,Salinas 2024-03-03,Salinas,Season 1,7.2914650144145075,-1.2367933238221152,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,-0.7420138416722234,5.932151094608213,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,-3.511176854176801,-1.0700054908467276,Polyamide fiber
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,3.807582348780352,1.3239171659277933,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,4.423686236338336,-1.5899900267196638,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,6.175078600840289,0.2217525398062723,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,1.0415746273562494,4.696349397830869,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,-0.705537467999738,6.254465833835508,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,-0.9865501223042424,-1.0656119430733664,Other fiber
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,-4.398274212880414,-1.6773733789397223,Polyamide fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,5.495031088785845,-0.5499008739663107,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,1.8210042419001642,4.332461134128477,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,-0.7647329268887456,5.967656389408018,Polyethylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,4.8113133611247125,2.1292021428870216,Polypropylene fragment
+B) Single particles,San Lorenzo 2024-03-30,San Lorenzo,Season 1,1.467995256380755,4.523626104526426,Polyethylene fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,-5.0802600679829535,-0.7503489101601584,Polyamide fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,-2.4021287260487494,3.0206740056799903,Other fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,5.167446822123248,-3.1548652494622216,Polypropylene fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,-1.9801748094990668,3.1133730565833106,Other fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,1.5588193835780206,3.5915854131506935,Other fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,-4.742744713826459,1.1824097787665384,Polyamide fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,0.17152748648973146,6.287493005924131,Polyethylene fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,-1.0229138431981024,0.2989678537177103,Polystyrene fiber
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,-3.216374426884931,-3.3005301798058495,Polyamide fiber
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,-1.8966329393818793,3.3238213216589942,Other fragment
+B) Single particles,Salinas 2024-04-29,Salinas,Season 1,0.3783800156876628,-0.8899190271569235,Polypropylene fiber
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,3.18890401740523,-0.4632299984169943,Polypropylene fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,1.8053332271143976,0.9117028867529886,Polypropylene fiber
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,5.938451022104937,-3.430168136425112,Polypropylene fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-6.8553479013874945,-2.154125019378756,Polyamide fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,0.5178654195830409,1.8970265542792337,Polystyrene fiber
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-6.325207978291791,-2.7911825025750145,Polyamide fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-1.4509516058400092,3.08188702219,Other fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-0.5223875341847356,-2.7458431566430077,Polypropylene fiber
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,6.852598399119097,-1.0501885259819967,Polypropylene fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-0.39883360247163135,5.5487997686194435,Polyethylene fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-5.831165581746381,-2.802256807155703,Polyamide fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-1.6348836718037543,3.717542425327207,Other fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,1.8082409801051202,-3.8509261453820214,Polypropylene fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-3.025679856343549,-0.40378044492730925,Polyamide fiber
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,0.07091039438696542,6.203490511112119,Polyethylene fragment
+B) Single particles,Carmel 2024-05-06,Carmel,Season 1,-0.050238832636159275,6.587314382724668,Polyethylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.01974689980002084,0.8975713407324808,Polystyrene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,3.9281773271128717,0.4636454736517923,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.25042516757698696,1.7319338475989359,Polystyrene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.31044337133912403,1.357668892078306,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.4988314209416327,1.1718511735724466,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.4569753704502997,1.7186458265112894,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.005001805917936947,1.8329560910986917,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.873584240870196,2.3840491926001564,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,3.367865771250445,-1.2450536335183127,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,5.237034052805621,-2.970708235569094,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,6.7671696843669,-0.9129390562249167,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.9884681997731146,3.4605362569617286,Other fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,1.8448538484141412,3.306252256565,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.4384347496464667,3.116434827976133,Other fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,7.229871005015093,-2.0638146842194542,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,6.393870085673052,-0.08406756765374968,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,3.86293384452315,0.06993843667974642,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,5.5808069409892145,1.3570730840491312,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-4.482832222981733,-2.406093283958529,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,6.666459292368609,-0.4978248918724997,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-2.4680581388905463,-1.0282471621705038,Polyamide fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-4.437552243275922,1.0981471692847269,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,1.1991629304453912,1.1169872438239115,Polypropylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,4.467281073527056,0.599978462390806,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.8813209829762395,0.4363216316031473,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-4.503254204793256,1.3878700887488382,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.3328106554314677,1.6239152108954447,Polystyrene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.18479497377725282,-1.0140207255555136,Polypropylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.053772285385411595,4.2988140737341896,Polyethylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.9078117312953059,3.2534883176611915,Other fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-5.1522839365437445,-3.218027218647097,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-4.492718487782758,0.4509651815222757,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-6.122692376179975,-3.3665697420311913,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-5.560181408925336,0.4390684520529764,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-5.2558653650715765,0.01591934316625765,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.6561365423634467,1.6619589483069437,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.8130241932437007,-1.2036782348824484,Polypropylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.5107782183125432,5.425632253818418,Polyethylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.4990026650860723,0.3111092006491678,Polystyrene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.2364135084584174,0.39038313978185823,Polystyrene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-3.580841570897382,-3.2681494796944603,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-5.646479874654096,0.7946391259955423,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,5.372769087748248,-0.8547086561394674,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.5886705217793401,5.420367494754697,Polyethylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,3.1761326493784967,-0.7222376907540304,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,2.0536499919459406,1.1783869420813577,Polypropylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,2.071979850725848,1.7106251870917337,Polypropylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,4.132119387583453,-1.0161325777245505,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,5.616729945139605,-0.14095292932519743,Polyester fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.8512612877324041,-2.427045031852816,Polyethylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.07487921397237143,5.916447893314268,Polyethylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.6835676727726874,2.9754264509009376,Other fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-2.1702239809468207,-2.2924313390923485,Polyamide fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.11502481977490744,4.498061433963682,Polyethylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.6571041641667303,3.067893282108213,Other fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-4.513347416920942,1.3994412576483743,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,7.31690284629317,-1.5387082429898722,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-4.789877205891889,0.8071522867011087,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.6670695839360175,0.8721101438330667,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,2.8039345445200983,1.5451214467810648,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,4.318430632548052,-2.1832031453324303,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.708169430299085,2.3962798272894874,Other fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.4726330337956366,1.897572055988218,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-0.792943805260938,-0.025785549945924968,Polystyrene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,2.4500512780711237,-3.6417877519799218,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,1.7937628926798883,-1.5040511781645758,Polypropylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,1.6062943639323297,-1.3528379941655142,Polypropylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,3.3027403058573785,-0.8434039796067221,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,5.474471301035601,-4.263125642604922,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,2.8981985749766412,1.6461403524207132,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,5.098309725718218,-2.5849118078423485,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-5.624839573903364,-1.2351547921372397,Polyamide fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.356223255200666,1.2886607801245706,Polystyrene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-1.2758286295369086,0.23693873041143587,Polystyrene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,2.19022557158919,-3.5221174801064477,Polypropylene fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.9849661888644282,-1.512213888980244,Polypropylene fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,-2.3589258490040717,-1.1967272008133871,Polyamide fiber
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,0.8801620306536738,3.2990091001318946,Other fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,1.6235589685008112,-2.332265659637545,Polyester fragment
+B) Single particles,Salinas 2023-12-07,Salinas,Season 1,1.2802236976191583,-0.2892222250176413,Polyester fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.7296527920201238,5.977229849033262,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-6.057466298146528,-1.390104397602175,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,1.4977094831034723,4.1820371305274024,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,4.99639388938399,-0.10285101778039762,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,5.521044939951617,1.4942417299078958,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-6.055341988606733,-0.8159489477349264,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-4.9103172121479925,-3.706264957256411,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.8466514049008306,5.7688081418799415,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,2.228546589808184,1.8442163621710794,Polypropylene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-6.915173798604291,-2.468690618343447,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,5.540799826578814,-0.26239906198510954,Polyester fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-1.8529080448582587,-1.3881017858458502,Polyamide fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-3.6697805223896918,-0.8657539928627951,Polyamide fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-1.8571559486821112,-1.0359421218110068,Polyamide fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,4.158538550333697,1.1403920804785745,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-6.247991353078168,-2.7832437599373803,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.49420925955323536,6.51239182107916,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.7354411182835515,6.334365144901182,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.8964288530781682,-1.3552600587082846,Polyethylene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,2.4124488534495416,1.9935553228186624,Polypropylene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.6355384884312566,-1.7240867907477362,Polyethylene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.5266597567036565,6.576389089755918,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-4.967599183125776,-0.5357888782692892,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,4.100489109949786,-3.462358936138247,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,2.2180704774424616,-0.8069414342118246,Polypropylene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.38129904846696216,5.742739454440977,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-5.493700295491498,0.21520389669408968,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,0.39259132762404125,3.81510235422125,Polyethylene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.024300977392476414,5.0524056112097755,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-1.489246159596723,1.7752092038916605,Polystyrene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.7439498601391729,5.262947336368467,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,1.6053985061213556,0.8527691518591898,Polypropylene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,2.5873255433604303,2.1202345048712745,Polypropylene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-3.98787239174394,-0.1381034696770651,Polyamide fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,4.033280819849688,2.723756090335752,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-1.1400138435795721,0.4679482137488382,Polystyrene fiber
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,6.4388792218730035,0.22454764001836947,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,4.0183186234995905,1.731450573139097,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-4.8664634523823675,0.8010015641974466,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-5.346420079274457,-0.4849897468758566,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-4.219712048573774,-3.7272929990960106,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-4.689034730000776,1.4874754106329935,Polyamide fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,6.796839922861773,-1.1165354097558005,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,1.6849040689036432,4.325735346012022,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.42842933516053516,6.658742681674863,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,0.13125133382586726,5.635913149051572,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,6.284404486612994,0.4975671922492044,Polypropylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,1.2211920918986383,4.557249799899961,Polyethylene fragment
+B) Single particles,Pajaro 2023-12-18,Pajaro,Season 1,-0.08145233969239554,4.250175253085996,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.4443885983988825,-1.0204723919106466,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.6277240516707484,2.167854324512388,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.5706445874735895,0.15716673486700228,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.8081516923472467,1.446947113208677,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.4657335879370753,-3.0338485086632714,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.3413799999192174,-2.6085828388405785,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.7451020779177729,-0.6322943413926108,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.2270211877390924,0.43468906038274935,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.6238126458689752,-1.4555658916307432,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.7308783231213506,-1.9154577100945456,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.1471760569050726,-0.12620352155694792,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.387469023661334,-1.097836091585253,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.97549691776780445,-0.18622206098565885,Polystyrene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.5908640327021661,-1.2827021027279837,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.5230017004445013,-1.3257472211791022,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.863421231313032,0.07398857229223421,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.0568995179698053,0.9849639093207376,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.651247292561811,-0.9078803504181845,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.557983428044599,0.4390970622824686,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.913054913477618,2.7213933622168556,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.2733372302815501,-2.176329060859774,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.4058869181111273,2.9008720075415626,Other fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.9747591914698664,5.045925871066953,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.218095988230425,2.443027511768247,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.0610503258273187,0.9074418699072855,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.014066248936933,0.12899984472265413,Polystyrene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.8416284026667658,-3.4735553110314354,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.413424283070844,0.13825966470709017,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.524144143061358,2.1335382615851417,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.5271416010424678,-3.106853827304934,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.762903422312457,0.4671406900214212,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.625280171437543,-0.07850776559839079,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.427731245951373,1.4695823346900003,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.09865644554643,1.1567995702551859,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.880805224375445,-1.50355558416972,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.95256736855058,-0.5482175195885641,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.129924088521284,1.7153709089087503,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.829406470255572,0.7497222577857034,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.7950019540354791,-4.026797756023501,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.461909979777056,-4.210484250850771,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.29060348848847706,2.3127606069373146,Other fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.730027466817182,-2.3766221249772057,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.1355791387989935,3.5070936834143653,Other fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.6274084748789851,-0.141460164852236,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.942929059071821,-3.146576031513308,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.0907631216481146,0.1558786784934061,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.966466694875043,-2.734011038608645,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.860201149983686,-0.3703156555367453,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.076935082478803,-1.7352444971276266,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.178341656728071,-2.5145746315194115,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.450019627614301,-3.397408231563662,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.2722575960591254,-0.5931225860787375,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.892563790278155,1.409978643588926,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.0361292066142145,1.263385788135435,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.5718649921849188,0.8249111329840677,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.353311329884809,-3.679343208141421,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.6996963320210394,-1.1228073383046133,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.0190868673756537,0.32021106832494906,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.329893320994097,-4.240710004634951,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.0238659085795465,0.3914464866446512,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.019053250356,-2.9547395551873192,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.924329072041791,0.813549772434141,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.789548665089887,-1.5489619667006476,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.555063933329302,-1.2866183961106283,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.373327046437543,-1.58695794216523,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.87572696785478,0.7808668767737406,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.51861026863603,-0.055936559505556316,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.096512585683149,-3.358927115268801,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.07131424938293138,-2.524037584133242,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.821602135701459,0.8769464647101419,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.2081806955769476,-3.160148128337954,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.6316495237782416,0.2952311193274515,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.387115746541303,-2.3877730215264306,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.281938046412188,1.212588564090635,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.5971445737317022,0.41128279321661165,Polystyrene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.9719693956807074,-1.3299748296214087,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.5107215939000066,-2.6601605261040673,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.29210150261374157,-3.060524686641787,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.596489638285357,-1.1175083065701468,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.468862801595014,-2.6132563198281273,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.0714869203135553,-3.4843367183876977,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.9814700784251276,2.393095508747007,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.903043002085406,2.1243961011694923,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.8223021330401484,-0.008234604663942546,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.152425557179731,-2.605060681171511,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.3968420324757513,-1.5949882524384005,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.3133604822590765,1.7371771489905374,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.791796475453657,-0.3324868524743063,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.224569588704389,-2.6924903238488183,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.7885210810139593,-0.8224726761055929,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,7.201247900919634,-2.1869276011658654,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.811832696004194,-0.8541853869629843,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.244842320485395,-3.743383153743838,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.802931994394976,1.2235946809577005,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.10566279311629,2.6273801481055274,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.5157461462452826,-3.3755105579567894,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.668904095692914,-3.6122863138390526,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.124361783070844,-2.0414936090184197,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.865379601521772,-1.2772116208744986,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.0773347912266669,-0.9191692913247091,Other fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.1585489215418878,1.1160068666266458,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.049668759302813,0.14291419141760042,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.863004416422564,-0.9225926840973837,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.973904877705854,1.3776550447272318,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.74258586783858,0.07088793867101839,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.370701104207319,0.40864814870824984,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.272670477823931,0.01666559331884554,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.06948867420701346,5.261104360752012,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.6298277082011285,-0.30424903280267546,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.286041706995684,1.7366814767645853,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.590961247487348,-0.5723078096581442,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.267023295359332,2.5276892339514747,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.8622716961338934,-2.013612105913256,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.0353534521624628,-3.4397121513558373,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.522679060892779,-0.11259649641046354,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.937689990000445,2.5851295148657814,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.373348936633784,6.136513010196592,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.386582583384234,-1.5972912306262,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.0746050177052435,-1.6923022860957129,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.978562146230024,-2.3699716771317467,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.4154851140544,-1.6349845895839674,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.571938961939532,-1.0029283011628134,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.479716986612994,-1.792216389842127,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.99714162926225,-0.7486544097138388,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.97002342323808,-0.04686711675653288,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.702984362645429,-0.35382293111810514,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,7.2156383695170465,-0.9859910453034384,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.174086779551226,1.4245855962561624,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.741502076192182,-2.0322968209458336,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.843339711232465,-1.0857384050560934,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.7312997279599126,-1.9095288360787375,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.407539158864301,1.341302171878721,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.4442474546000543,-3.5842337454033837,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.142626553578657,0.47990204446783236,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.183417111439985,-1.3319438392592413,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.0543609561488214,-1.5394934801680786,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.977100163502973,0.3965346967505472,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.4140588941142145,0.3969006692694681,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.331033497853559,-3.2659944141579613,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.2875699700877252,-3.592330678768252,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.22721996922941842,-0.5866930330468161,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.814132839246076,0.972271696262266,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.88432481865434,-0.9012781823349936,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.216017455057818,0.5390024339484232,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.12848457713576,-1.5213660518003447,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.3187434969380316,3.2563493406104103,Other fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.665557354883868,1.8506064569281595,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.4271114168599066,3.396307245426084,Other fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.115293293996137,-0.7132732713891012,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.889912337259966,-3.479462846584414,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.089545517964643,1.6820244943427103,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.5241992177531305,-0.5383612955285055,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.1186439694926325,-3.0740754450036034,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.8850857915446345,4.169211641483213,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.231104582743365,0.5968597089575784,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.2663967905476508,-0.9666526163292868,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.007191449208539,1.7505672132300394,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.696030884785932,-3.676587566204165,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.868959218068403,-2.8266999567223534,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.651503771738726,0.7982671415137308,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.6380510626271185,0.19262732618322542,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.256099253697675,-2.8343254173470482,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.832901686625201,0.18557955377569368,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.050750687913614895,3.237287298374082,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.374479323430341,-2.199822827644442,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.7722280321553168,0.3254890596198099,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.7924306692645137,-3.370275243587588,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.6353283228442256,1.9899468576239603,Polystyrene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.627377718882281,-1.2692487085534079,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.808522969289106,0.5980646764563577,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.1923449935481134,1.7717228090094583,Polyester fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.2935384509995397,6.47387863748541,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.752514153523725,-2.7418594206047997,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.908623486562055,0.9363913690375345,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.7513488235041682,-0.6001362646294577,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.296661108927447,-0.221513613529299,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.465100497202593,-1.5717210857493622,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.710566788716596,-3.5238463724328026,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.9042136373087946,-3.9238216722680077,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.157344132466596,-3.3031687582207665,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.42477184553595226,-1.2019919300747854,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.1485624017283502,1.4877126371191995,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.853978186650556,0.1947912132071512,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.05768734197167716,6.5677325879858985,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.4038707913920465,-4.167192920513247,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.9105081854298528,-0.9778438652230246,Other fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.5117985906169,1.4781577741431253,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.494660168690961,-2.9298796499443993,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.992064744038862,0.1381433164404886,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.849485606150347,-1.3306690598202688,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.1980538072154108,1.8412249242590921,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.623275071187299,-0.6383665645791037,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.5356608329251226,-2.7334140384865746,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.6610305009320195,5.425402418308164,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.8527134952977117,0.21853961103429964,Polystyrene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.153571635289472,-2.386186822719668,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.162508458094317,4.78934027307501,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.40874698738603,-3.826611980266665,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.447000533147138,-3.4454951132012352,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.994010716481489,-2.8073085392189965,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,7.294997424082476,-2.111638172931765,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.1072535218760553,1.137433067493345,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.3508569898173395,2.007125631503965,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.6565651597544733,2.6500213300513282,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.75388261695357,-3.125470384426211,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.3477730454966608,2.2911894475745216,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.5879788694813666,-2.973093136615847,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.271609038309771,-2.830780967540835,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.207928925557416,0.3051744853781717,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.899635582967084,1.4185893689917581,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.14851316790131888,5.138360754184629,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.3287300767466608,-1.142431422538851,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.711707383199018,0.23233892076482943,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.8724396524861273,0.8726101075934427,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.46627169867010754,5.828962103061582,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.220052033467573,-3.5932237947655663,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.262938767476362,1.0380826150702493,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.0161133708521906,1.1638384019660013,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.0622315110728326,-1.2248656893444998,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.5318403540089545,-1.1836224342061026,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.77751854042558,-0.13676379568109343,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.3334315119221625,-1.042587443657015,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.742281168894488,-1.2178085888100607,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.8593585787251409,-0.33037351018915007,Polystyrene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.353959769205767,-0.7943618739319784,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.2585791351363246,4.012134329013731,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.09637308140249887,3.7511389409827247,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,7.239814490275103,-1.2244189227295859,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.3707480879590098,-3.1350043857766137,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.820189923243243,-3.1758699262810692,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.8102774323985162,-1.6394357228947622,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.8125412760212835,1.680256143741514,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.3778416814372125,-4.181175454921816,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.12264477062003651,3.900818601779844,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.46433213333634693,-2.7460791910363183,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.574923068089765,-0.6927726710511191,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.8278010187581,-1.172017409868334,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.42603978495148975,5.754012838535215,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.858561724619586,1.146297231845762,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.718284398122114,-2.6525908554268822,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.5442938508555475,1.1117999707983988,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.4866409005686823,-2.87060640699396,Polyester fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.5588796434834418,0.9419932519721048,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.22569672782869973,5.188980356387998,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.592489033742231,-0.5367424333764059,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.398771077199262,-2.3105471575928673,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.8253913221791204,-2.0673196161461815,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.2422088680699286,-0.0391034925652487,Polystyrene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.280092030568403,1.136791959934141,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.4772281942799506,-2.057504996128176,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,6.055770129160601,-0.48028849012384245,Polyester fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.914090901418012,-1.9356656218243582,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.15031265114398637,6.330832258396055,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.680678576426226,2.710363641910459,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.078127592997271,-0.6217621410561545,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.689993649525922,1.1727664624976175,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.5479471979573187,0.3983248626517313,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.9000718889668401,2.720227495365049,Other fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.038668126063067,1.7945521032141702,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.8245272340342584,-3.0850291097832665,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,7.210665434794146,-1.5881799901200278,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.290322989420611,-1.5937928403092367,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.0376293955281195,0.8777976190375345,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.148185521168989,-0.5099944914055807,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.4102185068562445,-2.485855921573733,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.019659787221235,1.4360988294409769,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.980639725728315,-1.138844266004656,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.591951399846357,-0.417938813037966,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.6474874315693792,-1.8674566293431265,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.269548624949175,-1.6484835291577322,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.4391768274739203,-3.158413156337832,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.2352699937388483,4.460873380832578,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.6955787839457576,2.2753322278784767,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.090149193806928,-1.01307295209894,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.431373089747149,-3.2421295488549218,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.090343266530317,1.7128775274085062,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.039990693135541,-2.140055641002749,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.7186100186869684,0.7866218244360941,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.6282434759571967,-1.0189733946991903,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.317306786580366,0.10237516515722445,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.87260934730025,-3.441292747325991,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.629412859873492,-0.3898163879586203,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.569476336435992,-0.5094662750435812,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.956706732706744,-0.6819468582344992,Polyester fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.0491349993184027,-2.6507398927880272,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.598518162770551,-1.3518795961810095,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.919755667643267,-0.2651512468529684,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.21186730246095023,-2.846551045246218,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.244855195088666,1.6549625551032083,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.964261799855512,-0.4996406877709372,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.843923777537066,-1.0811972761822684,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.533311158223432,-0.5792229617310507,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.8336737451985297,0.15181781404485872,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.9133048353627142,0.2707531606482523,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.8512181939646783,1.256406799487974,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.7657571134999213,0.18205966108312777,Polyamide fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.24585929493455252,5.056059614353086,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.522196859316546,-1.7266110623551352,Polyester fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.319644779162127,-0.8587091410828573,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.210734635396284,-0.6213453257752402,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.9360217752024713,-1.904932870931719,Polyester fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.046335011525434,0.6997914468573587,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.489849120183271,-2.796462758846377,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.6076126994654718,-0.08547900564203093,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.4761109056040826,-0.46276126749048063,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.7090739907786433,5.165151849918272,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.336167544321734,-1.1633753622246725,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.366438656850141,-2.411291107006167,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-4.3637755213215765,1.2602915918158548,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,4.59706470389815,-0.07360146886834928,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.7184885440304692,-2.080755754776095,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-3.681241780324262,-2.4645133460236535,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.132236689524371,1.3383007203864115,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.5218236150309625,1.5384586011694925,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.2937541900113042,5.01466347330084,Polyethylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.691993504567426,-0.334581240482424,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.795448988871295,1.1946289693640726,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.6598609981968817,1.2045753156470316,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.042972832722944,0.69479419343939,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.04359641690703073,2.8374302541541114,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-5.470796853108686,-3.005398854084109,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-6.319766312642377,-9.082204828092522e-5,Polyamide fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,5.896075457529742,1.1103530084418314,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.3616793157622401,1.8500118409918802,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.5161466302439752,-1.4944564769340498,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.5659405889079157,-2.122243210144137,Polyester fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.2827060518696722,-0.010004266567323894,Polystyrene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,1.3253525199458185,1.948102012805845,Polyester fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.2951661942437108,2.2694540178107276,Other fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.005322649879735325,4.322487131290342,Polyethylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.510774284796435,-3.1804982269478783,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-1.5762256679966864,0.3121582423972147,Polystyrene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,2.759092062906939,1.0165159856604593,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-0.0321454850867208,-2.4448008979035363,Polypropylene fiber
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.4450719652607855,2.9047782575415626,Other fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,3.812689990000445,1.997352615528013,Polypropylene fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,-2.417346745534223,2.9658386861609474,Other fragment
+B) Single particles,San Lorenzo 2023-12-20,San Lorenzo,Season 1,0.6368811430499141,-2.8738761985970482,Polypropylene fiber
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-2.3390164671376166,3.4664781247900978,Other fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,1.1901585759684625,4.2403938924597755,Polyethylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-2.343597918553632,2.540155187778379,Other fiber
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,5.370512217478472,-4.257343515224551,Polypropylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,0.7959552111193721,-0.5631700003815634,Polypropylene fiber
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,4.894854754404742,-3.1220893705559716,Polypropylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-4.990497857137006,-3.4166534984780297,Polyamide fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-5.292879849477094,-3.361316546268557,Polyamide fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,0.5366168620154445,2.069472805194761,Polystyrene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-0.8561582861378606,5.979025140933897,Polyethylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-2.9793405828907904,-2.350085302658175,Polyamide fiber
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,1.20975682158919,-1.4141362304163916,Polypropylene fiber
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,5.1540105046794,1.5738566076087015,Polypropylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,5.1669346990153375,0.13307310693731478,Polypropylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,6.192322462992388,-1.305125012464617,Polypropylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,6.367020338968951,-0.08293138391504118,Polypropylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-5.199780732198041,-2.7793485964013085,Polyamide fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,3.4545621575877252,2.3512013112830177,Polypropylene fragment
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,0.5577313901946132,-0.5147951687050802,Polypropylene fiber
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-3.2578344641163763,0.3645919715689676,Polyamide fiber
+B) Single particles,Salinas 2025-03-03,Salinas,Season 2,-6.866868287129682,-1.7578649068547232,Polyamide fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,0.7269571723506038,-0.26012478715905973,Polypropylene fiber
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,0.0357096271678988,6.0143783246802345,Polyethylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,0.8403227629229609,4.3314912473486915,Polyethylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,1.3532195987269464,2.8174770032691017,Polystyrene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,0.9655533732935969,4.8156173383521095,Polyethylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,3.677649945215899,0.29289664381017855,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,5.283857077555377,0.29216183774938753,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,4.866569727854449,-0.1351960743142111,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,5.74596664329024,-1.2352377320004446,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,2.6615540685221735,1.9741060888098734,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,5.848813742594439,-3.5780644262505517,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,5.299144000010211,-1.2042228127194388,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,5.671139449076373,1.2628646051215189,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,-0.2448876498177465,-2.666086539096926,Polypropylene fiber
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,7.039714545206744,-0.8774598682595236,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,4.572888583140093,0.4881618177222269,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,5.371317595438677,-4.120875104732607,Polypropylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,1.7171050014063898,4.144638792209531,Polyethylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,1.6741225423380914,4.186518922977354,Polyethylene fragment
+B) Single particles,Pajaro 2025-03-06,Pajaro,Season 2,2.306596011118609,-3.566966279811953,Polypropylene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,-2.2863705454304633,3.42880560510626,Other fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,1.876894206003863,-1.2511279428673727,Polypropylene fiber
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,6.636863440470416,-0.3422900284005148,Polypropylene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,3.899956435160357,1.654459491901304,Polypropylene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,-0.8997272549107488,1.4577438985632913,Polystyrene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,-1.5867855844929633,0.3776992713736551,Polystyrene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,1.6148450078532282,0.7084393655585306,Polypropylene fiber
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,2.1861376466319147,-1.890813216037844,Polypropylene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,-0.5592515168621953,-2.673593863315676,Polypropylene fiber
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,1.8083316983744684,-1.4517373660875303,Polypropylene fiber
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,0.028460040883738186,1.1708557760046976,Polystyrene fiber
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,-1.6575688419773993,1.053908840351011,Polystyrene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,-0.8410479126408513,-1.3576869810296042,Polystyrene fiber
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,1.7671246232554498,-0.275251611538027,Polypropylene fiber
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,7.334439486460406,-2.1359905446244225,Polypropylene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,-1.5054512319996771,0.42609323614111116,Polystyrene fragment
+B) Single particles,San Lorenzo 2025-03-08,San Lorenzo,Season 2,-2.665121346516889,0.13935793989172152,Polyamide fiber
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,-1.1950964031651434,-0.0887243593407614,Polystyrene fiber
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,0.1976196693346087,6.466416135959531,Polyethylene fragment
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,-6.764181405110639,-2.2745058382225976,Polyamide fragment
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,0.80397126098128,5.2569391881751075,Polyethylene fragment
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,-0.7072430549099858,-0.08401940710077116,Polystyrene fiber
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,0.07069048677535691,4.383535162143613,Polyethylene fiber
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,-2.2763517198994574,2.990282789401914,Other fragment
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,-3.3208577928975043,-3.4496760214043602,Polyamide fragment
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,0.9408594669863765,0.14654351823797396,Polypropylene fiber
+B) Single particles,Carmel 2025-03-18,Carmel,Season 2,-3.362412243886274,-2.0941653097344384,Polyamide fiber
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,5.860170096354205,-1.378424852557276,Polypropylene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,0.9399805964991633,3.249961630039121,Other fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-0.4082427916958745,5.427660719089414,Polyethylene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-1.3771629629567084,1.5942304288672464,Polystyrene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-1.1857623157933173,1.367488399677183,Polystyrene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-1.8069935141041693,1.3124194299506204,Polystyrene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-1.5441519318058905,1.8436503564642923,Polystyrene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,5.901271552042681,-3.5218094433022484,Polypropylene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,0.5683449806735102,1.982586637668516,Polystyrene fiber
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,0.30674412866087597,-0.47780762559900114,Polypropylene fiber
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,0.7387761177584712,-0.28314445859918425,Polypropylene fiber
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-0.8619677720501836,-2.482794567413424,Polyethylene fiber
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-0.49345597605256397,-2.0250449324322686,Polyethylene fiber
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-1.1402315197422919,0.5393185769843118,Polystyrene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,5.346000880198199,1.6480641519354837,Polypropylene fragment
+B) Single particles,Salinas 2025-04-03,Salinas,Season 2,-0.9129398165181096,-1.5076859141064627,Polyester fiber

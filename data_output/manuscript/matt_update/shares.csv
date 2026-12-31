@@ -1,0 +1,156 @@
+input,spectral_rule,material_class,records,scaled_particles,percent
+old,pipeline_QC,poly(propylene),1167,1546.323126852876,37.53768505943035
+old,pipeline_QC,"polystyrenes (polyphenylethylenes, -methylstyrene)",610,842.3077013858376,20.44739593470659
+old,pipeline_QC,poly(ethylene),548,676.5256614514678,16.422962816234346
+old,pipeline_QC,poly(acrylamide/amid)s,401,602.3397560721934,14.622066804516827
+old,pipeline_QC,poly(esters/ethers/diglycidylethers/terephthalates)s,258,274.6128541894223,6.666349778272822
+old,pipeline_QC,polyacrylates (propenoates),5,32,0.7768143029371244
+old,pipeline_QC,polyurethanes (isocyanates),20,30.28336360563063,0.7351421871843575
+old,pipeline_QC,poly(tetrafluoroethylene),12,29.455129339896363,0.715036430190451
+old,pipeline_QC,polyvinylesters,15,25,0.6068861741696284
+old,pipeline_QC,polyhaloolefins (vinylhalides),18,19.630769230769232,0.476545697378736
+old,pipeline_QC,polysiloxanes,9,18,0.43695804540213246
+old,pipeline_QC,polymethacrylates,8,8.455129339896363,0.20525204388796317
+old,pipeline_QC,polyvinylethers,5,5,0.12137723483392569
+old,pipeline_QC,cellulose derivatives (ether cellulose),4,4,0.09710178786714055
+old,pipeline_QC,ethylene-vinyl acetate,3,3.455129339896364,0.08387480905403752
+old,pipeline_QC,polyvinylalcohols,2,2,0.048550893933570274
+new_old_summary,pipeline_QC,poly(propylene),566,736.0821231743274,38.337071136879246
+new_old_summary,pipeline_QC,poly(acrylamide/amid)s,392,523.7307760393782,27.27726076406754
+new_old_summary,pipeline_QC,poly(ethylene),171,268.1859053792746,13.967819362458068
+new_old_summary,pipeline_QC,"polystyrenes (polyphenylethylenes, -methylstyrene)",108,228.7884626732297,11.915898094326604
+new_old_summary,pipeline_QC,polyacrylates (propenoates),35,43.910258679792726,2.2869604595020205
+new_old_summary,pipeline_QC,poly(esters/ethers/diglycidylethers/terephthalates)s,27,29.085898570665595,1.5148692346649721
+new_old_summary,pipeline_QC,polyhaloolefins (vinylhalides),11,27.333333333333332,1.4235910796054771
+new_old_summary,pipeline_QC,polyurethanes (isocyanates),14,20,1.0416520094674224
+new_old_summary,pipeline_QC,poly(tetrafluoroethylene),5,9.455129339896363,0.4924477238338715
+new_old_summary,pipeline_QC,ethylene-vinyl acetate,5,9.455129339896363,0.4924477238338715
+new_old_summary,pipeline_QC,polysiloxanes,8,8,0.41666080378696896
+new_old_summary,pipeline_QC,cellulose derivatives (ether cellulose),5,5,0.2604130023668556
+new_old_summary,pipeline_QC,polymethacrylates,4,4,0.20833040189348448
+new_old_summary,pipeline_QC,polyvinylesters,4,4,0.20833040189348448
+new_old_summary,pipeline_QC,polyvinylalcohols,2,2,0.10416520094674224
+new_old_summary,pipeline_QC,polyacrylonitriles (nitriles),1,1,0.05208260047337112
+new_rebuilt_summary,pipeline_QC,poly(propylene),566,736.0821231743274,38.337071136879246
+new_rebuilt_summary,pipeline_QC,poly(acrylamide/amid)s,392,523.7307760393782,27.27726076406754
+new_rebuilt_summary,pipeline_QC,poly(ethylene),171,268.1859053792746,13.967819362458068
+new_rebuilt_summary,pipeline_QC,"polystyrenes (polyphenylethylenes, -methylstyrene)",108,228.7884626732297,11.915898094326604
+new_rebuilt_summary,pipeline_QC,polyacrylates (propenoates),35,43.910258679792726,2.2869604595020205
+new_rebuilt_summary,pipeline_QC,poly(esters/ethers/diglycidylethers/terephthalates)s,27,29.085898570665595,1.5148692346649721
+new_rebuilt_summary,pipeline_QC,polyhaloolefins (vinylhalides),11,27.333333333333332,1.4235910796054771
+new_rebuilt_summary,pipeline_QC,polyurethanes (isocyanates),14,20,1.0416520094674224
+new_rebuilt_summary,pipeline_QC,poly(tetrafluoroethylene),5,9.455129339896363,0.4924477238338715
+new_rebuilt_summary,pipeline_QC,ethylene-vinyl acetate,5,9.455129339896363,0.4924477238338715
+new_rebuilt_summary,pipeline_QC,polysiloxanes,8,8,0.41666080378696896
+new_rebuilt_summary,pipeline_QC,cellulose derivatives (ether cellulose),5,5,0.2604130023668556
+new_rebuilt_summary,pipeline_QC,polymethacrylates,4,4,0.20833040189348448
+new_rebuilt_summary,pipeline_QC,polyvinylesters,4,4,0.20833040189348448
+new_rebuilt_summary,pipeline_QC,polyvinylalcohols,2,2,0.10416520094674224
+new_rebuilt_summary,pipeline_QC,polyacrylonitriles (nitriles),1,1,0.05208260047337112
+old,keep_flagged_confident_only,poly(propylene),1260,1667.7782561927722,36.22039219268391
+old,keep_flagged_confident_only,"polystyrenes (polyphenylethylenes, -methylstyrene)",662,914.6410347191709,19.86394586332907
+old,keep_flagged_confident_only,poly(ethylene),588,720.9807907913643,15.658080988217513
+old,keep_flagged_confident_only,poly(acrylamide/amid)s,473,693.2500147519861,15.05583091077217
+old,keep_flagged_confident_only,poly(esters/ethers/diglycidylethers/terephthalates)s,319,349.90009195166004,7.59904292533264
+old,keep_flagged_confident_only,polyurethanes (isocyanates),43,66.28336360563063,1.4395255584677151
+old,keep_flagged_confident_only,polyacrylates (propenoates),7,42,0.9121455244089044
+old,keep_flagged_confident_only,polyhaloolefins (vinylhalides),32,36.96410256410257,0.8027771599437586
+old,keep_flagged_confident_only,poly(tetrafluoroethylene),14,31.910258679792726,0.6930190389881745
+old,keep_flagged_confident_only,polyvinylesters,16,26,0.5646615151102742
+old,keep_flagged_confident_only,polysiloxanes,13,22.455129339896363,0.4876748982716558
+old,keep_flagged_confident_only,polymethacrylates,12,12.910258679792728,0.2803817779460511
+old,keep_flagged_confident_only,polyvinylethers,6,6,0.13030650348698636
+old,keep_flagged_confident_only,ethylene-vinyl acetate,4,4.455129339896364,0.09675538781069679
+old,keep_flagged_confident_only,cellulose derivatives (ether cellulose),4,4,0.08687100232465757
+old,keep_flagged_confident_only,polyvinylalcohols,2,2,0.043435501162328784
+old,keep_flagged_confident_only,polyimides,1,1,0.021717750581164392
+old,keep_flagged_confident_only,polycarbonates,1,1,0.021717750581164392
+old,keep_flagged_confident_only,polyacrylonitriles (nitriles),1,1,0.021717750581164392
+new_old_summary,keep_flagged_confident_only,poly(propylene),615,796.4154565076608,36.24666266655717
+new_old_summary,keep_flagged_confident_only,poly(acrylamide/amid)s,476,623.7307760393782,28.387393601058
+new_old_summary,keep_flagged_confident_only,poly(ethylene),186,287.1859053792746,13.070477914277195
+new_old_summary,keep_flagged_confident_only,"polystyrenes (polyphenylethylenes, -methylstyrene)",122,243.24359201312606,11.070564180363355
+new_old_summary,keep_flagged_confident_only,polyacrylates (propenoates),46,56.36538801968909,2.5653158648856795
+new_old_summary,keep_flagged_confident_only,poly(esters/ethers/diglycidylethers/terephthalates)s,52,55.54102791056196,2.527797378086937
+new_old_summary,keep_flagged_confident_only,polyurethanes (isocyanates),31,43.4847027972028,1.9790868453976862
+new_old_summary,keep_flagged_confident_only,polyhaloolefins (vinylhalides),23,39.333333333333336,1.790148663282338
+new_old_summary,keep_flagged_confident_only,polysiloxanes,12,12,0.5461470498149505
+new_old_summary,keep_flagged_confident_only,poly(tetrafluoroethylene),7,11.455129339896363,0.5213487578527567
+new_old_summary,keep_flagged_confident_only,ethylene-vinyl acetate,5,9.455129339896363,0.43032424955026494
+new_old_summary,keep_flagged_confident_only,polymethacrylates,5,5,0.2275612707562294
+new_old_summary,keep_flagged_confident_only,polyvinylesters,5,5,0.2275612707562294
+new_old_summary,keep_flagged_confident_only,cellulose derivatives (ether cellulose),5,5,0.2275612707562294
+new_old_summary,keep_flagged_confident_only,polyvinylalcohols,2,2,0.09102450830249176
+new_old_summary,keep_flagged_confident_only,polyacrylonitriles (nitriles),1,1,0.04551225415124588
+new_old_summary,keep_flagged_confident_only,acrylonitrile butadiene styrene (abs),1,1,0.04551225415124588
+new_rebuilt_summary,keep_flagged_confident_only,poly(propylene),615,796.4154565076608,36.24666266655717
+new_rebuilt_summary,keep_flagged_confident_only,poly(acrylamide/amid)s,476,623.7307760393782,28.387393601058
+new_rebuilt_summary,keep_flagged_confident_only,poly(ethylene),186,287.1859053792746,13.070477914277195
+new_rebuilt_summary,keep_flagged_confident_only,"polystyrenes (polyphenylethylenes, -methylstyrene)",122,243.24359201312606,11.070564180363355
+new_rebuilt_summary,keep_flagged_confident_only,polyacrylates (propenoates),46,56.36538801968909,2.5653158648856795
+new_rebuilt_summary,keep_flagged_confident_only,poly(esters/ethers/diglycidylethers/terephthalates)s,52,55.54102791056196,2.527797378086937
+new_rebuilt_summary,keep_flagged_confident_only,polyurethanes (isocyanates),31,43.4847027972028,1.9790868453976862
+new_rebuilt_summary,keep_flagged_confident_only,polyhaloolefins (vinylhalides),23,39.333333333333336,1.790148663282338
+new_rebuilt_summary,keep_flagged_confident_only,polysiloxanes,12,12,0.5461470498149505
+new_rebuilt_summary,keep_flagged_confident_only,poly(tetrafluoroethylene),7,11.455129339896363,0.5213487578527567
+new_rebuilt_summary,keep_flagged_confident_only,ethylene-vinyl acetate,5,9.455129339896363,0.43032424955026494
+new_rebuilt_summary,keep_flagged_confident_only,polymethacrylates,5,5,0.2275612707562294
+new_rebuilt_summary,keep_flagged_confident_only,polyvinylesters,5,5,0.2275612707562294
+new_rebuilt_summary,keep_flagged_confident_only,cellulose derivatives (ether cellulose),5,5,0.2275612707562294
+new_rebuilt_summary,keep_flagged_confident_only,polyvinylalcohols,2,2,0.09102450830249176
+new_rebuilt_summary,keep_flagged_confident_only,polyacrylonitriles (nitriles),1,1,0.04551225415124588
+new_rebuilt_summary,keep_flagged_confident_only,acrylonitrile butadiene styrene (abs),1,1,0.04551225415124588
+old,Matt_no_spectral_screen,poly(propylene),1285,1705.7782561927722,35.84242321979551
+old,Matt_no_spectral_screen,"polystyrenes (polyphenylethylenes, -methylstyrene)",674,926.6410347191709,19.470913067777023
+old,Matt_no_spectral_screen,poly(ethylene),597,729.9807907913643,15.338617637360848
+old,Matt_no_spectral_screen,poly(acrylamide/amid)s,492,712.7051440918824,14.975615565930694
+old,Matt_no_spectral_screen,poly(esters/ethers/diglycidylethers/terephthalates)s,340,381.17060590694103,8.009293192865334
+old,Matt_no_spectral_screen,polyurethanes (isocyanates),52,77.76806640283343,1.634090444567438
+old,Matt_no_spectral_screen,polyhaloolefins (vinylhalides),40,49.41923190399893,1.038414587986267
+old,Matt_no_spectral_screen,polyacrylates (propenoates),7,42,0.8825190318648818
+old,Matt_no_spectral_screen,poly(tetrafluoroethylene),17,34.910258679792726,0.7335468498153158
+old,Matt_no_spectral_screen,polyvinylesters,16,26,0.5463213054401649
+old,Matt_no_spectral_screen,polysiloxanes,15,24.910258679792726,0.5234232707998677
+old,Matt_no_spectral_screen,polymethacrylates,14,14.910258679792728,0.31329969178441974
+old,Matt_no_spectral_screen,polyvinylethers,7,7,0.14708650531081363
+old,Matt_no_spectral_screen,cellulose derivatives (ether cellulose),7,7,0.14708650531081363
+old,Matt_no_spectral_screen,ethylene-vinyl acetate,5,5.455129339896364,0.11462513008912026
+old,Matt_no_spectral_screen,polyimides,3,3.455129339896364,0.07260041428603065
+old,Matt_no_spectral_screen,polyvinylalcohols,3,3,0.0630370737046344
+old,Matt_no_spectral_screen,poly(ether)ketones (polyketones),3,3,0.0630370737046344
+old,Matt_no_spectral_screen,polycarbonates,2,2,0.042024715803089606
+old,Matt_no_spectral_screen,polyacrylonitriles (nitriles),2,2,0.042024715803089606
+new_old_summary,Matt_no_spectral_screen,poly(propylene),620,801.4154565076608,35.41055847492742
+new_old_summary,Matt_no_spectral_screen,poly(acrylamide/amid)s,488,635.7307760393782,28.089777451201677
+new_old_summary,Matt_no_spectral_screen,poly(ethylene),191,292.1859053792746,12.91024025549663
+new_old_summary,Matt_no_spectral_screen,"polystyrenes (polyphenylethylenes, -methylstyrene)",130,265.24359201312603,11.719793583730073
+new_old_summary,Matt_no_spectral_screen,polyacrylates (propenoates),49,63.36538801968909,2.7998009765565546
+new_old_summary,Matt_no_spectral_screen,poly(esters/ethers/diglycidylethers/terephthalates)s,55,62.54102791056196,2.763376608132404
+new_old_summary,Matt_no_spectral_screen,polyurethanes (isocyanates),32,44.4847027972028,1.9655575105882166
+new_old_summary,Matt_no_spectral_screen,polyhaloolefins (vinylhalides),26,42.333333333333336,1.8704992064553034
+new_old_summary,Matt_no_spectral_screen,polysiloxanes,12,12,0.5302202474991411
+new_old_summary,Matt_no_spectral_screen,poly(tetrafluoroethylene),7,11.455129339896363,0.5061451261445435
+new_old_summary,Matt_no_spectral_screen,ethylene-vinyl acetate,5,9.455129339896363,0.4177750848946866
+new_old_summary,Matt_no_spectral_screen,polymethacrylates,6,6,0.26511012374957055
+new_old_summary,Matt_no_spectral_screen,cellulose derivatives (ether cellulose),6,6,0.26511012374957055
+new_old_summary,Matt_no_spectral_screen,polyvinylesters,5,5,0.2209251031246421
+new_old_summary,Matt_no_spectral_screen,polyvinylalcohols,3,3,0.13255506187478527
+new_old_summary,Matt_no_spectral_screen,acrylonitrile butadiene styrene (abs),2,2,0.08837004124985684
+new_old_summary,Matt_no_spectral_screen,polyacrylonitriles (nitriles),1,1,0.04418502062492842
+new_rebuilt_summary,Matt_no_spectral_screen,poly(propylene),620,801.4154565076608,35.41055847492742
+new_rebuilt_summary,Matt_no_spectral_screen,poly(acrylamide/amid)s,488,635.7307760393782,28.089777451201677
+new_rebuilt_summary,Matt_no_spectral_screen,poly(ethylene),191,292.1859053792746,12.91024025549663
+new_rebuilt_summary,Matt_no_spectral_screen,"polystyrenes (polyphenylethylenes, -methylstyrene)",130,265.24359201312603,11.719793583730073
+new_rebuilt_summary,Matt_no_spectral_screen,polyacrylates (propenoates),49,63.36538801968909,2.7998009765565546
+new_rebuilt_summary,Matt_no_spectral_screen,poly(esters/ethers/diglycidylethers/terephthalates)s,55,62.54102791056196,2.763376608132404
+new_rebuilt_summary,Matt_no_spectral_screen,polyurethanes (isocyanates),32,44.4847027972028,1.9655575105882166
+new_rebuilt_summary,Matt_no_spectral_screen,polyhaloolefins (vinylhalides),26,42.333333333333336,1.8704992064553034
+new_rebuilt_summary,Matt_no_spectral_screen,polysiloxanes,12,12,0.5302202474991411
+new_rebuilt_summary,Matt_no_spectral_screen,poly(tetrafluoroethylene),7,11.455129339896363,0.5061451261445435
+new_rebuilt_summary,Matt_no_spectral_screen,ethylene-vinyl acetate,5,9.455129339896363,0.4177750848946866
+new_rebuilt_summary,Matt_no_spectral_screen,polymethacrylates,6,6,0.26511012374957055
+new_rebuilt_summary,Matt_no_spectral_screen,cellulose derivatives (ether cellulose),6,6,0.26511012374957055
+new_rebuilt_summary,Matt_no_spectral_screen,polyvinylesters,5,5,0.2209251031246421
+new_rebuilt_summary,Matt_no_spectral_screen,polyvinylalcohols,3,3,0.13255506187478527
+new_rebuilt_summary,Matt_no_spectral_screen,acrylonitrile butadiene styrene (abs),2,2,0.08837004124985684
+new_rebuilt_summary,Matt_no_spectral_screen,polyacrylonitriles (nitriles),1,1,0.04418502062492842

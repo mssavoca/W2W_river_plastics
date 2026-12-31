@@ -25,3 +25,7 @@ The build fails if a replaced phrase is not found exactly once, a comment is not
 ## Revision 3
 
 `build_r3.py <output folder>` builds the R3 files from the R2 tracked files, with text in `content_r3.py` and values in `values_r3.py`. It reuses `build_r2.py`. Run `R/revision3.R` and `tools/independent_check/check_r3.py` first. Existing tables are edited cell by cell, and `NEWROWS` adds rows, so that no deleted tables show as empty grids. Do not copy the results over R3 files that people have edited.
+
+## Revision 4
+
+`build_r4.py <output folder>` builds the R4 files from the R3 tracked files, with text in `content_r4.py` and values in `values_r4.py`. It makes only the edits that do not depend on the laboratory export; every particle number is still from the January export. Do not copy the results over R4 files that people have edited.

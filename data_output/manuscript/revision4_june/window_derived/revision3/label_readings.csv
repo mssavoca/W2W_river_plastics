@@ -1,0 +1,96 @@
+case,metric,estimate
+used,n_samples,57
+used,particles,959
+used,mean_L,0.11656815864793134
+used,median_L,0.05
+used,mean_San Lorenzo,0.22890110862768312
+used,mean_Pajaro,0.11857142857142858
+used,mean_Salinas,0.0660991452991453
+used,mean_Carmel,0.05630588161838162
+used,carmel_dec7_mean_L,0.1375
+used,n_below_mda,40
+used,flux_San Lorenzo,33747580634.05638
+used,flux_Pajaro,27235806593.388626
+used,flux_Salinas,21074812080.12085
+used,flux_Carmel,5807792953.361268
+used,flux_Total,87865992260.92712
+used,flux_no_carmel_dec7_Total,84910823133.7754
+used,flux_interpolated_Total,41452188717.55974
+used,flux_rating_Total,69804471599.85187
+used,flux_supply_Total,68954325551.33073
+by_number,n_samples,57
+by_number,particles,959
+by_number,mean_L,0.11656815864793134
+by_number,median_L,0.05
+by_number,mean_San Lorenzo,0.22890110862768312
+by_number,mean_Pajaro,0.11857142857142858
+by_number,mean_Salinas,0.0660991452991453
+by_number,mean_Carmel,0.05630588161838162
+by_number,carmel_dec7_mean_L,0.1375
+by_number,n_below_mda,40
+by_number,flux_San Lorenzo,33747580634.05638
+by_number,flux_Pajaro,27235806593.388626
+by_number,flux_Salinas,21074812080.12085
+by_number,flux_Carmel,5807792953.361268
+by_number,flux_Total,87865992260.92712
+by_number,flux_no_carmel_dec7_Total,84910823133.7754
+by_number,flux_interpolated_Total,41452188717.55974
+by_number,flux_rating_Total,69804471599.85187
+by_number,flux_supply_Total,68954325551.33073
+other_way,n_samples,57
+other_way,particles,959
+other_way,mean_L,0.11656815864793134
+other_way,median_L,0.05
+other_way,mean_San Lorenzo,0.22890110862768312
+other_way,mean_Pajaro,0.11857142857142858
+other_way,mean_Salinas,0.04576581196581197
+other_way,mean_Carmel,0.07809159590409591
+other_way,carmel_dec7_mean_L,0.29000000000000004
+other_way,n_below_mda,40
+other_way,flux_San Lorenzo,33747580634.05638
+other_way,flux_Pajaro,27235806593.388626
+other_way,flux_Salinas,12249433108.353994
+other_way,flux_Carmel,9788415089.934721
+other_way,flux_Total,83021235425.73372
+other_way,flux_no_carmel_dec7_Total,76085444162.00854
+other_way,flux_interpolated_Total,41807671575.024254
+other_way,flux_rating_Total,70153844852.21382
+other_way,flux_supply_Total,66136996497.07193
+by_number_no_early,n_samples,57
+by_number_no_early,particles,951
+by_number_no_early,mean_L,0.11586640426196641
+by_number_no_early,median_L,0.05
+by_number_no_early,mean_San Lorenzo,0.22890110862768312
+by_number_no_early,mean_Pajaro,0.11857142857142858
+by_number_no_early,mean_Salinas,0.06343247863247864
+by_number_no_early,mean_Carmel,0.05630588161838162
+by_number_no_early,carmel_dec7_mean_L,0.1375
+by_number_no_early,n_below_mda,40
+by_number_no_early,flux_San Lorenzo,33747580634.05638
+by_number_no_early,flux_Pajaro,27235806593.388626
+by_number_no_early,flux_Salinas,19917385329.725197
+by_number_no_early,flux_Carmel,5807792953.361268
+by_number_no_early,flux_Total,86708565510.53148
+by_number_no_early,flux_no_carmel_dec7_Total,83753396383.37975
+by_number_no_early,flux_interpolated_Total,41450591408.881134
+by_number_no_early,flux_rating_Total,69569920085.6134
+by_number_no_early,flux_supply_Total,67924228377.25062
+by_number_last,n_samples,57
+by_number_last,particles,941
+by_number_last,mean_L,0.11498921127951028
+by_number_last,median_L,0.05
+by_number_last,mean_San Lorenzo,0.2281868229133974
+by_number_last,mean_Pajaro,0.11857142857142858
+by_number_last,mean_Salinas,0.06343247863247864
+by_number_last,mean_Carmel,0.05344873876123876
+by_number_last,carmel_dec7_mean_L,0.1175
+by_number_last,n_below_mda,40
+by_number_last,flux_San Lorenzo,33576673537.060627
+by_number_last,flux_Pajaro,27235806593.388626
+by_number_last,flux_Salinas,19917385329.725197
+by_number_last,flux_Carmel,5285744148.564749
+by_number_last,flux_Total,86015609608.7392
+by_number_last,flux_no_carmel_dec7_Total,83582489286.384
+by_number_last,flux_interpolated_Total,41360365267.74665
+by_number_last,flux_rating_Total,69517166638.89188
+by_number_last,flux_supply_Total,66991247057.44102

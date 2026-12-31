@@ -1,0 +1,124 @@
+basis,sample_type,polymer,pooled_count,pooled_percent,mean_percent,ci_low_percent,ci_high_percent,n_samples,n_composition,n_zero
+main,river water,poly(propylene),398,41.50156412930136,38.473812286926204,31.64089772383356,45.50133598598888,57,49,8
+main,river water,poly(acrylamide/amid)s,280,29.197080291970803,20.581051140838117,14.459557764952159,27.44537657507571,57,49,8
+main,river water,poly(ethylene),114,11.887382690302399,17.92028739757214,12.486919239991124,23.63585250040698,57,49,8
+main,river water,"polystyrenes (polyphenylethylenes, -methylstyrene)",82,8.550573514077163,9.474025715344682,5.569654504821064,13.850740753845802,57,49,8
+main,river water,polyacrylates (propenoates),26,2.711157455683003,3.308309282891523,1.3580200085181067,5.659242290649555,57,49,8
+main,river water,polyhaloolefins (vinylhalides),6,0.6256517205422315,2.757067412239826,0.03597897686567637,7.500586441473141,57,49,8
+main,river water,poly(tetrafluoroethylene),2,0.20855057351407716,2.1258503401360542,0,6.292517006802721,57,49,8
+main,river water,poly(esters/ethers/diglycidylethers/terephthalates)s,21,2.18978102189781,2.0961732613363306,0.5098187107847529,4.605484525315571,57,49,8
+main,river water,ethylene-vinyl acetate,5,0.5213764337851929,1.0519784016024616,0.09422687994116564,2.4348999912909686,57,49,8
+main,river water,polyurethanes (isocyanates),10,1.0427528675703859,0.9738257606879335,0.1646690422200626,2.097813774349001,57,49,8
+main,river water,polysiloxanes,7,0.7299270072992701,0.5480421833805292,0,1.2816131237183868,57,49,8
+main,river water,polyacrylonitriles (nitriles),1,0.10427528675703858,0.2915451895043732,0,0.8746355685131194,57,49,8
+main,river water,polymethacrylates,2,0.20855057351407716,0.2659245516388374,0,0.735930735930736,57,49,8
+main,river water,cellulose derivatives (ether cellulose),3,0.31282586027111575,0.07610487704164519,0,0.2191217647892121,57,49,8
+main,river water,polyvinylalcohols,1,0.10427528675703858,0.03710575139146568,0,0.11131725417439702,57,49,8
+main,river water,polyvinylesters,1,0.10427528675703858,0.018896447467876037,0,0.05668934240362811,57,49,8
+main,river water,acrylonitrile butadiene styrene (abs),0,0,0,0,0,57,49,8
+main,river water,polyhydroxy(meth)acrylates,0,0,0,0,0,57,49,8
+main,field blank,poly(propylene),22,39.285714285714285,35.01071683734223,14.443677065968089,57.60180995475114,22,13,9
+main,field blank,poly(ethylene),8,14.285714285714286,19.67611336032389,2.42914979757085,41.53846153846154,22,13,9
+main,field blank,"polystyrenes (polyphenylethylenes, -methylstyrene)",7,12.5,17.194570135746606,0,38.46153846153847,22,13,9
+main,field blank,poly(acrylamide/amid)s,9,16.071428571428573,11.026434865444152,0,27.93522267206478,22,13,9
+main,field blank,poly(tetrafluoroethylene),2,3.5714285714285716,9.230769230769232,0,24.615384615384617,22,13,9
+main,field blank,polyhaloolefins (vinylhalides),4,7.142857142857143,5.060728744939271,0,13.770242914979683,22,13,9
+main,field blank,polyurethanes (isocyanates),3,5.357142857142857,2.395808525839486,0,5.877589902357705,22,13,9
+main,field blank,poly(esters/ethers/diglycidylethers/terephthalates)s,1,1.7857142857142858,0.4048582995951417,0,1.214574898785425,22,13,9
+main,field blank,acrylonitrile butadiene styrene (abs),0,0,0,0,0,22,13,9
+main,field blank,cellulose derivatives (ether cellulose),0,0,0,0,0,22,13,9
+main,field blank,ethylene-vinyl acetate,0,0,0,0,0,22,13,9
+main,field blank,polyacrylates (propenoates),0,0,0,0,0,22,13,9
+main,field blank,polyacrylonitriles (nitriles),0,0,0,0,0,22,13,9
+main,field blank,polyhydroxy(meth)acrylates,0,0,0,0,0,22,13,9
+main,field blank,polymethacrylates,0,0,0,0,0,22,13,9
+main,field blank,polysiloxanes,0,0,0,0,0,22,13,9
+main,field blank,polyvinylalcohols,0,0,0,0,0,22,13,9
+main,field blank,polyvinylesters,0,0,0,0,0,22,13,9
+main,lab blank,poly(esters/ethers/diglycidylethers/terephthalates)s,6,28.571428571428573,30,5,55.00000000000001,13,5,8
+main,lab blank,polyhaloolefins (vinylhalides),4,19.047619047619047,20,0,49.99999999999999,13,5,8
+main,lab blank,poly(propylene),3,14.285714285714286,14.000000000000002,0,34,13,5,8
+main,lab blank,poly(ethylene),2,9.523809523809524,9,0,19,13,5,8
+main,lab blank,"polystyrenes (polyphenylethylenes, -methylstyrene)",2,9.523809523809524,8,0,24,13,5,8
+main,lab blank,acrylonitrile butadiene styrene (abs),1,4.761904761904762,5,0,15,13,5,8
+main,lab blank,polyhydroxy(meth)acrylates,1,4.761904761904762,5,0,15,13,5,8
+main,lab blank,polyurethanes (isocyanates),1,4.761904761904762,5,0,15,13,5,8
+main,lab blank,poly(acrylamide/amid)s,1,4.761904761904762,4,0,12,13,5,8
+main,lab blank,cellulose derivatives (ether cellulose),0,0,0,0,0,13,5,8
+main,lab blank,ethylene-vinyl acetate,0,0,0,0,0,13,5,8
+main,lab blank,poly(tetrafluoroethylene),0,0,0,0,0,13,5,8
+main,lab blank,polyacrylates (propenoates),0,0,0,0,0,13,5,8
+main,lab blank,polyacrylonitriles (nitriles),0,0,0,0,0,13,5,8
+main,lab blank,polymethacrylates,0,0,0,0,0,13,5,8
+main,lab blank,polysiloxanes,0,0,0,0,0,13,5,8
+main,lab blank,polyvinylalcohols,0,0,0,0,0,13,5,8
+main,lab blank,polyvinylesters,0,0,0,0,0,13,5,8
+raw,river water,poly(propylene),1298,34.36589886153031,29.438455512580784,24.87341043224611,34.15518904410232,57,57,0
+raw,river water,poly(acrylamide/amid)s,1103,29.203071220545407,22.773903031752845,18.18044550081043,27.595947246902035,57,57,0
+raw,river water,poly(ethylene),456,12.073073868149326,14.201372798189634,11.142016307929765,17.39020739488476,57,57,0
+raw,river water,"polystyrenes (polyphenylethylenes, -methylstyrene)",334,8.84299708763569,11.423706302398003,8.268734313066314,14.866092569021125,57,57,0
+raw,river water,poly(esters/ethers/diglycidylethers/terephthalates)s,176,4.659782896478687,6.764782214645845,4.16729067035205,9.846353224250553,57,57,0
+raw,river water,polyacrylates (propenoates),130,3.441885093989939,4.148173128387253,2.6087173897281684,5.836719752228865,57,57,0
+raw,river water,polyhaloolefins (vinylhalides),60,1.5885623510722795,3.468726985531124,1.8393758717903232,5.459053589305247,57,57,0
+raw,river water,polyurethanes (isocyanates),67,1.7738946253640455,2.2504587174374593,0.981534431326795,3.8516587456997464,57,57,0
+raw,river water,poly(tetrafluoroethylene),25,0.6619009796134498,1.675044763935243,0.6709545484723416,3.106623108954356,57,57,0
+raw,river water,polymethacrylates,31,0.8207572147206778,1.1658126988800248,0.5218492909399814,1.9532272357341518,57,57,0
+raw,river water,polysiloxanes,26,0.6883770187979878,0.7980761556173022,0.21233043727038048,1.5617594595042912,57,57,0
+raw,river water,polyvinylesters,24,0.6354249404289118,0.3780491003599944,0.15475993863172252,0.6607732195699599,57,57,0
+raw,river water,ethylene-vinyl acetate,6,0.15885623510722796,0.37645704828367366,0.04173329250728631,0.8273023845779264,57,57,0
+raw,river water,polyhydroxy(meth)acrylates,6,0.15885623510722796,0.24612259165112982,0.032012893926735016,0.535694706085428,57,57,0
+raw,river water,polyvinylalcohols,6,0.15885623510722796,0.19528384479489766,0.00245368666421298,0.5255817982881136,57,57,0
+raw,river water,cellulose derivatives (ether cellulose),16,0.4236166269526079,0.17305349410457946,0.03272786635005187,0.3876613489307888,57,57,0
+raw,river water,acrylonitrile butadiene styrene (abs),3,0.07942811755361398,0.1518488136995189,0,0.39056918313884254,57,57,0
+raw,river water,polyimides,4,0.10590415673815197,0.1277704064081773,0,0.3390830016217013,57,57,0
+raw,river water,polyethersulfones (polysulfone),1,0.026476039184537992,0.10964912280701754,0,0.3289473684210526,57,57,0
+raw,river water,polyacrylonitriles (nitriles),2,0.052952078369075985,0.07482229704451926,0,0.20280780514698643,57,57,0
+raw,river water,polycarbonates,1,0.026476039184537992,0.033101621979477,0,0.09930486593843098,57,57,0
+raw,river water,poly(ether)ketones (polyketones),1,0.026476039184537992,0.021659085986571368,0,0.0649772579597141,57,57,0
+raw,river water,polyvinylethers,1,0.026476039184537992,0.003670263524921089,0,0.011010790574763266,57,57,0
+raw,field blank,poly(propylene),80,42.10526315789474,33.45937602263452,18.94523326572008,49.46155467187199,22,17,5
+raw,field blank,poly(esters/ethers/diglycidylethers/terephthalates)s,12,6.315789473684211,16.816587275211404,3.938185443668993,33.529411764705884,22,17,5
+raw,field blank,"polystyrenes (polyphenylethylenes, -methylstyrene)",22,11.578947368421053,12.016536597105237,0.1969092721834519,26.974249664798705,22,17,5
+raw,field blank,poly(ethylene),21,11.052631578947368,11.474650123702965,3.812636165577342,20.324027916251246,22,17,5
+raw,field blank,poly(acrylamide/amid)s,24,12.631578947368421,10.924124179186578,1.8762677484787018,23.978065802592223,22,17,5
+raw,field blank,polyhaloolefins (vinylhalides),11,5.7894736842105265,7.058361951183486,1.170562386913334,14.689092444887555,22,17,5
+raw,field blank,polyurethanes (isocyanates),12,6.315789473684211,3.2780012453062266,0.2028397565922921,7.330482212366729,22,17,5
+raw,field blank,poly(tetrafluoroethylene),4,2.1052631578947367,3.2587422916435878,0.19940179461615154,7.570806100217865,22,17,5
+raw,field blank,polyvinylesters,3,1.5789473684210527,1.6122004357298474,0,4.40087145969499,22,17,5
+raw,field blank,ethylene-vinyl acetate,1,0.5263157894736842,0.10141987829614604,0,0.3042596348884381,22,17,5
+raw,field blank,acrylonitrile butadiene styrene (abs),0,0,0,0,0,22,17,5
+raw,field blank,cellulose derivatives (ether cellulose),0,0,0,0,0,22,17,5
+raw,field blank,poly(ether)ketones (polyketones),0,0,0,0,0,22,17,5
+raw,field blank,polyacrylates (propenoates),0,0,0,0,0,22,17,5
+raw,field blank,polyacrylonitriles (nitriles),0,0,0,0,0,22,17,5
+raw,field blank,polycarbonates,0,0,0,0,0,22,17,5
+raw,field blank,polyethersulfones (polysulfone),0,0,0,0,0,22,17,5
+raw,field blank,polyhydroxy(meth)acrylates,0,0,0,0,0,22,17,5
+raw,field blank,polyimides,0,0,0,0,0,22,17,5
+raw,field blank,polymethacrylates,0,0,0,0,0,22,17,5
+raw,field blank,polysiloxanes,0,0,0,0,0,22,17,5
+raw,field blank,polyvinylalcohols,0,0,0,0,0,22,17,5
+raw,field blank,polyvinylethers,0,0,0,0,0,22,17,5
+raw,lab blank,poly(propylene),7,9.333333333333334,23.553719008264462,2.4793388429752063,50,13,11,2
+raw,lab blank,poly(esters/ethers/diglycidylethers/terephthalates)s,16,21.333333333333332,19.790005316321103,5.901116427432217,35.44657097288676,13,11,2
+raw,lab blank,polyhaloolefins (vinylhalides),8,10.666666666666666,18.660287081339714,0.9569377990430622,40.90909090909091,13,11,2
+raw,lab blank,poly(ethylene),23,30.666666666666668,17.830216035957662,4.186602870813397,37.32900173988689,13,11,2
+raw,lab blank,polymethacrylates,5,6.666666666666667,9.011164274322168,0,19.617224880382775,13,11,2
+raw,lab blank,"polystyrenes (polyphenylethylenes, -methylstyrene)",6,8,4.610700304480209,0,12.875163114397564,13,11,2
+raw,lab blank,poly(acrylamide/amid)s,2,2.6666666666666665,1.6528925619834711,0,4.958677685950413,13,11,2
+raw,lab blank,polyurethanes (isocyanates),3,4,1.4354066985645932,0,4.30622009569378,13,11,2
+raw,lab blank,acrylonitrile butadiene styrene (abs),1,1.3333333333333333,1.01010101010101,0,3.03030303030303,13,11,2
+raw,lab blank,polyvinylethers,1,1.3333333333333333,1.01010101010101,0,3.03030303030303,13,11,2
+raw,lab blank,polyvinylesters,2,2.6666666666666665,0.9569377990430622,0,2.8708133971291865,13,11,2
+raw,lab blank,polyhydroxy(meth)acrylates,1,1.3333333333333333,0.4784688995215311,0,1.4354066985645932,13,11,2
+raw,lab blank,cellulose derivatives (ether cellulose),0,0,0,0,0,13,11,2
+raw,lab blank,ethylene-vinyl acetate,0,0,0,0,0,13,11,2
+raw,lab blank,poly(ether)ketones (polyketones),0,0,0,0,0,13,11,2
+raw,lab blank,poly(tetrafluoroethylene),0,0,0,0,0,13,11,2
+raw,lab blank,polyacrylates (propenoates),0,0,0,0,0,13,11,2
+raw,lab blank,polyacrylonitriles (nitriles),0,0,0,0,0,13,11,2
+raw,lab blank,polycarbonates,0,0,0,0,0,13,11,2
+raw,lab blank,polyethersulfones (polysulfone),0,0,0,0,0,13,11,2
+raw,lab blank,polyimides,0,0,0,0,0,13,11,2
+raw,lab blank,polysiloxanes,0,0,0,0,0,13,11,2
+raw,lab blank,polyvinylalcohols,0,0,0,0,0,13,11,2

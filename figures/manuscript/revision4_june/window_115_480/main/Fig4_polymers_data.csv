@@ -1,0 +1,49 @@
+panel,river,polymer_plot,extrapolated_particles,proportion,sample_type,depth,n_samples,median_L,mad_L,basis
+river,San Lorenzo,polypropylene,340.46155207875637,0.3903887568591792,NA,NA,NA,NA,NA,main
+river,San Lorenzo,polyethylene,77.18590537927454,0.08850488245760829,NA,NA,NA,NA,NA,main
+river,San Lorenzo,polystyrene,99.45512933989636,0.11403979118702265,NA,NA,NA,NA,NA,main
+river,San Lorenzo,polyamide,295.73077603937816,0.3390984072007843,NA,NA,NA,NA,NA,main
+river,San Lorenzo,polyester / PET,11.455129339896363,0.01313497420004943,NA,NA,NA,NA,NA,main
+river,San Lorenzo,other,47.82051735958545,0.05483318809535621,NA,NA,NA,NA,NA,main
+river,Pajaro,polypropylene,226,0.44313725490196076,NA,NA,NA,NA,NA,main
+river,Pajaro,polyethylene,104,0.20392156862745098,NA,NA,NA,NA,NA,main
+river,Pajaro,polystyrene,43,0.08431372549019608,NA,NA,NA,NA,NA,main
+river,Pajaro,polyamide,103,0.2019607843137255,NA,NA,NA,NA,NA,main
+river,Pajaro,polyester / PET,4,0.00784313725490196,NA,NA,NA,NA,NA,main
+river,Pajaro,other,30,0.058823529411764705,NA,NA,NA,NA,NA,main
+river,Salinas,polypropylene,120.96410256410256,0.39756619642345487,NA,NA,NA,NA,NA,main
+river,Salinas,polyethylene,43,0.14132578247459168,NA,NA,NA,NA,NA,main
+river,Salinas,polystyrene,52.333333333333336,0.17200114611248757,NA,NA,NA,NA,NA,main
+river,Salinas,polyamide,49,0.16104565909895333,NA,NA,NA,NA,NA,main
+river,Salinas,polyester / PET,8.630769230769232,0.028366284067350967,NA,NA,NA,NA,NA,main
+river,Salinas,other,30.333333333333332,0.09969493182316158,NA,NA,NA,NA,NA,main
+river,Carmel,polypropylene,48.65646853146853,0.20823933887760332,NA,NA,NA,NA,NA,main
+river,Carmel,polyethylene,44,0.18831064372640785,NA,NA,NA,NA,NA,main
+river,Carmel,polystyrene,34,0.14551277015222425,NA,NA,NA,NA,NA,main
+river,Carmel,polyamide,76,0.32526383916379537,NA,NA,NA,NA,NA,main
+river,Carmel,polyester / PET,5,0.021398936787091802,NA,NA,NA,NA,NA,main
+river,Carmel,other,26,0.11127447129287737,NA,NA,NA,NA,NA,main
+blank,NA,polypropylene,35,0.4166666666666667,field blank,NA,NA,NA,NA,main
+blank,NA,polyethylene,11,0.13095238095238096,field blank,NA,NA,NA,NA,main
+blank,NA,polystyrene,10,0.11904761904761904,field blank,NA,NA,NA,NA,main
+blank,NA,polyamide,10,0.11904761904761904,field blank,NA,NA,NA,NA,main
+blank,NA,polyester / PET,5,0.05952380952380952,field blank,NA,NA,NA,NA,main
+blank,NA,other,13,0.15476190476190477,field blank,NA,NA,NA,NA,main
+blank,NA,polypropylene,4,0.15384615384615385,lab blank,NA,NA,NA,NA,main
+blank,NA,polyethylene,3,0.11538461538461539,lab blank,NA,NA,NA,NA,main
+blank,NA,polystyrene,3,0.11538461538461539,lab blank,NA,NA,NA,NA,main
+blank,NA,polyamide,1,0.038461538461538464,lab blank,NA,NA,NA,NA,main
+blank,NA,polyester / PET,8,0.3076923076923077,lab blank,NA,NA,NA,NA,main
+blank,NA,other,7,0.2692307692307692,lab blank,NA,NA,NA,NA,main
+depth,NA,polypropylene,NA,NA,NA,subsurface,28,0.0225,0.0333585,main
+depth,NA,polyethylene,NA,NA,NA,subsurface,28,0.0075,0.0111195,main
+depth,NA,polystyrene,NA,NA,NA,subsurface,28,0.005,0.0074129999999999995,main
+depth,NA,polyamide,NA,NA,NA,subsurface,28,0.005,0.0074129999999999995,main
+depth,NA,polyester / PET,NA,NA,NA,subsurface,28,0,0,main
+depth,NA,other,NA,NA,NA,subsurface,28,0,0,main
+depth,NA,polypropylene,NA,NA,NA,surface,29,0.018153846153846156,0.02691489230769231,main
+depth,NA,polyethylene,NA,NA,NA,surface,29,0.01,0.014825999999999999,main
+depth,NA,polystyrene,NA,NA,NA,surface,29,0,0,main
+depth,NA,polyamide,NA,NA,NA,surface,29,0.01,0.014825999999999999,main
+depth,NA,polyester / PET,NA,NA,NA,surface,29,0,0,main
+depth,NA,other,NA,NA,NA,surface,29,0.005,0.0074129999999999995,main

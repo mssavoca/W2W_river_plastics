@@ -1,0 +1,578 @@
+---
+title: "Figs for W2W Year 1 meeting"
+author: "Matt Savoca"
+date: "2024-10-21"
+output:
+  pdf_document: default
+  html_document: default
+  word_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+```{r cars}
+
+source("Util.R")
+
+
+```
+
+## Summarizing results from the larger size class 
+
+Samples analyzed at Hopkins Marine Station under microscope
+
+First a plot of the summary data
+
+```{r pressure, echo=FALSE}
+# Metadata summary 
+summary_table <- Opt_micro_all_cut %>%
+  group_by(Site_ID) %>%
+  summarise(
+    n_unique_samples = n_distinct(Sample_ID)
+  ) %>%
+  arrange(Site_ID)
+
+# View the summary
+print(summary_table)
+
+# Prep summary data
+
+
+# Convert the dataframe to long format
+long_data <- Opt_micro_all_cut %>% 
+  select(-Total_Count) %>%  # Remove Total_Count
+  pivot_longer(cols = Total_Fibers:Total_Foams, 
+               names_to = "Plastic_Type", 
+               values_to = "Value") %>%   # Convert to long format
+  mutate(Plastic_Type = case_when(
+    Plastic_Type == "Total_Fibers" ~ "fiber",
+    Plastic_Type == "Total_Fragments" ~ "fragment",
+    Plastic_Type == "Total_Films" ~ "film",
+    Plastic_Type == "Total_Nurdles" ~ "nurdle",
+    Plastic_Type == "Total_Foams" ~ "foam",
+    TRUE ~ Plastic_Type  # This is a catch-all for any other values
+  ),
+    Sample_type = case_when(
+      grepl("Blank", Sample_ID, ignore.case = TRUE) ~ "blank",
+      TRUE ~ Sample_type  # Keep original Sample_type if not a blank
+    )
+  ) %>% 
+    filter(!is.na(Value))  # Remove rows where Value is NA
+
+# First, ensure Sample_type is a factor and set the order
+long_data <- long_data %>%
+  mutate(Sample_type = factor(Sample_type, levels = c("blank", unique(Sample_type[Sample_type != "blank"]))))
+
+# Create a stacked bar plot with the custom palette
+Opt_summ_stacked_bar_plot <- ggplot(long_data, aes(x = Sample_type, y = Value, fill = Plastic_Type)) +
+  geom_bar(stat = "identity", position = "stack") +  # Stacked bars
+  scale_fill_manual(values = custom_palette) +  # Apply custom color palette
+  labs(x = "Sample Type", y = "Plastic Count", fill = "Plastic Type") +
+  theme_classic(base_size = 18) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))  # Rotate x-axis labels
+
+# Display the plot
+Opt_summ_stacked_bar_plot
+
+
+
+
+
+# Calculate proportions
+long_data_prop <- long_data %>%
+  group_by(Sample_type) %>%
+  mutate(Total = sum(Value)) %>%
+  ungroup() %>%
+  mutate(Proportion = Value / Total)
+
+# Create the plot
+Opt_summ_prop_bar_plot <- ggplot(long_data_prop, aes(x = Sample_type, y = Proportion, fill = Plastic_Type)) +
+  geom_bar(stat = "identity", position = "stack") +  # Stacked bars
+  scale_fill_manual(values = custom_palette) +  # Apply custom color palette
+  labs(x = "Sample Type", y = "Proportion of Plastic Types", fill = "Plastic Type") +
+  theme_classic(base_size = 18) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +  # Rotate x-axis labels
+  scale_y_continuous(labels = scales::percent_format())  # Format y-axis as percentages
+
+# Display the plot
+Opt_summ_prop_bar_plot
+
+
+
+Opt_summ_AgvsUrban <- long_data %>%
+  filter(!is.na(Site_type)) %>%  # Remove rows where Site_type is NA
+  ggplot(aes(x = Site_type, y = Value, fill = Plastic_Type)) +
+  geom_bar(stat = "identity", position = "stack") +  # Stacked bars
+  scale_fill_manual(values = custom_palette) +  # Apply custom color palette
+  labs(x = "Site Type", y = "Plastic count in river water", fill = "Plastic Type") +
+  theme_classic(base_size = 18) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))  # Rotate x-axis labels
+
+# Display the plot
+Opt_summ_AgvsUrban
+
+
+
+
+# Plastic particles per L plot
+
+# Summarize data
+summary_data <- long_data %>%
+  group_by(Sample_type, sample_location) %>%
+  summarise(
+    mean_plastics = mean(Plastics_per_L, na.rm = TRUE),
+    se_plastics = sd(Plastics_per_L, na.rm = TRUE) / sqrt(n())
+  ) %>%
+  mutate(Sample_type = fct_reorder(Sample_type, mean_plastics, .desc = TRUE))
+
+# Plot
+Opt_summ_plot_per_L <- ggplot(summary_data, aes(x = Sample_type, y = mean_plastics, fill = Sample_type)) +
+  geom_bar(stat = "identity", width = 0.6, color = "black") +
+  geom_errorbar(aes(ymin = mean_plastics - se_plastics, ymax = mean_plastics + se_plastics),
+                width = 0.2, linewidth = 0.8) +
+  facet_wrap(. ~ sample_location) + 
+  labs(
+    x = "Sample Type",
+    y = "Mean Particles per L",
+  #  title = "Average Plastic Concentration by Sample Type"
+  ) +
+  theme_classic(base_size = 16) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  scale_fill_brewer(palette = "Set2")
+
+# Display
+Opt_summ_plot_per_L
+
+
+```
+
+## Summarizing results from the larger size class 
+
+Samples analyzed at Hopkins Marine Station under microscope
+
+Next plots of the particle details from optical microscopy
+
+```{r}
+
+Opt_micro_river_dets_cut <- Opt_micro_river_dets %>% 
+  select(-Site_ID, -Original_ID)
+
+Opt_micro_beach_dets_cut <- Opt_micro_beach_dets %>% 
+  select(-Notes)
+
+Opt_micro_dets_all_cut <- rbind(Opt_micro_river_dets_cut, Opt_micro_ocean_dets, Opt_micro_beach_dets_cut) %>% 
+  mutate(Morphology = case_when(
+    Morphology %in% c("Fiber", "Fiber Clump", "fiber", "fiber clump", "Fibers") ~ "fiber",
+    Morphology %in% c("Fragment", "fragment") ~ "fragment",
+    tolower(Morphology) == "film" ~ "film",
+    Morphology %in% c("Foams", "Foam") ~ "foam",
+    TRUE ~ as.character(Morphology)  # Keep any other categories as they are
+  ),
+    Color = case_when(
+      Color %in% c("Navy blue", "Blue", "Light Blue", "Navy Blue", "Teal", "blue", "Light blue") ~ "blue",
+      tolower(Color) == "clear" ~ "clear",
+      Color %in% c("Black", "Gray", "Gold/Black") ~ "black",
+      Color %in% c("Red", "Maroon", "Pink", "Red/Black/Clear", "Red/Black", "red") ~ "red",
+      Color %in% c("Burgendy", "Tan", "brown", "Brown") ~ "brown",
+      Color %in% c("White", "White/Blue", "Silver", "white") ~ "white",
+      Color %in% c("Green", "Dark Green") ~ "green",
+      Color %in% c("Orange") ~ "orange",
+      Color %in% c("Yellow") ~ "yellow",
+      Color %in% c("Purple") ~ "purple",
+      TRUE ~ as.character(Color)  # Keep any other colors as they are
+    )
+  )
+  
+
+
+
+# Create a cleaned-up version of the data
+Opt_micro_dets_clean <- Opt_micro_dets_all_cut %>%
+  mutate(Morphology = case_when(
+    tolower(Morphology) %in% c("fiber", "fibers") ~ "fiber",
+    tolower(Morphology) == "nurdle" ~ "nurdle",
+    TRUE ~ Morphology
+  ))
+
+medians <- Opt_micro_dets_clean %>%
+  group_by(Morphology) %>%
+  summarise(median_size = median(Approximate_Size_Microns, na.rm = TRUE))
+
+ggplot(Opt_micro_dets_clean, aes(x = Approximate_Size_Microns)) +
+  geom_density(aes(color = Morphology, fill = Morphology), alpha = 0.5) +
+  geom_density(color = "black", size = 1) +
+  geom_rug(aes(color = Morphology), alpha = 0.5) +
+  geom_vline(data = medians,
+             aes(xintercept = median_size, color = Morphology),
+             linetype = "dashed", linewidth = 1) +
+  scale_x_log10() +
+  scale_fill_manual(values = custom_palette) +
+  scale_color_manual(values = custom_palette) +
+  labs(x = "Approximate Size (Microns)", 
+       y = "Density",
+       title = "Distribution of Microplastic Sizes by Morphology") +
+  theme_minimal(base_size = 16) +
+  theme(legend.position = "bottom")
+
+
+
+
+
+# Create the stacked bar plot
+Bar_color_plot <- ggplot(Opt_micro_dets_all_cut, aes(x = fct_infreq(Color), fill = Color)) +
+  geom_bar(position = "stack", color = "black") +  # Use geom_bar to create a bar plot
+  scale_fill_manual(values = custom_color_palette) +  # Apply the custom color palette
+  labs(x = "Color", y = "Count", fill = "Color") +  # Label the axes
+  theme_classic(base_size = 16)  # Apply a classic theme
+Bar_color_plot
+
+```
+
+Lab blanks plot
+
+```{r}
+
+```
+
+
+
+
+## Summarizing results from the smaller size class 
+
+Samples analyzed at Moore Institute for Plastic Pollution Research
+
+First a plot of the summary data
+```{r}
+
+
+filtered_data <- filter(
+  Part_dets_summ,
+  !is.na(material_simple) & sample_type != "lab spike & recovery"
+) %>%
+  mutate(
+    # Ensure "plastic" is first, then reverse the whole factor for bottom stacking
+    material_simple = fct_rev(fct_relevel(material_simple, "plastic")),
+    Client_ID_MSSupdate = fct_reorder(Client_ID_MSSupdate, extrap_count, .fun = sum, .desc = TRUE)
+  )
+
+stacked_bar_material_class_plot <- ggplot(
+  filtered_data,
+  aes(x = Client_ID_MSSupdate, y = extrap_count, fill = material_simple)
+) +
+  geom_bar(stat = "identity", color = NA) +
+  labs(x = "Sample ID", y = "Count", fill = "Material Class") +
+  theme_classic(base_size = 14) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1))
+
+stacked_bar_material_class_plot
+
+
+ggsave("stacked_bar_material_class_plot.pdf", stacked_bar_material_class_plot, width = 19, height = 8, units = "in")
+
+
+
+
+# Ensure sample_type is ordered so 'field blank' and 'lab blank' come last
+Part_dets_summ <- Part_dets_summ %>%
+  mutate(sample_type = factor(sample_type, levels = c(
+    "river water", "ocean water", "beach sand", "field blank", "lab blank"
+  )),
+  # Optional: reorder sample ID within each facet by count
+  Client_ID_MSSupdate = reorder_within(Client_ID_MSSupdate, -extrap_count, sample_type)
+  )
+
+# Create the plot
+stacked_bar_material_facet_plot <- ggplot(
+  filter(Part_dets_summ, sample_type %in% c("river water", "ocean water", "beach sand", "field blank", "lab blank")),
+  aes(x = Client_ID_MSSupdate, y = extrap_count, fill = material_simple)
+) +
+  geom_bar(stat = "identity", color = NA) +
+  facet_wrap(~ sample_type, scales = "free") +
+  scale_x_reordered() +  # enables reorder_within() to work properly
+  labs(y = "Count", fill = "Material Class") +
+  theme_classic(base_size = 14) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1))
+
+stacked_bar_material_facet_plot
+
+
+
+library(dplyr)
+library(glue)
+
+summary_table <- Part_dets_summ %>%
+  filter(
+    material_simple == "plastic",
+    !sample_type %in% c("lab spike & recovery", "sediment")
+  ) %>%
+  group_by(Client_ID_MSSupdate, sample_type, material_simple) %>%
+  summarise(total_count = sum(extrap_count), .groups = "drop") %>%
+  group_by(sample_type) %>%
+  summarise(
+    mean_count = mean(total_count),
+    se_count = sd(total_count) / sqrt(n()),
+    n = n(),  # For formatting only
+    .groups = "drop"
+  ) %>%
+  mutate(
+    MP_mean_SE_SampleSize = glue("{round(mean_count, 1)} ± {round(se_count, 1)} (n={n})"),
+    MP_per_L = case_when(
+      sample_type == "beach sand" ~ round(mean_count / 24, 2),
+      sample_type %in% c("ocean water", "river water") ~ round(mean_count / 200, 2),
+      TRUE ~ NA_real_
+    ),
+    # reorder factor so "lab blank" and "field blank" appear last
+    sample_type = fct_relevel(sample_type, "lab blank", "field blank", after = Inf)
+  ) %>%
+  select(sample_type, MP_mean_SE_SampleSize, MP_per_L) %>%
+  arrange(sample_type)
+
+print(summary_table)
+
+
+```
+```{r}
+library(dplyr)
+library(knitr)
+
+
+plastic_summary_table <- Part_dets_summ %>%
+  filter(material_simple == "plastic") %>%
+  group_by(material_class) %>%
+  summarise(total_count = sum(count, na.rm = TRUE), .groups = "drop") %>%
+  mutate(
+    proportion = total_count / sum(total_count),
+    proportion_pct = scales::percent(proportion, accuracy = 0.1)
+  ) %>%
+  arrange(desc(total_count)) %>%
+  mutate(Num = row_number()) %>%  # Add ascending number column starting at 1
+  select(
+    Num,
+    `Polymer type` = material_class,
+    `Total count` = total_count,
+    `Proportion (%)` = proportion_pct
+  )
+
+# Display with knitr::kable and proper column spacing
+plastic_summary_table %>%
+  kable(
+    caption = "Summary of Plastic Material Classes by Total Count and Proportion",
+    align = c("r", "l", "r", "r"),
+    format = "markdown"
+  )
+
+
+Part_dets_summ %>%
+  filter(material_simple == "plastic", !sample_type %in% c("lab blank", "field blank", "lab spike & recovery")) %>%
+  summarise(total_sum = sum(count, na.rm = TRUE)) %>%
+  pull(total_sum)
+
+
+
+library(dplyr)
+library(knitr)
+library(purrr)
+
+Part_dets_summ %>%
+  filter(material_simple == "plastic") %>%
+  group_by(sample_type, material_class) %>%
+  summarise(total_count = sum(count, na.rm = TRUE), .groups = "drop_last") %>%
+  mutate(
+    proportion = total_count / sum(total_count),
+    proportion_pct = scales::percent(proportion, accuracy = 0.1)
+  ) %>%
+  arrange(sample_type, desc(total_count)) %>%
+  group_split(sample_type) %>%
+  purrr::walk(~{
+    sample_name <- unique(.x$sample_type)
+    cat("\n\n### Summary for Sample Type:", sample_name, "\n\n")
+    .x %>%
+      mutate(Num = row_number()) %>%  # Add Number column per sample_type table
+      select(
+        Num,
+        `Polymer type` = material_class,
+        `Total count` = total_count,
+        `Proportion (%)` = proportion_pct
+      ) %>%
+      kable(
+        caption = paste0("Summary of Plastic Material Classes by Total Count and Proportion — ", sample_name),
+        align = c("r", "l", "r", "r"),
+        format = "markdown"
+      ) %>%
+      print()
+  })
+
+
+```
+
+
+
+Microplastic by location
+
+```{r}
+
+stacked_bar_material_facet_plot_loc <- ggplot(
+  filter(Part_dets_summ, 
+         sample_type %in% c("river water", "beach sand", "ocean water")),
+  aes(x = Client_ID_MSSupdate, y = extrap_count, fill = material_simple)
+) +
+  geom_bar(stat = "identity", color = NA) +
+  facet_grid(sample_type ~ sample_location, scales = "free") +
+  scale_x_reordered() +  # enables reorder_within() to work properly
+  labs(y = "Count", fill = "Material Class") +
+  theme_classic(base_size = 14) +
+  theme(axis.text.x = element_text(angle = 90, hjust = 1))
+
+stacked_bar_material_facet_plot_loc
+
+
+
+library(dplyr)
+library(glue)
+
+summary_table <- Part_dets_summ %>%
+  filter(
+    material_simple == "plastic",
+    sample_type == "ocean water"
+  ) %>%
+  group_by(Client_ID_MSSupdate, sample_location, material_simple) %>%
+  summarise(total_count = sum(extrap_count), .groups = "drop") %>%
+  group_by(sample_location) %>%
+  summarise(
+    med_count = median(total_count),
+    se_count = sd(total_count) / sqrt(n()),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    MP_median_and_SE = glue("{round(med_count, 1)} ± {round(se_count, 1)}")
+  ) %>%
+  select(sample_location, MP_median_and_SE) %>%
+  arrange(desc(MP_median_and_SE))
+
+print(summary_table)
+
+
+
+```
+
+
+
+```{r}
+
+
+# Filter for rows where material_simple is "plastic"
+plastic_data <- combined_data_part_summ %>%
+  filter(material_simple == "plastic")
+
+# Summarize the count of plastic by material_class
+plastic_class_summary <- plastic_data %>%
+  group_by(material_class) %>%
+  summarise(total_plastic_count = sum(count)) %>%
+  arrange(desc(total_plastic_count))  # Arrange by count from high to low
+
+plastic_histogram <- ggplot(plastic_class_summary, aes(x = reorder(material_class, -total_plastic_count), y = total_plastic_count, fill = material_class)) +
+  geom_bar(stat = "identity", color = "black") +
+  labs(x = "Plastic type", y = "Total Count") +
+  theme_classic(base_size = 14) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1),  # Adjust vjust to move labels closer
+        legend.position = "none")  # Remove the legend
+
+
+
+# Display the plot
+plastic_histogram
+
+ggsave("plastic_histogram.pdf", width = 18, height = 8)
+
+```
+
+
+Details on small plastic shape
+
+```{r}
+ggplot(Part_dets, aes(x = min_length_um, y = max_length_um, color = material_simple)) +
+  geom_point(alpha = 0.5) +  # Set alpha to 0.5 for 50% transparency
+  scale_x_log10() +  # Use log scale for x-axis due to potential large range
+  scale_y_log10() +  # Use log scale for y-axis due to potential large range
+  labs(x = "Minimum Length (µm)", 
+       y = "Maximum Length (µm)", 
+       color = "Material Type",
+       title = "Marticle Max Length vs Min Length") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+
+
+
+ggplot(Part_dets, aes(x = area_um2, y = perimeter_um, color = material_simple)) +
+  geom_point(alpha = 0.5) +  # Set alpha to 0.5 for 50% transparency
+  scale_x_log10() +  # Use log scale for x-axis due to potential large range
+  scale_y_log10() +  # Use log scale for y-axis due to potential large range
+  labs(x = "Area (µm^2)", 
+       y = "Perimeter (µm)", 
+       color = "Material Type",
+       title = "Particle area vs perimeter") +
+  theme_minimal() +
+  theme(legend.position = "right")
+
+```
+Aspect ratio plot
+```{r}
+
+# Filter the data for only plastic rows
+filtered_data <- Part_dets %>%
+  filter(material_simple == "plastic",
+         !sample_type %in% c("lab spike & recovery", "sediment")) %>% 
+    mutate(sample_type = factor(sample_type, levels = c(
+    "river water", "ocean water", "beach sand", "field blank", "lab blank"
+  )))
+
+# Calculate the median aspect_ratio for plastic
+median_aspect_ratio <- median(filtered_data$aspect_ratio, na.rm = TRUE)
+
+# Filter out rows where sample_type is NA
+filtered_data_nonNA <- filtered_data %>%
+  filter(!is.na(sample_type))
+
+# Create the density plot without NA facets
+aspect_ratio_density_plot <- ggplot(filtered_data_nonNA, aes(x = aspect_ratio, fill = material_simple, color = material_simple)) +
+  geom_density(alpha = 0.4) +
+  geom_rug(aes(color = material_simple), sides = "b", size = 0.8) +
+  facet_wrap(. ~ sample_type) +
+  xlim(1, 10) +
+  labs(x = "Aspect Ratio", y = "Density", title = "Density Plot of Microplastic Aspect Ratio") +
+  theme_classic(base_size = 14)
+
+# Display the plot
+aspect_ratio_density_plot
+
+
+
+# Calculate the median aspect_ratio for plastic
+median_circularity <- median(filtered_data$circularity, na.rm = TRUE)
+
+# Filter out rows where sample_type is NA
+filtered_data_nonNA <- filtered_data %>%
+  filter(!is.na(sample_type))
+
+# Create the density plot without NA facets
+circularity_density_plot <- ggplot(filtered_data_nonNA, aes(x = circularity, fill = material_simple, color = material_simple)) +
+  geom_density(alpha = 0.4) +
+  geom_rug(aes(color = material_simple), sides = "b", size = 0.8) +
+  facet_wrap(. ~ sample_type) +
+  labs(x = "Circularity", y = "Density", title = "Density Plot of Microplastic Circularity") + 
+  theme_classic(base_size = 14)
+
+circularity_density_plot
+
+```
+
+
+
+
+
+

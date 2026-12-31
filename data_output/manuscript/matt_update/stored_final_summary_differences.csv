@@ -1,0 +1,23 @@
+Client_ID_MSSupdate,material_class,material_simple,sample_or_blank,sample_type,sample_location_stored,count_stored,sample_prop_stored,extrap_count_stored,extrap_conc_PPL_stored,transect_level_stored,sample_depth_general_stored,old_id,sample_location_rebuilt,count_rebuilt,sample_prop_rebuilt,extrap_count_rebuilt,extrap_conc_PPL_rebuilt,transect_level_rebuilt,sample_depth_general_rebuilt,different_sample_location,different_count,different_sample_prop,different_extrap_count,different_extrap_conc_PPL,different_transect_level,different_sample_depth_general,different_id
+CRR20240904_AirBlank,mineral,mineral,blank,field blank,,3,1,3,,,,CR20240904_AirBlank,Carmel,3,1,3,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+CRR20240904_AirBlank,organic matter,organic matter,blank,field blank,,7,1,7,,,,CR20240904_AirBlank,Carmel,7,1,7,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+CRR20240904_AirBlank,poly(esters/ethers/diglycidylethers/terephthalates)s,plastic,blank,field blank,,1,1,1,,,,CR20240904_AirBlank,Carmel,1,1,1,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+CRR20240904_AirBlank,"polystyrenes (polyphenylethylenes, -methylstyrene)",plastic,blank,field blank,,3,1,3,,,,CR20240904_AirBlank,Carmel,3,1,3,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+PRB20250709 Airblank,mineral,mineral,blank,field blank,,6,1,6,,,,PRB20250709 Airblank,Pajaro,6,1,6,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE
+PRB20250709 Airblank,organic matter,organic matter,blank,field blank,,12,1,12,,,,PRB20250709 Airblank,Pajaro,12,1,12,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE
+SLR20240903_AirBlank,mineral,mineral,blank,field blank,,703,1,703,,,,SL20240903_AirBlank,San Lorenzo,703,1,703,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_AirBlank,mineral,mineral,blank,field blank,,3,1,3,,,,SR20240904_AirBlank,Salinas,3,1,3,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_AirBlank,organic matter,organic matter,blank,field blank,,5,1,5,,,,SR20240904_AirBlank,Salinas,5,1,5,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_AirBlank,poly(ethylene),plastic,blank,field blank,,2,1,2,,,,SR20240904_AirBlank,Salinas,2,1,2,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_AirBlank,poly(propylene),plastic,blank,field blank,,3,1,3,,,,SR20240904_AirBlank,Salinas,3,1,3,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_AirBlank,polyhaloolefins (vinylhalides),plastic,blank,field blank,,3,1,3,,,,SR20240904_AirBlank,Salinas,3,1,3,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,mineral,mineral,blank,field blank,,28,1,28,,,,SR20240904_WaterBlank,Salinas,28,1,28,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,organic matter,organic matter,blank,field blank,,22,1,22,,,,SR20240904_WaterBlank,Salinas,22,1,22,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,poly(acrylamide/amid)s,plastic,blank,field blank,,17,1,17,,,,SR20240904_WaterBlank,Salinas,17,1,17,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,poly(esters/ethers/diglycidylethers/terephthalates)s,plastic,blank,field blank,,5,1,5,,,,SR20240904_WaterBlank,Salinas,5,1,5,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,poly(ethylene),plastic,blank,field blank,,9,1,9,,,,SR20240904_WaterBlank,Salinas,9,1,9,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,poly(propylene),plastic,blank,field blank,,19,1,19,,,,SR20240904_WaterBlank,Salinas,19,1,19,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,poly(tetrafluoroethylene),plastic,blank,field blank,,1,1,1,,,,SR20240904_WaterBlank,Salinas,1,1,1,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,polyhaloolefins (vinylhalides),plastic,blank,field blank,,3,1,3,,,,SR20240904_WaterBlank,Salinas,3,1,3,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,"polystyrenes (polyphenylethylenes, -methylstyrene)",plastic,blank,field blank,,1,1,1,,,,SR20240904_WaterBlank,Salinas,1,1,1,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE
+SRR20240904_WaterBlank,polyurethanes (isocyanates),plastic,blank,field blank,,4,1,4,,,,SR20240904_WaterBlank,Salinas,4,1,4,,,,TRUE,FALSE,FALSE,FALSE,FALSE,FALSE,FALSE,TRUE

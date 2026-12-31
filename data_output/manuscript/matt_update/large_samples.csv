@@ -1,0 +1,112 @@
+reading,id,river,depth,date,observed_particles,conc_L
+current,CRR20231207LD,Carmel,subsurface,2023-12-07,9,0.045
+current,CRR20240116LS,Carmel,surface,2024-01-16,2,0.01
+current,CRR20240124LD,Carmel,subsurface,2024-01-24,2,0.01
+current,CRR20240124LS,Carmel,surface,2024-01-24,2,0.01
+current,CRR20240206LD,Carmel,subsurface,2024-02-06,16,0.08
+current,CRR20240206LS,Carmel,surface,2024-02-06,5,0.025
+current,CRR20240506LS,Carmel,surface,2024-05-06,2,0.01
+current,CRR20240506LS_2,Carmel,subsurface,2024-05-06,3,0.015
+current,CRR20250214LD,Carmel,subsurface,2025-02-14,2,0.01
+current,CRR20250214LS,Carmel,surface,2025-02-14,0,0
+current,CRR20250313LD,Carmel,subsurface,2025-03-13,4,0.02
+current,CRR20250313LS,Carmel,surface,2025-03-13,6,0.03
+current,CRR20250318LD,Carmel,subsurface,2025-03-18,0,0
+current,CRR20250318LS,Carmel,surface,2025-03-18,0,0
+current,PRR20231218LD,Pajaro,subsurface,2023-12-18,3,0.015
+current,PRR20240123LD,Pajaro,subsurface,2024-01-23,6,0.03
+current,PRR20240123LS,Pajaro,surface,2024-01-23,3,0.015
+current,PRR20240208LD,Pajaro,subsurface,2024-02-08,5,0.025
+current,PRR20240208LS,Pajaro,surface,2024-02-08,6,0.03
+current,PRR20240501LD,Pajaro,subsurface,2024-05-01,5,0.025
+current,PRR20240501LS,Pajaro,surface,2024-05-01,4,0.02
+current,PRR20250207LD,Pajaro,subsurface,2025-02-07,5,0.025
+current,PRR20250207LS,Pajaro,surface,2025-02-07,5,0.025
+current,PRR20250218LD,Pajaro,subsurface,2025-02-18,2,0.01
+current,PRR20250218LS,Pajaro,surface,2025-02-18,2,0.01
+current,PRR20250306LD,Pajaro,subsurface,2025-03-06,8,0.04
+current,PRR20250306LS,Pajaro,surface,2025-03-06,4,0.02
+current,SLR20231220LD,San Lorenzo,subsurface,2023-12-20,1,0.005
+current,SLR20240122LD,San Lorenzo,subsurface,2024-01-22,1,0.005
+current,SLR20240122LS,San Lorenzo,surface,2024-01-22,3,0.015
+current,SLR20240330LD,San Lorenzo,subsurface,2024-03-30,1,0.005
+current,SLR20240330LS,San Lorenzo,surface,2024-03-30,1,0.005
+current,SLR20240430LD,San Lorenzo,subsurface,2024-04-30,5,0.025
+current,SLR20240430LS,San Lorenzo,surface,2024-04-30,0,0
+current,SLR20250205LD,San Lorenzo,subsurface,2025-02-05,2,0.01
+current,SLR20250205LS,San Lorenzo,surface,2025-02-05,1,0.005
+current,SLR20250220LD,San Lorenzo,subsurface,2025-02-20,1,0.005
+current,SLR20250220LS,San Lorenzo,surface,2025-02-20,5,0.025
+current,SLR20250308LD,San Lorenzo,subsurface,2025-03-08,23,0.115
+current,SLR20250308LS,San Lorenzo,surface,2025-03-08,1,0.005
+current,SRR20231207LD,Salinas,subsurface,2023-12-07,6,0.03
+current,SRR20231207LS,Salinas,surface,2023-12-07,7,0.035
+current,SRR20240205LD,Salinas,subsurface,2024-02-05,15,0.075
+current,SRR20240205LS,Salinas,surface,2024-02-05,2,0.01
+current,SRR20240221LD,Salinas,subsurface,2024-02-21,16,0.08
+current,SRR20240221LS,Salinas,surface,2024-02-21,4,0.02
+current,SRR20240303LD,Salinas,subsurface,2024-03-03,0,0
+current,SRR20240303LS,Salinas,surface,2024-03-03,5,0.025
+current,SRR20240429LD,Salinas,subsurface,2024-04-29,1,0.005
+current,SRR20240429LS,Salinas,surface,2024-04-29,1,0.005
+current,SRR20250303LD,Salinas,subsurface,2025-03-03,1,0.005
+current,SRR20250303LS,Salinas,surface,2025-03-03,3,0.015
+current,SRR20250314LD,Salinas,subsurface,2025-03-14,4,0.02
+current,SRR20250314LS,Salinas,surface,2025-03-14,3,0.015
+current,SRR20250403LD,Salinas,subsurface,2025-04-03,6,0.03
+current,SRR20250403LS,Salinas,surface,2025-04-03,6,0.03
+corrected,CRR20231207LD,Carmel,subsurface,2023-12-07,9,0.045
+corrected,CRR20240116LS,Carmel,surface,2024-01-16,2,0.01
+corrected,CRR20240124LD,Carmel,subsurface,2024-01-24,2,0.01
+corrected,CRR20240124LS,Carmel,surface,2024-01-24,2,0.01
+corrected,CRR20240206LD,Carmel,subsurface,2024-02-06,16,0.08
+corrected,CRR20240206LS,Carmel,surface,2024-02-06,5,0.025
+corrected,CRR20240506LS,Carmel,surface,2024-05-06,5,0.025
+corrected,CRR20250214LD,Carmel,subsurface,2025-02-14,2,0.01
+corrected,CRR20250214LS,Carmel,surface,2025-02-14,0,0
+corrected,CRR20250313LD,Carmel,subsurface,2025-03-13,4,0.02
+corrected,CRR20250313LS,Carmel,surface,2025-03-13,6,0.03
+corrected,CRR20250318LD,Carmel,subsurface,2025-03-18,0,0
+corrected,CRR20250318LS,Carmel,surface,2025-03-18,0,0
+corrected,PRR20231218LD,Pajaro,subsurface,2023-12-18,3,0.015
+corrected,PRR20240123LD,Pajaro,subsurface,2024-01-23,6,0.03
+corrected,PRR20240123LS,Pajaro,surface,2024-01-23,3,0.015
+corrected,PRR20240208LD,Pajaro,subsurface,2024-02-08,5,0.025
+corrected,PRR20240208LS,Pajaro,surface,2024-02-08,6,0.03
+corrected,PRR20240501LD,Pajaro,subsurface,2024-05-01,5,0.025
+corrected,PRR20240501LS,Pajaro,surface,2024-05-01,4,0.02
+corrected,PRR20250207LD,Pajaro,subsurface,2025-02-07,5,0.025
+corrected,PRR20250207LS,Pajaro,surface,2025-02-07,5,0.025
+corrected,PRR20250218LD,Pajaro,subsurface,2025-02-18,2,0.01
+corrected,PRR20250218LS,Pajaro,surface,2025-02-18,2,0.01
+corrected,PRR20250306LD,Pajaro,subsurface,2025-03-06,8,0.04
+corrected,PRR20250306LS,Pajaro,surface,2025-03-06,4,0.02
+corrected,SLR20231220LD,San Lorenzo,subsurface,2023-12-20,1,0.005
+corrected,SLR20240122LD,San Lorenzo,subsurface,2024-01-22,1,0.005
+corrected,SLR20240122LS,San Lorenzo,surface,2024-01-22,3,0.015
+corrected,SLR20240330LD,San Lorenzo,subsurface,2024-03-30,1,0.005
+corrected,SLR20240330LS,San Lorenzo,surface,2024-03-30,1,0.005
+corrected,SLR20240430LD,San Lorenzo,subsurface,2024-04-30,5,0.025
+corrected,SLR20240430LS,San Lorenzo,surface,2024-04-30,0,0
+corrected,SLR20250205LD,San Lorenzo,subsurface,2025-02-05,2,0.01
+corrected,SLR20250205LS,San Lorenzo,surface,2025-02-05,1,0.005
+corrected,SLR20250220LD,San Lorenzo,subsurface,2025-02-20,1,0.005
+corrected,SLR20250220LS,San Lorenzo,surface,2025-02-20,5,0.025
+corrected,SLR20250308LD,San Lorenzo,subsurface,2025-03-08,23,0.115
+corrected,SLR20250308LS,San Lorenzo,surface,2025-03-08,1,0.005
+corrected,SRR20231207LD,Salinas,subsurface,2023-12-07,6,0.03
+corrected,SRR20231207LS,Salinas,surface,2023-12-07,7,0.035
+corrected,SRR20240205LD,Salinas,subsurface,2024-02-05,15,0.075
+corrected,SRR20240205LS,Salinas,surface,2024-02-05,2,0.01
+corrected,SRR20240221LD,Salinas,subsurface,2024-02-21,16,0.08
+corrected,SRR20240221LS,Salinas,surface,2024-02-21,4,0.02
+corrected,SRR20240303LD,Salinas,subsurface,2024-03-03,0,0
+corrected,SRR20240303LS,Salinas,surface,2024-03-03,5,0.025
+corrected,SRR20240429LD,Salinas,subsurface,2024-04-29,1,0.005
+corrected,SRR20240429LS,Salinas,surface,2024-04-29,1,0.005
+corrected,SRR20250303LD,Salinas,subsurface,2025-03-03,1,0.005
+corrected,SRR20250303LS,Salinas,surface,2025-03-03,3,0.015
+corrected,SRR20250314LD,Salinas,subsurface,2025-03-14,4,0.02
+corrected,SRR20250314LS,Salinas,surface,2025-03-14,3,0.015
+corrected,SRR20250403LD,Salinas,subsurface,2025-04-03,6,0.03
+corrected,SRR20250403LS,Salinas,surface,2025-04-03,6,0.03

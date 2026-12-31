@@ -1,0 +1,141 @@
+export,season,scenario,note,river,volume_L,particles
+January,Season 1,Constant concentration,R3 concentration assumptions,San Lorenzo,136725677596.60416,66953411657.5711
+January,Season 1,Constant concentration,R3 concentration assumptions,Pajaro,188646279434.7264,107528379277.79404
+January,Season 1,Constant concentration,R3 concentration assumptions,Salinas,289356687598.91327,57774885290.583015
+January,Season 1,Constant concentration,R3 concentration assumptions,Carmel,117460981079.21664,50377709662.86403
+January,Season 1,Constant concentration,R3 concentration assumptions,Total,732189625709.4604,282634385888.8122
+January,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,San Lorenzo,136725677596.60416,66953411657.5711
+January,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,Pajaro,188646279434.7264,107528379277.79404
+January,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,Salinas,289356687598.91327,57774885290.583015
+January,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,Carmel,117460981079.21664,11913899509.463404
+January,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,Total,732189625709.4604,244170575735.41156
+January,Season 1,Without scans before density separation,R3 concentration assumptions,San Lorenzo,136725677596.60416,66953411657.5711
+January,Season 1,Without scans before density separation,R3 concentration assumptions,Pajaro,188646279434.7264,94912659340.59671
+January,Season 1,Without scans before density separation,R3 concentration assumptions,Salinas,289356687598.91327,42438980847.840614
+January,Season 1,Without scans before density separation,R3 concentration assumptions,Carmel,117460981079.21664,30148318476.998936
+January,Season 1,Without scans before density separation,R3 concentration assumptions,Total,732189625709.4604,234453370323.00735
+January,Season 1,Both exclusions,R3 concentration assumptions,San Lorenzo,136725677596.60416,66953411657.5711
+January,Season 1,Both exclusions,R3 concentration assumptions,Pajaro,188646279434.7264,94912659340.59671
+January,Season 1,Both exclusions,R3 concentration assumptions,Salinas,289356687598.91327,42438980847.840614
+January,Season 1,Both exclusions,R3 concentration assumptions,Carmel,117460981079.21664,11913899509.463404
+January,Season 1,Both exclusions,R3 concentration assumptions,Total,732189625709.4604,216218951355.47183
+January,Season 1,Interpolated between sample dates,R3 concentration assumptions,San Lorenzo,136725677596.60416,45933076088.3083
+January,Season 1,Interpolated between sample dates,R3 concentration assumptions,Pajaro,188646279434.7264,37305022846.29861
+January,Season 1,Interpolated between sample dates,R3 concentration assumptions,Salinas,289356687598.91327,41204851953.160866
+January,Season 1,Interpolated between sample dates,R3 concentration assumptions,Carmel,117460981079.21664,13727236946.531563
+January,Season 1,Interpolated between sample dates,R3 concentration assumptions,Total,732189625709.4604,138170187834.29932
+January,Season 1,Capped rating curve,R3 concentration assumptions,San Lorenzo,136725677596.60416,62249361980.40877
+January,Season 1,Capped rating curve,R3 concentration assumptions,Pajaro,188646279434.7264,52318373888.75007
+January,Season 1,Capped rating curve,R3 concentration assumptions,Salinas,289356687598.91327,68192788339.40928
+January,Season 1,Capped rating curve,R3 concentration assumptions,Carmel,117460981079.21664,22195918317.725857
+January,Season 1,Capped rating curve,R3 concentration assumptions,Total,732189625709.4604,204956442526.29398
+January,Season 1,Supply-limited curve,R3 concentration assumptions,San Lorenzo,136725677596.60416,80077318314.38681
+January,Season 1,Supply-limited curve,R3 concentration assumptions,Pajaro,188646279434.7264,71229514857.04669
+January,Season 1,Supply-limited curve,R3 concentration assumptions,Salinas,289356687598.91327,75342356854.65059
+January,Season 1,Supply-limited curve,R3 concentration assumptions,Carmel,117460981079.21664,22632289869.16262
+January,Season 1,Supply-limited curve,R3 concentration assumptions,Total,732189625709.4604,249281479895.2467
+January,Season 2,Constant concentration,Extended from Season 1,San Lorenzo,67086473598.80064,30468440092.788624
+January,Season 2,Constant concentration,Extended from Season 1,Pajaro,56945238412.97664,12195771893.445831
+January,Season 2,Constant concentration,Extended from Season 1,Salinas,22504282807.76064,5331091487.290743
+January,Season 2,Constant concentration,Extended from Season 1,Carmel,41691510982.5984,8907661004.28291
+January,Season 2,Constant concentration,Extended from Season 1,Total,188227505802.13632,56902964477.808105
+January,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,San Lorenzo,67086473598.80064,30468440092.788624
+January,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,Pajaro,56945238412.97664,12195771893.445831
+January,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,Salinas,22504282807.76064,5331091487.290743
+January,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,Carmel,41691510982.5984,8907661004.28291
+January,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,Total,188227505802.13632,56902964477.808105
+January,Season 2,Without scans before density separation,Extended from Season 1,San Lorenzo,67086473598.80064,30468440092.788624
+January,Season 2,Without scans before density separation,Extended from Season 1,Pajaro,56945238412.97664,12195771893.445831
+January,Season 2,Without scans before density separation,Extended from Season 1,Salinas,22504282807.76064,5331091487.290743
+January,Season 2,Without scans before density separation,Extended from Season 1,Carmel,41691510982.5984,8907661004.28291
+January,Season 2,Without scans before density separation,Extended from Season 1,Total,188227505802.13632,56902964477.808105
+January,Season 2,Both exclusions,Extended from Season 1,San Lorenzo,67086473598.80064,30468440092.788624
+January,Season 2,Both exclusions,Extended from Season 1,Pajaro,56945238412.97664,12195771893.445831
+January,Season 2,Both exclusions,Extended from Season 1,Salinas,22504282807.76064,5331091487.290743
+January,Season 2,Both exclusions,Extended from Season 1,Carmel,41691510982.5984,8907661004.28291
+January,Season 2,Both exclusions,Extended from Season 1,Total,188227505802.13632,56902964477.808105
+January,Season 2,Interpolated between sample dates,Extended from Season 1,San Lorenzo,67086473598.80064,28398090679.64826
+January,Season 2,Interpolated between sample dates,Extended from Season 1,Pajaro,56945238412.97664,11612148363.50651
+January,Season 2,Interpolated between sample dates,Extended from Season 1,Salinas,22504282807.76064,5456229897.998769
+January,Season 2,Interpolated between sample dates,Extended from Season 1,Carmel,41691510982.5984,8698952522.175407
+January,Season 2,Interpolated between sample dates,Extended from Season 1,Total,188227505802.13632,54165421463.32894
+January,Season 2,Capped rating curve,Extended from Season 1,San Lorenzo,67086473598.80064,34403012421.71611
+January,Season 2,Capped rating curve,Extended from Season 1,Pajaro,56945238412.97664,19533886885.014503
+January,Season 2,Capped rating curve,Extended from Season 1,Salinas,22504282807.76064,8199266620.538982
+January,Season 2,Capped rating curve,Extended from Season 1,Carmel,41691510982.5984,9373096265.091637
+January,Season 2,Capped rating curve,Extended from Season 1,Total,188227505802.13632,71509262192.36124
+January,Season 2,Supply-limited curve,Extended from Season 1,San Lorenzo,67086473598.80064,30167089311.33522
+January,Season 2,Supply-limited curve,Extended from Season 1,Pajaro,56945238412.97664,13175298584.783531
+January,Season 2,Supply-limited curve,Extended from Season 1,Salinas,22504282807.76064,7005514438.941927
+January,Season 2,Supply-limited curve,Extended from Season 1,Carmel,41691510982.5984,5824095989.293428
+January,Season 2,Supply-limited curve,Extended from Season 1,Total,188227505802.13632,56171998324.35411
+June,Season 1,Constant concentration,R3 concentration assumptions,San Lorenzo,136725677596.60416,46239684989.09036
+June,Season 1,Constant concentration,R3 concentration assumptions,Pajaro,188646279434.7264,41030565777.05299
+June,Season 1,Constant concentration,R3 concentration assumptions,Salinas,289356687598.91327,28646312072.292416
+June,Season 1,Constant concentration,R3 concentration assumptions,Carmel,117460981079.21664,8483293077.943425
+June,Season 1,Constant concentration,R3 concentration assumptions,Total,732189625709.4604,124399855916.3792
+June,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,San Lorenzo,136725677596.60416,46239684989.09036
+June,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,Pajaro,188646279434.7264,41030565777.05299
+June,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,Salinas,289356687598.91327,28646312072.292416
+June,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,Carmel,117460981079.21664,4278935739.3143206
+June,Season 1,Without Carmel samples of 7 Dec 2023,R3 concentration assumptions,Total,732189625709.4604,120195498577.75009
+June,Season 1,Without scans before density separation,R3 concentration assumptions,San Lorenzo,136725677596.60416,46239684989.09036
+June,Season 1,Without scans before density separation,R3 concentration assumptions,Pajaro,188646279434.7264,40676854003.112885
+June,Season 1,Without scans before density separation,R3 concentration assumptions,Salinas,289356687598.91327,27054850290.49839
+June,Season 1,Without scans before density separation,R3 concentration assumptions,Carmel,117460981079.21664,8589334241.417717
+June,Season 1,Without scans before density separation,R3 concentration assumptions,Total,732189625709.4604,122560723524.11935
+June,Season 1,Both exclusions,R3 concentration assumptions,San Lorenzo,136725677596.60416,46239684989.09036
+June,Season 1,Both exclusions,R3 concentration assumptions,Pajaro,188646279434.7264,40676854003.112885
+June,Season 1,Both exclusions,R3 concentration assumptions,Salinas,289356687598.91327,27054850290.49839
+June,Season 1,Both exclusions,R3 concentration assumptions,Carmel,117460981079.21664,4278935739.3143206
+June,Season 1,Both exclusions,R3 concentration assumptions,Total,732189625709.4604,118250325022.01596
+June,Season 1,Interpolated between sample dates,R3 concentration assumptions,San Lorenzo,136725677596.60416,21001719541.037125
+June,Season 1,Interpolated between sample dates,R3 concentration assumptions,Pajaro,188646279434.7264,15320449351.761803
+June,Season 1,Interpolated between sample dates,R3 concentration assumptions,Salinas,289356687598.91327,17854502375.627438
+June,Season 1,Interpolated between sample dates,R3 concentration assumptions,Carmel,117460981079.21664,4434895712.1664095
+June,Season 1,Interpolated between sample dates,R3 concentration assumptions,Total,732189625709.4604,58611566980.59277
+June,Season 1,Capped rating curve,R3 concentration assumptions,San Lorenzo,136725677596.60416,30065979301.983562
+June,Season 1,Capped rating curve,R3 concentration assumptions,Pajaro,188646279434.7264,24966310011.898018
+June,Season 1,Capped rating curve,R3 concentration assumptions,Salinas,289356687598.91327,31150637027.550255
+June,Season 1,Capped rating curve,R3 concentration assumptions,Carmel,117460981079.21664,9082884984.125128
+June,Season 1,Capped rating curve,R3 concentration assumptions,Total,732189625709.4604,95265811325.55696
+June,Season 1,Supply-limited curve,R3 concentration assumptions,San Lorenzo,136725677596.60416,31854843858.04528
+June,Season 1,Supply-limited curve,R3 concentration assumptions,Pajaro,188646279434.7264,24497823338.274067
+June,Season 1,Supply-limited curve,R3 concentration assumptions,Salinas,289356687598.91327,29813950602.67549
+June,Season 1,Supply-limited curve,R3 concentration assumptions,Carmel,117460981079.21664,6489308111.8529
+June,Season 1,Supply-limited curve,R3 concentration assumptions,Total,732189625709.4604,92655925910.84773
+June,Season 2,Constant concentration,Extended from Season 1,San Lorenzo,67086473598.80064,18504685634.335842
+June,Season 2,Constant concentration,Extended from Season 1,Pajaro,56945238412.97664,7687607185.751846
+June,Season 2,Constant concentration,Extended from Season 1,Salinas,22504282807.76064,2391339713.126196
+June,Season 2,Constant concentration,Extended from Season 1,Carmel,41691510982.5984,4321594796.197085
+June,Season 2,Constant concentration,Extended from Season 1,Total,188227505802.13632,32905227329.41097
+June,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,San Lorenzo,67086473598.80064,18504685634.335842
+June,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,Pajaro,56945238412.97664,7687607185.751846
+June,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,Salinas,22504282807.76064,2391339713.126196
+June,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,Carmel,41691510982.5984,4321594796.197085
+June,Season 2,Without Carmel samples of 7 Dec 2023,Extended from Season 1,Total,188227505802.13632,32905227329.41097
+June,Season 2,Without scans before density separation,Extended from Season 1,San Lorenzo,67086473598.80064,18504685634.335842
+June,Season 2,Without scans before density separation,Extended from Season 1,Pajaro,56945238412.97664,7687607185.751846
+June,Season 2,Without scans before density separation,Extended from Season 1,Salinas,22504282807.76064,2391339713.126196
+June,Season 2,Without scans before density separation,Extended from Season 1,Carmel,41691510982.5984,4321594796.197085
+June,Season 2,Without scans before density separation,Extended from Season 1,Total,188227505802.13632,32905227329.41097
+June,Season 2,Both exclusions,Extended from Season 1,San Lorenzo,67086473598.80064,18504685634.335842
+June,Season 2,Both exclusions,Extended from Season 1,Pajaro,56945238412.97664,7687607185.751846
+June,Season 2,Both exclusions,Extended from Season 1,Salinas,22504282807.76064,2391339713.126196
+June,Season 2,Both exclusions,Extended from Season 1,Carmel,41691510982.5984,4321594796.197085
+June,Season 2,Both exclusions,Extended from Season 1,Total,188227505802.13632,32905227329.41097
+June,Season 2,Interpolated between sample dates,Extended from Season 1,San Lorenzo,67086473598.80064,17993560234.399006
+June,Season 2,Interpolated between sample dates,Extended from Season 1,Pajaro,56945238412.97664,6960699395.720898
+June,Season 2,Interpolated between sample dates,Extended from Season 1,Salinas,22504282807.76064,2434329164.8322625
+June,Season 2,Interpolated between sample dates,Extended from Season 1,Carmel,41691510982.5984,4308895562.337939
+June,Season 2,Interpolated between sample dates,Extended from Season 1,Total,188227505802.13632,31697484357.290104
+June,Season 2,Capped rating curve,Extended from Season 1,San Lorenzo,67086473598.80064,16182090965.463465
+June,Season 2,Capped rating curve,Extended from Season 1,Pajaro,56945238412.97664,8918836315.709373
+June,Season 2,Capped rating curve,Extended from Season 1,Salinas,22504282807.76064,3434140539.3326855
+June,Season 2,Capped rating curve,Extended from Season 1,Carmel,41691510982.5984,3695677076.943327
+June,Season 2,Capped rating curve,Extended from Season 1,Total,188227505802.13632,32230744897.448853
+June,Season 2,Supply-limited curve,Extended from Season 1,San Lorenzo,67086473598.80064,17947608353.680252
+June,Season 2,Supply-limited curve,Extended from Season 1,Pajaro,56945238412.97664,7460640422.5891
+June,Season 2,Supply-limited curve,Extended from Season 1,Salinas,22504282807.76064,2956449443.1533136
+June,Season 2,Supply-limited curve,Extended from Season 1,Carmel,41691510982.5984,3277316555.0370812
+June,Season 2,Supply-limited curve,Extended from Season 1,Total,188227505802.13632,31642014774.459747

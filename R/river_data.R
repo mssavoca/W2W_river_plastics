@@ -10,6 +10,84 @@ RIVERS <- c("San Lorenzo", "Pajaro", "Salinas", "Carmel")
 SEGUR_BIN_UM <- 5          # bin width for the size-limit algorithm (pipeline setting)
 FIBER_FLOOR_UM <- 200      # short fibers are under-classified with 25 um pixels (AGENTS.md)
 SAMPLE_VOLUME_L <- 200
+RIVER_FIXED_WINDOW <- c(lo = 115, hi = 480)
+RIVER_PARTICLE_FILES <- c(january = "data_input/Part_dets_comb.rds",
+                          june = "data_input/Part_dets_final.rds")
+
+# Set W2W_PARTICLE_EXPORT to june only after the lab confirms the file is final.
+# W2W_SIZE_WINDOW selects derived or fixed_115_480. June defaults to the
+# existing manuscript window pending a decision on the new detection limits.
+river_setting <- function(name, default, choices) {
+  value <- Sys.getenv(name, unset = default)
+  if (!value %in% choices) stop(sprintf("%s must be %s.", name, paste(choices, collapse = " or ")), call. = FALSE)
+  value
+}
+
+river_particle_export <- function() {
+  river_setting("W2W_PARTICLE_EXPORT", "january", names(RIVER_PARTICLE_FILES))
+}
+
+river_size_window <- function() {
+  default <- if (river_particle_export() == "june") "fixed_115_480" else "derived"
+  river_setting("W2W_SIZE_WINDOW", default, c("derived", "fixed_115_480"))
+}
+
+river_particle_path <- function() RIVER_PARTICLE_FILES[[river_particle_export()]]
+
+river_output_path <- function(..., kind = c("data", "figures")) {
+  kind <- match.arg(kind)
+  folder <- if (kind == "data") "data_output" else "figures"
+  path <- file.path(folder, "manuscript")
+  if (river_particle_export() == "june") {
+    window <- if (river_size_window() == "derived") "window_derived" else "window_115_480"
+    path <- file.path(path, "revision4_june", window)
+  } else {
+    # Temporary parent for regression runs. June always uses its own tree.
+    scratch <- getOption("w2w.january_output_root")
+    if (!is.null(scratch)) path <- file.path(scratch, path)
+  }
+  file.path(path, ...)
+}
+
+river_figure_path <- function(...) river_output_path(..., kind = "figures")
+
+# Functions with explicit output arguments must also respect the June boundary.
+river_check_output <- function(path, kind = "data") {
+  if (river_particle_export() == "june") {
+    root <- as.character(fs::path_abs(river_output_path(kind = kind)))
+    target <- as.character(fs::path_abs(path))
+    if (!all(target == root | startsWith(target, paste0(root, "/")))) {
+      stop("June outputs must be inside ", root, call. = FALSE)
+    }
+  }
+  invisible(path)
+}
+
+june_water_blank_ids <- c("SLR20240122_WaterBlank", "SRR20240205_WaterBlank",
+                          "PRU20241204_WaterBlank")
+
+# Only the approved rules recorded in lab_raw/{sample_id_corrections,known_issues}.csv.
+# Keep client IDs verbatim for audit tables. fix_sample_id() and split-suffix
+# normalization handle the year typo and split samples when grouping river data.
+read_river_records <- function(path = river_particle_path(), export = river_particle_export()) {
+  rows <- readRDS(path)
+  if (export == "june") {
+    rows <- rows |> mutate(
+      Client_ID_MSSupdate = recode(Client_ID_MSSupdate,
+        "CR20240904_AirBlank" = "CRR20240904_AirBlank", "SR20240904_AirBlank" = "SRR20240904_AirBlank",
+        "SR20240904_WaterBlank" = "SRR20240904_WaterBlank", "SL20240903_AirBlank" = "SLR20240903_AirBlank"),
+      sample_type = if_else(Client_ID_MSSupdate %in% june_water_blank_ids, "field blank", sample_type),
+      sample_or_blank = if_else(Client_ID_MSSupdate %in% june_water_blank_ids, "blank", sample_or_blank))
+  }
+  rows
+}
+
+river_analysis_limits <- function(particles) {
+  if (river_size_window() == "fixed_115_480") RIVER_FIXED_WINDOW else size_limits(particles)
+}
+
+river_r3_settings <- function() river_particle_export() == "january" && river_size_window() == "derived"
+
 
 # SRR20230303SD is a year typo in the particle records: sampling began in December
 # 2023, the scan (MBMS_07A_110) is in the batch of February-March 2025 samples, and
@@ -30,7 +108,7 @@ add_sample_info <- function(d) {
 # One row per sample: the laboratory's 50-500 um summary (raw data; SI only) and
 # the aliquot factor that scales counted particles to the whole sample.
 read_river_samples <- function(path = "data_input/Part_dets_summ_final.rds") {
-  readRDS(path) |>
+  read_river_records(path) |>
     mutate(id = fix_sample_id(Client_ID_MSSupdate)) |>
     filter(sample_type == "river water", sample_or_blank == "sample",
            material_simple == "plastic", !str_detect(id, "Blank")) |>
@@ -43,8 +121,8 @@ read_river_samples <- function(path = "data_input/Part_dets_summ_final.rds") {
 
 # One row per QC-passed plastic particle in those samples (all lengths).
 read_river_particles <- function(samples = read_river_samples(),
-                                 path = "data_input/Part_dets_comb.rds") {
-  p <- readRDS(path) |> filter(!material_class %in% c("mineral", "organic matter"))
+                                 path = river_particle_path()) {
+  p <- read_river_records(path) |> filter(!material_class %in% c("mineral", "organic matter"))
   p <- p[spectra_qc_pass(p), ]
   assert_spectra_qc(p)
   p |>

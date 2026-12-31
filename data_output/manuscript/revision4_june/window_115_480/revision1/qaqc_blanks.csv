@@ -1,0 +1,42 @@
+"id","blank_type","in_main_basis","in_raw_basis","used","reason","n_window","plastic_count_raw","is_river_campaign","block","n_blanks","n_positive","mean_count","sd_count","median_count","max_count","lod_count","loq_count","p95_count","lod_L_200","loq_L_200","p95_L_200","scenario","n_excluded","excluded_ids","convention"
+"20240917_4ozWaterBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",2,2,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"CRO20250611 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",2,2,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"CRO20250611_WaterBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",0,1,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"CRR20240124_WaterBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",28,58,TRUE,"blank inventory",,,,,,,,,,,,,,,,
+"CRR20240904_AirBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",3,4,TRUE,"blank inventory",,,,,,,,,,,,,,,,
+"CRU20250711 Air blank","field blank",TRUE,TRUE,TRUE,"Present in both bases",2,4,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"PRB20250709 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",0,0,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"PRM20251202 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",1,1,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"PRO20250616 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",1,1,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"PRO20251210 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",3,5,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"PRU20241204_WaterBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",2,5,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"SLO202501/22 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",3,4,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"SLO20250616 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",1,4,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"SLR20240122_WaterBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",0,0,TRUE,"blank inventory",,,,,,,,,,,,,,,,
+"SLR20240903_AirBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",0,0,TRUE,"blank inventory",,,,,,,,,,,,,,,,
+"SLU20251202 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",1,1,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"SRO20250616 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",0,0,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"SRR20240205_WaterBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",0,0,TRUE,"blank inventory",,,,,,,,,,,,,,,,
+"SRR20240904_AirBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",3,8,TRUE,"blank inventory",,,,,,,,,,,,,,,,
+"SRR20240904_WaterBlank","field blank",TRUE,TRUE,TRUE,"Present in both bases",24,59,TRUE,"blank inventory",,,,,,,,,,,,,,,,
+"SRR20250403_blank","field blank",TRUE,TRUE,TRUE,"Present in both bases",8,27,TRUE,"blank inventory",,,,,,,,,,,,,,,,
+"SRU20251203 Airblank","field blank",TRUE,TRUE,TRUE,"Present in both bases",0,4,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstDS","lab blank",TRUE,TRUE,TRUE,"Present in both bases",0,1,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr","lab blank",TRUE,TRUE,TRUE,"Present in both bases",6,11,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_05AUG25","lab blank",TRUE,TRUE,TRUE,"Present in both bases",0,2,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_06MAY26","lab blank",TRUE,TRUE,TRUE,"Present in both bases",4,19,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_08JAN25_Redo","lab blank",TRUE,TRUE,TRUE,"Present in both bases",0,3,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_13MAR25","lab blank",TRUE,TRUE,TRUE,"Present in both bases",1,15,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_15AUG25","lab blank",TRUE,TRUE,TRUE,"Present in both bases",4,4,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_23JUL24","lab blank",TRUE,TRUE,TRUE,"Present in both bases",1,1,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_24APR26","lab blank",TRUE,TRUE,TRUE,"Present in both bases",0,0,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_27AUG25","lab blank",TRUE,TRUE,TRUE,"Present in both bases",1,2,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_29APR26","lab blank",TRUE,TRUE,TRUE,"Present in both bases",4,8,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_30JAN25_REDO","lab blank",TRUE,TRUE,TRUE,"Present in both bases",0,0,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+"MIPPR_PB_7FEB25","lab blank",TRUE,TRUE,TRUE,"Present in both bases",5,9,FALSE,"blank inventory",,,,,,,,,,,,,,,,
+,"field blank",,,,,,,,"blank statistics",22,15,3.81818181818182,7.42990331050568,1.5,28,26.1078917496988,78.1172149232386,23.2,0.130539458748494,0.390586074616193,0.116,"all measured",0,,"LOD = mean + 3 SD; LOQ = mean + 10 SD; robust LOD = empirical p95 (type 7)"
+,"field blank",,,,,,,,"blank statistics",21,14,2.66666666666667,5.22812904711937,1,24,18.3510538080248,54.9479571378604,8,0.0917552690401239,0.274739785689302,0.04,"remove maximum within each blank type (all ties)",1,"CRR20240124_WaterBlank","LOD = mean + 3 SD; LOQ = mean + 10 SD; robust LOD = empirical p95 (type 7)"
+,"lab blank",,,,,,,,"blank statistics",13,8,2,2.23606797749979,1,6,8.70820393249937,24.3606797749979,5.4,0.0435410196624968,0.121803398874989,0.027,"all measured",0,,"LOD = mean + 3 SD; LOQ = mean + 10 SD; robust LOD = empirical p95 (type 7)"
+,"lab blank",,,,,,,,"blank statistics",12,7,1.66666666666667,1.96946385566932,1,5,7.57505823367464,21.3613052233599,4.45,0.0378752911683732,0.1068065261168,0.02225,"remove maximum within each blank type (all ties)",1,"MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr","LOD = mean + 3 SD; LOQ = mean + 10 SD; robust LOD = empirical p95 (type 7)"
+,"pooled",,,,,,,,"blank statistics",35,23,3.14285714285714,6.05437545787127,1,28,21.305983516471,63.6866117215698,12.8,0.106529917582355,0.318433058607849,0.0639999999999998,"all measured",0,,"LOD = mean + 3 SD; LOQ = mean + 10 SD; robust LOD = empirical p95 (type 7)"
+,"pooled",,,,,,,,"blank statistics",33,21,2.3030303030303,4.31917851336374,1,24,15.2605658431215,45.4948154366677,6.2,0.0763028292156077,0.227474077183339,0.031,"remove maximum within each blank type (all ties)",2,"CRR20240124_WaterBlank | MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr","LOD = mean + 3 SD; LOQ = mean + 10 SD; robust LOD = empirical p95 (type 7)"

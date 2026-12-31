@@ -1,5 +1,7 @@
 # Revision 3: status against the decision on R2
 
+**Superseded 2026-12-31 by [REVISION_PLAN_R4.md](REVISION_PLAN_R4.md).** R3 numbers rest on the January particle export.
+
 Source: `Decision_Letter_on_Revision_R2_...docx` (minor revision, conditional). Status on 30 December 2026. The editor will consider acceptance without another full review if conditions 1–4 are closed; another round follows only if that changes the headline numbers or the polymer composition.
 
 ## Files

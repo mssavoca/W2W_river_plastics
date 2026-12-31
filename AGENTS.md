@@ -16,6 +16,7 @@ Read this before changing code, figures or manuscript text. README.md describes 
 | Numbers exported for the manuscript | `data_output/psd_rescaling_params.json` (report Appendix M), `data_output/rivm_benchmark_*_v1.csv`, `data_output/manuscript_slopes_by_metric_v1.csv`, `data_output/slope_literature_comparison_v1.csv` |
 | Word drafts (edited by people, not by code) | `docs/Savoca et al._*.docx` |
 | Co-author scripts (Figs 1–5, ANOVA, polymer stats, flux, large particles) | `*_MSS.R` in the repo root (not part of the pipeline) |
+| Standalone raw lab data, builder, worksheet extractor and audit | `data_input/lab_raw/` (source), `R/build_particle_files.R`, `tools/labguru/`, `R/matt_update_audit.R` |
 | Risk-paper draft (separate manuscript) | `docs/Manuscript.qmd` |
 | Tests | `tests/testthat/` |
 
@@ -77,6 +78,13 @@ Where these differ from Revision 2, they apply. Current files: `docs/*_R3_*.docx
 - **Polymer shares** of all particles are scaled for subsampling (38, 20, 16, 15%). Per-sample means are used only for comparisons with blanks.
 - **Tracked tables:** edit tables in place. A table deleted as a tracked change looks like an empty grid.
 - **Not in the paper without Win Cowger's agreement** (added to the list): polyamides on the two filters scanned at both stages (`separation_pairs.csv`).
+
+### Revision 4 (PI, 2026-12-31)
+
+- Current Word files: `docs/*_R4_*.docx`. Their particle numbers are still from January; `data_output/manuscript/revision4_june/sentence_changes.csv` lists what changes with June.
+- Leave January as the default until the Moore Institute confirms the June export is final. Then set `W2W_PARTICLE_EXPORT=june` for river-manuscript runs. `W2W_SIZE_WINDOW=fixed_115_480` preserves the R3 window (the June default). Use `derived` to evaluate the provisional 135–385 µm window. Both write under `data_output/manuscript/revision4_june/` and `figures/manuscript/revision4_june/` in separate window folders.
+- Keep the 57-sample cohort and the filed labels for containers 22, 38, 50 and 120. Wait for confirmation on the final window, sample inclusion, labels and spectra verification. Use all 22 measured field blanks in the June analyses.
+- The PI approved including the raw data and the LabGuru worksheet in the repository after removal of the folder hyperlink. Release and hygiene findings are in `docs/Reviews/REVISION_PLAN_R4.md`.
 
 ## Manuscript provenance workflow (mandatory)
 

@@ -1,0 +1,21 @@
+export,test,statistic_name,statistic,p,detail,n_dates,n_particles
+January,Silhouette width,mean silhouette width,0.21458462587115432,,2 clusters,25,3064
+January,Clusters of dates vs. river,adjusted Rand index,-0.01876172607879922,0.7835,2 clusters,25,3064
+January,Clusters of dates vs. river,adjusted Rand index,-0.07257103430972843,0.953,4 clusters,25,3064
+January,Cluster stability,mean adjusted Rand index,0.4109832569700813,,2 clusters,25,3064
+January,Variation among dates vs. counting noise,mean Hellinger distance,0.5481770555848862,9.99000999000999e-4,0.444 expected from counting,25,3064
+January,PERMANOVA by river,R2,0.10534777292654486,0.6372,polymer and shape,25,3064
+January,PERMANOVA by river,R2,0.10910037106124748,0.5831,"polymer, shape and size",25,3064
+January,Random forest,share of dates assigned to the right river,0.096,0.8154613466334164,0.19 expected by chance,25,3064
+January,Power of the PERMANOVA,power,0.7,,10% of particles river-specific,25,3064
+January,Power of the PERMANOVA,power,1,,20% of particles river-specific,25,3064
+June,Silhouette width,mean silhouette width,0.17973788737471189,,2 clusters,21,1320
+June,Clusters of dates vs. river,adjusted Rand index,-0.017528858486532697,0.86240000000000006,2 clusters,21,1320
+June,Clusters of dates vs. river,adjusted Rand index,-0.04472661802331089,0.9424,4 clusters,21,1320
+June,Cluster stability,mean adjusted Rand index,0.09295903410718434,,2 clusters,21,1320
+June,Variation among dates vs. counting noise,mean Hellinger distance,0.6552100429661609,9.99000999000999e-4,0.528 expected from counting,21,1320
+June,PERMANOVA by river,R2,0.21711417871206962,0.0435,polymer and shape,21,1320
+June,PERMANOVA by river,R2,0.20255857620791853,0.083,"polymer, shape and size",21,1320
+June,Random forest,share of dates assigned to the right river,0.3571428571428571,0.04239401496259352,0.18 expected by chance,21,1320
+June,Power of the PERMANOVA,power,0.9933333333333333,,10% of particles river-specific,21,1320
+June,Power of the PERMANOVA,power,1,,20% of particles river-specific,21,1320

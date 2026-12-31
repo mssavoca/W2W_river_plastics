@@ -1,0 +1,25 @@
+id,previous_summary_count,previous_particle_count,old_rows,old_scan,old_recorded_types,old_plastic_all,old_plastic_window,old_confident_all,old_confident_window,old_qc_all,old_qc_window,new_rows,new_scan,new_recorded_types,new_plastic_all,new_plastic_window,new_confident_all,new_confident_window,new_qc_all,new_qc_window,Matt_list,water,previously_summary_only,newly_measured,excluded_by_Matt
+20240917_4ozWaterBlank,2,3,13,MBMS_03_SL_4OZBLNK,field blank,3,3,3,3,3,3,6,MBMS_03_SL_4OZBLNK_REDO5,field blank,2,2,2,2,2,2,FALSE,TRUE,FALSE,FALSE,FALSE
+CRO20250611 Airblank,2,,,,,,,,,,,7,MBMS_11A_S06,field blank,2,2,2,2,2,2,FALSE,FALSE,TRUE,TRUE,FALSE
+CRO20250611_WaterBlank,1,,,,,,,,,,,4,MBMS_11A_S03,field blank,1,0,1,0,1,0,FALSE,TRUE,TRUE,TRUE,FALSE
+CRR20231207_WaterBlank,,,,,,,,,,,,,,,,,,,,,FALSE,TRUE,FALSE,FALSE,TRUE
+CRR20240124_WaterBlank,58,45,188,MBMS_06_42_1of2 | MBMS_06_42_2of2,field blank,104,49,100,46,97,45,138,MBMS_06_42_1of2 | MBMS_06_42_2of2,field blank,58,30,58,30,54,28,TRUE,TRUE,FALSE,FALSE,FALSE
+CRR20240904_AirBlank,4,4,36,MBMS_03_CR_ARBLNK,field blank,9,5,8,4,8,4,14,MBMS_03_CR_ARBLNK,field blank,4,3,4,3,4,3,TRUE,FALSE,FALSE,FALSE,FALSE
+CRU20250711 Air blank,4,,,,,,,,,,,10,MBMS_11A_S10,field blank,4,2,4,2,4,2,FALSE,FALSE,TRUE,TRUE,FALSE
+PRB20250709 Airblank,0,,,,,,,,,,,18,MBMS_11A_S11,field blank,0,0,0,0,0,0,FALSE,FALSE,TRUE,TRUE,FALSE
+PRM20251202 Airblank,1,,,,,,,,,,,10,MBMS_11B_S18,field blank,1,1,1,1,1,1,FALSE,FALSE,TRUE,TRUE,FALSE
+PRO20250616 Airblank,1,,,,,,,,,,,8,MBMS_11B_S22,field blank,1,1,1,1,1,1,FALSE,FALSE,TRUE,TRUE,FALSE
+PRO20251210 Airblank,5,,,,,,,,,,,12,MBMS_11B_S21,field blank,5,3,5,3,5,3,FALSE,FALSE,TRUE,TRUE,FALSE
+PRU20241204_WaterBlank,5,6,746,MBMS_06_WaterBlank_1of2 | MBMS_06_WaterBlank_2of2,field blank,24,12,17,9,11,6,332,MBMS_06_WaterBlank_1of2_Redo | MBMS_06_WaterBlank_2of2_Redo,beach sand,5,2,5,2,5,2,FALSE,TRUE,FALSE,FALSE,FALSE
+SLO202501/22 Airblank,4,,,,,,,,,,,23,MBMS_11C_S34,field blank,4,3,4,3,4,3,FALSE,FALSE,TRUE,TRUE,FALSE
+SLO20250616 Airblank,4,,,,,,,,,,,9,MBMS_11B_S33,field blank,4,1,4,1,4,1,FALSE,FALSE,TRUE,TRUE,FALSE
+SLR20240122SS_AirBlank,,,,,,,,,,,,,,,,,,,,,TRUE,FALSE,FALSE,FALSE,FALSE
+SLR20240122_WaterBlank,0,0,13,MBMS_06_30_1of1,field blank,3,0,3,0,3,0,6,MBMS_06_30_1of1,river water,0,0,0,0,0,0,TRUE,TRUE,FALSE,FALSE,FALSE
+SLR20240903_AirBlank,0,0,449,MBMS_03_SLAIRBLANK,field blank,2,0,1,0,0,0,703,MBMS_03_SLAIRBLANK,field blank,0,0,0,0,0,0,TRUE,FALSE,FALSE,FALSE,FALSE
+SLU20251202 Airblank,1,,,,,,,,,,,6,MBMS_11C_S39,field blank,1,1,1,1,1,1,FALSE,FALSE,TRUE,TRUE,FALSE
+SRO20250616 Airblank,0,,,,,,,,,,,9,MBMS_11C_S44,field blank,0,0,0,0,0,0,FALSE,FALSE,TRUE,TRUE,FALSE
+SRR20240205_WaterBlank,0,0,12,MBMS_06_44_1of1,field blank,0,0,0,0,0,0,4,MBMS_06_44_1of1,river water,0,0,0,0,0,0,TRUE,TRUE,FALSE,FALSE,FALSE
+SRR20240904_AirBlank,8,6,28,MBMS_03_SRAIRBLANK,field blank,13,7,13,7,12,6,16,MBMS_03_SRAIRBLANK_REDO,field blank,8,3,8,3,8,3,TRUE,FALSE,FALSE,FALSE,FALSE
+SRR20240904_WaterBlank,59,45,177,MBMS_03_SRWATERBLANK_1OF2 | MBMS_03_SRWATERBLANK_2OF2,field blank,102,50,100,49,94,45,109,MBMS_03_SRWATERBLANK_1OF2 | MBMS_03_SRWATERBLANK_2OF2,field blank,59,29,59,29,51,24,FALSE,TRUE,FALSE,FALSE,FALSE
+SRR20250403_blank,27,,,,,,,,,,,660,MBMS_07B_140,field blank,27,9,27,9,25,8,TRUE,FALSE,TRUE,TRUE,FALSE
+SRU20251203 Airblank,4,,,,,,,,,,,5,MBMS_11C_S52,field blank,4,0,4,0,4,0,FALSE,FALSE,TRUE,TRUE,FALSE

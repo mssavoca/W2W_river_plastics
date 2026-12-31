@@ -134,12 +134,15 @@ plot_season_flux <- function(data) {
 run_flux_season <- function(n_draw = 20000L, n_sim = 3000L, seed = 194713L) {
   set.seed(seed)
   bases <- read_river_concentration_bases()
-  stopifnot(identical(bases$lim, c(lo = 115, hi = 480)))
   conc <- bases$main$samples
   gauges <- read_flux_gauges("data_input/usgs")
   periods <- flux_periods(gauges, conc)
   dates <- flux_cq_data(conc, gauges, periods)
-  ref <- subset(read.csv("data_output/manuscript/revision1/flux_periods.csv"), percentile == "90")
+  ref <- if (river_r3_settings()) {
+    # Preserve the precision of the stored R3 discharge reference.
+    read.csv(river_output_path("revision1", "flux_periods.csv"))
+  } else periods$table
+  ref <- subset(ref, percentile == "90")
   rivers <- names(gauges)
   hours <- lapply(seq_along(FLUX_START), function(s) lapply(gauges, function(g) g$hourly[[s]]))
   volume_table <- bind_rows(lapply(seq_along(hours), function(s) {
@@ -219,7 +222,7 @@ run_flux_season <- function(n_draw = 20000L, n_sim = 3000L, seed = 194713L) {
   stopifnot(!anyNA(early))
 
   field <- subset(bases$blank_inventory, used & in_main_basis & type == "field blank")$plastic_count_main
-  stopifnot(length(field) == 9L)
+  stopifnot(length(field) == if (river_particle_export() == "june") 22L else 9L)
   # The existing blank helper selects its interval inputs by the original scenario key.
   blank_input <- mutate(constant, scenario = "a: season 1 constant", percentile = "90")
   blank <- withr::with_preserve_seed(blank_corrected_flux(conc, field, blank_input, n_draw))
@@ -300,12 +303,13 @@ run_flux_season <- function(n_draw = 20000L, n_sim = 3000L, seed = 194713L) {
 if (sys.nframe() == 0L) {
   elapsed <- system.time({
     results <- run_flux_season()
-    out <- "data_output/manuscript/revision2"
+    out <- river_output_path("revision2")
     dir.create(out, recursive = TRUE, showWarnings = FALSE)
     for (name in names(results$tables)) {
       readr::write_csv(results$tables[[name]], file.path(out, paste0(name, ".csv")), na = "")
     }
-    stem <- "figures/manuscript/main/Fig5_season_flux"
+    stem <- river_figure_path("main", "Fig5_season_flux")
+    dir.create(dirname(stem), recursive = TRUE, showWarnings = FALSE)
     readr::write_csv(results$fig_data, paste0(stem, "_data.csv"), na = "")
     ggplot2::ggsave(paste0(stem, ".png"), plot_season_flux(results$fig_data), device = ragg::agg_png,
                     width = 6.5, height = 5, dpi = 300, bg = "white")

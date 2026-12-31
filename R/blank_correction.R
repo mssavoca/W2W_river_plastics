@@ -134,7 +134,8 @@ blank_corrected_flux <- function(conc, counts, scenarios, n_draw = 20000L) {
   left_join(out, interval, by = c("scenario", "percentile", "river"))
 }
 
-run_blank_correction <- function(out = "data_output/manuscript/revision1") {
+run_blank_correction <- function(out = river_output_path("revision1")) {
+  river_check_output(out)
   bases <- read_river_concentration_bases()
   parts <- bases$particles
   conc <- bases$main$samples
@@ -143,7 +144,7 @@ run_blank_correction <- function(out = "data_output/manuscript/revision1") {
   field <- blanks$n_window[blanks$blank_type == "field blank"]
 
   # Lengths of the same field-blank particles that enter the counts above.
-  rec <- readRDS("data_input/Part_dets_comb.rds") |>
+  rec <- read_river_records() |>
     filter(sample_type == "field blank", !material_class %in% c("mineral", "organic matter"))
   rec <- rec[spectra_qc_pass(rec), ] |> filter(in_limits(max_length_um, bases$lim))
   field_lengths <- tibble(length_um = rec$max_length_um,

@@ -1,0 +1,514 @@
+input,spectral_rule,id,river,depth,count_raw,extrap_raw,conc_raw_L,aliquot_factor,date,season,n_window,conc_L
+old,pipeline_QC,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,279,1.395
+old,pipeline_QC,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,351,1.755
+old,pipeline_QC,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,6,0.03
+old,pipeline_QC,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,27,0.135
+old,pipeline_QC,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,40,0.2
+old,pipeline_QC,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,23,0.115
+old,pipeline_QC,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,8,0.04
+old,pipeline_QC,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,13,0.065
+old,pipeline_QC,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,25,0.125
+old,pipeline_QC,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,3,0.15
+old,pipeline_QC,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+old,pipeline_QC,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,2,0.01828234265734266
+old,pipeline_QC,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,13,0.65
+old,pipeline_QC,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,9,0.225
+old,pipeline_QC,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,76,0.38
+old,pipeline_QC,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,162,0.81
+old,pipeline_QC,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,405,2.025
+old,pipeline_QC,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,211,1.055
+old,pipeline_QC,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,5,0.025
+old,pipeline_QC,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,42,0.21
+old,pipeline_QC,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,3,0.015
+old,pipeline_QC,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,8,0.04
+old,pipeline_QC,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,2,0.05
+old,pipeline_QC,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,12,0.06
+old,pipeline_QC,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,15,0.75
+old,pipeline_QC,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,7,0.175
+old,pipeline_QC,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,44,0.22
+old,pipeline_QC,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,6,0.03
+old,pipeline_QC,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,207,1.035
+old,pipeline_QC,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,332,1.66
+old,pipeline_QC,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,25,0.125
+old,pipeline_QC,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,89,0.647532556253882
+old,pipeline_QC,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,35,0.175
+old,pipeline_QC,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,39,0.195
+old,pipeline_QC,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,14,0.07
+old,pipeline_QC,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,2,0.01
+old,pipeline_QC,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,2,0.1
+old,pipeline_QC,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,2,0.1
+old,pipeline_QC,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,5,0.2
+old,pipeline_QC,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,5,0.25
+old,pipeline_QC,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,37,1.85
+old,pipeline_QC,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,9,0.225
+old,pipeline_QC,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,58,0.29
+old,pipeline_QC,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,129,0.645
+old,pipeline_QC,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,12,0.06
+old,pipeline_QC,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,22,0.11
+old,pipeline_QC,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,10,0.16666666666666669
+old,pipeline_QC,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,9,0.045
+old,pipeline_QC,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,3,0.05
+old,pipeline_QC,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,92,0.46
+old,pipeline_QC,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,31,0.155
+old,pipeline_QC,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,3,0.015
+old,pipeline_QC,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,23,0.115
+old,pipeline_QC,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,9,0.045
+old,pipeline_QC,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,5,0.25
+old,pipeline_QC,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,72,0.72
+old,pipeline_QC,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,6,0.054461538461538464
+new_old_summary,pipeline_QC,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,0,0
+new_old_summary,pipeline_QC,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,79,0.395
+new_old_summary,pipeline_QC,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,4,0.02
+new_old_summary,pipeline_QC,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,15,0.075
+new_old_summary,pipeline_QC,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,3,0.015
+new_old_summary,pipeline_QC,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,10,0.05
+new_old_summary,pipeline_QC,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,1,0.005
+new_old_summary,pipeline_QC,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,7,0.035
+new_old_summary,pipeline_QC,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,11,0.055
+new_old_summary,pipeline_QC,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,2,0.1
+new_old_summary,pipeline_QC,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+new_old_summary,pipeline_QC,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,2,0.01828234265734266
+new_old_summary,pipeline_QC,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,3,0.15
+new_old_summary,pipeline_QC,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,9,0.225
+new_old_summary,pipeline_QC,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,49,0.245
+new_old_summary,pipeline_QC,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,17,0.085
+new_old_summary,pipeline_QC,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,174,0.87
+new_old_summary,pipeline_QC,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,83,0.415
+new_old_summary,pipeline_QC,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,4,0.02
+new_old_summary,pipeline_QC,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,16,0.08
+new_old_summary,pipeline_QC,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,2,0.01
+new_old_summary,pipeline_QC,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,3,0.015
+new_old_summary,pipeline_QC,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,3,0.075
+new_old_summary,pipeline_QC,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,9,0.045
+new_old_summary,pipeline_QC,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,8,0.4
+new_old_summary,pipeline_QC,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,7,0.175
+new_old_summary,pipeline_QC,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,19,0.095
+new_old_summary,pipeline_QC,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,4,0.02
+new_old_summary,pipeline_QC,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,157,0.785
+new_old_summary,pipeline_QC,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,305,1.525
+new_old_summary,pipeline_QC,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,7,0.035
+new_old_summary,pipeline_QC,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,31,0.22554504768393638
+new_old_summary,pipeline_QC,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,8,0.04
+new_old_summary,pipeline_QC,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,14,0.07
+new_old_summary,pipeline_QC,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,5,0.025
+new_old_summary,pipeline_QC,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,0,0
+new_old_summary,pipeline_QC,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,1,0.05
+new_old_summary,pipeline_QC,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,4,0.2
+new_old_summary,pipeline_QC,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,2,0.08
+new_old_summary,pipeline_QC,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,3,0.15
+new_old_summary,pipeline_QC,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,21,1.05
+new_old_summary,pipeline_QC,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,5,0.125
+new_old_summary,pipeline_QC,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,82,0.41
+new_old_summary,pipeline_QC,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,27,0.135
+new_old_summary,pipeline_QC,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,3,0.015
+new_old_summary,pipeline_QC,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,11,0.055
+new_old_summary,pipeline_QC,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,3,0.05
+new_old_summary,pipeline_QC,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,4,0.02
+new_old_summary,pipeline_QC,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,0,0
+new_old_summary,pipeline_QC,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,44,0.22
+new_old_summary,pipeline_QC,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,16,0.08
+new_old_summary,pipeline_QC,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,1,0.005
+new_old_summary,pipeline_QC,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,21,0.105
+new_old_summary,pipeline_QC,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,6,0.03
+new_old_summary,pipeline_QC,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,2,0.1
+new_old_summary,pipeline_QC,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,26,0.26
+new_old_summary,pipeline_QC,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,4,0.03630769230769231
+new_rebuilt_summary,pipeline_QC,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,0,0
+new_rebuilt_summary,pipeline_QC,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,79,0.395
+new_rebuilt_summary,pipeline_QC,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,4,0.02
+new_rebuilt_summary,pipeline_QC,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,15,0.075
+new_rebuilt_summary,pipeline_QC,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,3,0.015
+new_rebuilt_summary,pipeline_QC,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,10,0.05
+new_rebuilt_summary,pipeline_QC,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,1,0.005
+new_rebuilt_summary,pipeline_QC,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,7,0.035
+new_rebuilt_summary,pipeline_QC,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,11,0.055
+new_rebuilt_summary,pipeline_QC,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,2,0.1
+new_rebuilt_summary,pipeline_QC,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+new_rebuilt_summary,pipeline_QC,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,2,0.01828234265734266
+new_rebuilt_summary,pipeline_QC,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,3,0.15
+new_rebuilt_summary,pipeline_QC,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,9,0.225
+new_rebuilt_summary,pipeline_QC,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,49,0.245
+new_rebuilt_summary,pipeline_QC,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,17,0.085
+new_rebuilt_summary,pipeline_QC,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,174,0.87
+new_rebuilt_summary,pipeline_QC,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,83,0.415
+new_rebuilt_summary,pipeline_QC,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,4,0.02
+new_rebuilt_summary,pipeline_QC,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,16,0.08
+new_rebuilt_summary,pipeline_QC,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,2,0.01
+new_rebuilt_summary,pipeline_QC,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,3,0.015
+new_rebuilt_summary,pipeline_QC,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,3,0.075
+new_rebuilt_summary,pipeline_QC,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,9,0.045
+new_rebuilt_summary,pipeline_QC,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,8,0.4
+new_rebuilt_summary,pipeline_QC,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,7,0.175
+new_rebuilt_summary,pipeline_QC,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,19,0.095
+new_rebuilt_summary,pipeline_QC,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,4,0.02
+new_rebuilt_summary,pipeline_QC,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,157,0.785
+new_rebuilt_summary,pipeline_QC,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,305,1.525
+new_rebuilt_summary,pipeline_QC,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,7,0.035
+new_rebuilt_summary,pipeline_QC,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,31,0.22554504768393638
+new_rebuilt_summary,pipeline_QC,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,8,0.04
+new_rebuilt_summary,pipeline_QC,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,14,0.07
+new_rebuilt_summary,pipeline_QC,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,5,0.025
+new_rebuilt_summary,pipeline_QC,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,0,0
+new_rebuilt_summary,pipeline_QC,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,1,0.05
+new_rebuilt_summary,pipeline_QC,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,4,0.2
+new_rebuilt_summary,pipeline_QC,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,2,0.08
+new_rebuilt_summary,pipeline_QC,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,3,0.15
+new_rebuilt_summary,pipeline_QC,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,21,1.05
+new_rebuilt_summary,pipeline_QC,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,5,0.125
+new_rebuilt_summary,pipeline_QC,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,82,0.41
+new_rebuilt_summary,pipeline_QC,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,27,0.135
+new_rebuilt_summary,pipeline_QC,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,3,0.015
+new_rebuilt_summary,pipeline_QC,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,11,0.055
+new_rebuilt_summary,pipeline_QC,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,3,0.05
+new_rebuilt_summary,pipeline_QC,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,4,0.02
+new_rebuilt_summary,pipeline_QC,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,0,0
+new_rebuilt_summary,pipeline_QC,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,44,0.22
+new_rebuilt_summary,pipeline_QC,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,16,0.08
+new_rebuilt_summary,pipeline_QC,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,1,0.005
+new_rebuilt_summary,pipeline_QC,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,21,0.105
+new_rebuilt_summary,pipeline_QC,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,6,0.03
+new_rebuilt_summary,pipeline_QC,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,2,0.1
+new_rebuilt_summary,pipeline_QC,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,26,0.26
+new_rebuilt_summary,pipeline_QC,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,4,0.03630769230769231
+old,keep_flagged_confident_only,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,315,1.575
+old,keep_flagged_confident_only,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,371,1.855
+old,keep_flagged_confident_only,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,6,0.03
+old,keep_flagged_confident_only,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,31,0.155
+old,keep_flagged_confident_only,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,46,0.23
+old,keep_flagged_confident_only,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,25,0.125
+old,keep_flagged_confident_only,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,12,0.06
+old,keep_flagged_confident_only,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,16,0.08
+old,keep_flagged_confident_only,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,25,0.125
+old,keep_flagged_confident_only,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,3,0.15
+old,keep_flagged_confident_only,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+old,keep_flagged_confident_only,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,4,0.03656468531468532
+old,keep_flagged_confident_only,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,15,0.75
+old,keep_flagged_confident_only,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,13,0.325
+old,keep_flagged_confident_only,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,91,0.455
+old,keep_flagged_confident_only,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,182,0.91
+old,keep_flagged_confident_only,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,435,2.175
+old,keep_flagged_confident_only,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,213,1.065
+old,keep_flagged_confident_only,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,5,0.025
+old,keep_flagged_confident_only,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,45,0.225
+old,keep_flagged_confident_only,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,4,0.02
+old,keep_flagged_confident_only,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,8,0.04
+old,keep_flagged_confident_only,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,3,0.075
+old,keep_flagged_confident_only,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,15,0.075
+old,keep_flagged_confident_only,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,17,0.85
+old,keep_flagged_confident_only,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,9,0.225
+old,keep_flagged_confident_only,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,45,0.225
+old,keep_flagged_confident_only,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,7,0.035
+old,keep_flagged_confident_only,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,280,1.4
+old,keep_flagged_confident_only,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,370,1.85
+old,keep_flagged_confident_only,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,26,0.13
+old,keep_flagged_confident_only,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,96,0.6984620831502546
+old,keep_flagged_confident_only,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,45,0.225
+old,keep_flagged_confident_only,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,44,0.22
+old,keep_flagged_confident_only,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,14,0.07
+old,keep_flagged_confident_only,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,2,0.01
+old,keep_flagged_confident_only,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,2,0.1
+old,keep_flagged_confident_only,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,3,0.15
+old,keep_flagged_confident_only,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,5,0.2
+old,keep_flagged_confident_only,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,5,0.25
+old,keep_flagged_confident_only,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,38,1.9
+old,keep_flagged_confident_only,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,10,0.25
+old,keep_flagged_confident_only,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,82,0.41
+old,keep_flagged_confident_only,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,134,0.67
+old,keep_flagged_confident_only,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,19,0.095
+old,keep_flagged_confident_only,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,23,0.115
+old,keep_flagged_confident_only,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,10,0.16666666666666669
+old,keep_flagged_confident_only,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,13,0.065
+old,keep_flagged_confident_only,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,5,0.08333333333333334
+old,keep_flagged_confident_only,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,105,0.525
+old,keep_flagged_confident_only,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,34,0.17
+old,keep_flagged_confident_only,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,3,0.015
+old,keep_flagged_confident_only,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,26,0.13
+old,keep_flagged_confident_only,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,10,0.05
+old,keep_flagged_confident_only,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,6,0.3
+old,keep_flagged_confident_only,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,78,0.78
+old,keep_flagged_confident_only,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,8,0.07261538461538462
+new_old_summary,keep_flagged_confident_only,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,0,0
+new_old_summary,keep_flagged_confident_only,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,106,0.53
+new_old_summary,keep_flagged_confident_only,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,5,0.025
+new_old_summary,keep_flagged_confident_only,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,16,0.08
+new_old_summary,keep_flagged_confident_only,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,3,0.015
+new_old_summary,keep_flagged_confident_only,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,10,0.05
+new_old_summary,keep_flagged_confident_only,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,1,0.005
+new_old_summary,keep_flagged_confident_only,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,7,0.035
+new_old_summary,keep_flagged_confident_only,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,11,0.055
+new_old_summary,keep_flagged_confident_only,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,2,0.1
+new_old_summary,keep_flagged_confident_only,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+new_old_summary,keep_flagged_confident_only,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,5,0.04570585664335665
+new_old_summary,keep_flagged_confident_only,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,3,0.15
+new_old_summary,keep_flagged_confident_only,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,10,0.25
+new_old_summary,keep_flagged_confident_only,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,56,0.28
+new_old_summary,keep_flagged_confident_only,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,20,0.1
+new_old_summary,keep_flagged_confident_only,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,190,0.95
+new_old_summary,keep_flagged_confident_only,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,87,0.435
+new_old_summary,keep_flagged_confident_only,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,4,0.02
+new_old_summary,keep_flagged_confident_only,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,16,0.08
+new_old_summary,keep_flagged_confident_only,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,2,0.01
+new_old_summary,keep_flagged_confident_only,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,3,0.015
+new_old_summary,keep_flagged_confident_only,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,3,0.075
+new_old_summary,keep_flagged_confident_only,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,9,0.045
+new_old_summary,keep_flagged_confident_only,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,9,0.45
+new_old_summary,keep_flagged_confident_only,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,8,0.2
+new_old_summary,keep_flagged_confident_only,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,20,0.1
+new_old_summary,keep_flagged_confident_only,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,4,0.02
+new_old_summary,keep_flagged_confident_only,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,200,1
+new_old_summary,keep_flagged_confident_only,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,351,1.755
+new_old_summary,keep_flagged_confident_only,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,7,0.035
+new_old_summary,keep_flagged_confident_only,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,34,0.24737198778238184
+new_old_summary,keep_flagged_confident_only,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,11,0.055
+new_old_summary,keep_flagged_confident_only,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,16,0.08
+new_old_summary,keep_flagged_confident_only,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,5,0.025
+new_old_summary,keep_flagged_confident_only,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,0,0
+new_old_summary,keep_flagged_confident_only,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,1,0.05
+new_old_summary,keep_flagged_confident_only,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,5,0.25
+new_old_summary,keep_flagged_confident_only,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,3,0.12
+new_old_summary,keep_flagged_confident_only,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,3,0.15
+new_old_summary,keep_flagged_confident_only,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,21,1.05
+new_old_summary,keep_flagged_confident_only,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,5,0.125
+new_old_summary,keep_flagged_confident_only,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,129,0.645
+new_old_summary,keep_flagged_confident_only,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,29,0.145
+new_old_summary,keep_flagged_confident_only,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,5,0.025
+new_old_summary,keep_flagged_confident_only,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,11,0.055
+new_old_summary,keep_flagged_confident_only,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,3,0.05
+new_old_summary,keep_flagged_confident_only,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,9,0.045
+new_old_summary,keep_flagged_confident_only,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,1,0.016666666666666666
+new_old_summary,keep_flagged_confident_only,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,52,0.26
+new_old_summary,keep_flagged_confident_only,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,18,0.09
+new_old_summary,keep_flagged_confident_only,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,1,0.005
+new_old_summary,keep_flagged_confident_only,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,23,0.115
+new_old_summary,keep_flagged_confident_only,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,6,0.03
+new_old_summary,keep_flagged_confident_only,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,2,0.1
+new_old_summary,keep_flagged_confident_only,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,28,0.28
+new_old_summary,keep_flagged_confident_only,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,4,0.03630769230769231
+new_rebuilt_summary,keep_flagged_confident_only,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,0,0
+new_rebuilt_summary,keep_flagged_confident_only,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,106,0.53
+new_rebuilt_summary,keep_flagged_confident_only,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,5,0.025
+new_rebuilt_summary,keep_flagged_confident_only,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,16,0.08
+new_rebuilt_summary,keep_flagged_confident_only,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,3,0.015
+new_rebuilt_summary,keep_flagged_confident_only,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,10,0.05
+new_rebuilt_summary,keep_flagged_confident_only,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,1,0.005
+new_rebuilt_summary,keep_flagged_confident_only,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,7,0.035
+new_rebuilt_summary,keep_flagged_confident_only,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,11,0.055
+new_rebuilt_summary,keep_flagged_confident_only,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,2,0.1
+new_rebuilt_summary,keep_flagged_confident_only,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+new_rebuilt_summary,keep_flagged_confident_only,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,5,0.04570585664335665
+new_rebuilt_summary,keep_flagged_confident_only,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,3,0.15
+new_rebuilt_summary,keep_flagged_confident_only,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,10,0.25
+new_rebuilt_summary,keep_flagged_confident_only,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,56,0.28
+new_rebuilt_summary,keep_flagged_confident_only,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,20,0.1
+new_rebuilt_summary,keep_flagged_confident_only,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,190,0.95
+new_rebuilt_summary,keep_flagged_confident_only,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,87,0.435
+new_rebuilt_summary,keep_flagged_confident_only,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,4,0.02
+new_rebuilt_summary,keep_flagged_confident_only,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,16,0.08
+new_rebuilt_summary,keep_flagged_confident_only,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,2,0.01
+new_rebuilt_summary,keep_flagged_confident_only,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,3,0.015
+new_rebuilt_summary,keep_flagged_confident_only,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,3,0.075
+new_rebuilt_summary,keep_flagged_confident_only,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,9,0.045
+new_rebuilt_summary,keep_flagged_confident_only,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,9,0.45
+new_rebuilt_summary,keep_flagged_confident_only,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,8,0.2
+new_rebuilt_summary,keep_flagged_confident_only,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,20,0.1
+new_rebuilt_summary,keep_flagged_confident_only,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,4,0.02
+new_rebuilt_summary,keep_flagged_confident_only,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,200,1
+new_rebuilt_summary,keep_flagged_confident_only,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,351,1.755
+new_rebuilt_summary,keep_flagged_confident_only,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,7,0.035
+new_rebuilt_summary,keep_flagged_confident_only,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,34,0.24737198778238184
+new_rebuilt_summary,keep_flagged_confident_only,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,11,0.055
+new_rebuilt_summary,keep_flagged_confident_only,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,16,0.08
+new_rebuilt_summary,keep_flagged_confident_only,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,5,0.025
+new_rebuilt_summary,keep_flagged_confident_only,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,0,0
+new_rebuilt_summary,keep_flagged_confident_only,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,1,0.05
+new_rebuilt_summary,keep_flagged_confident_only,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,5,0.25
+new_rebuilt_summary,keep_flagged_confident_only,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,3,0.12
+new_rebuilt_summary,keep_flagged_confident_only,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,3,0.15
+new_rebuilt_summary,keep_flagged_confident_only,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,21,1.05
+new_rebuilt_summary,keep_flagged_confident_only,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,5,0.125
+new_rebuilt_summary,keep_flagged_confident_only,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,129,0.645
+new_rebuilt_summary,keep_flagged_confident_only,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,29,0.145
+new_rebuilt_summary,keep_flagged_confident_only,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,5,0.025
+new_rebuilt_summary,keep_flagged_confident_only,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,11,0.055
+new_rebuilt_summary,keep_flagged_confident_only,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,3,0.05
+new_rebuilt_summary,keep_flagged_confident_only,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,9,0.045
+new_rebuilt_summary,keep_flagged_confident_only,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,1,0.016666666666666666
+new_rebuilt_summary,keep_flagged_confident_only,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,52,0.26
+new_rebuilt_summary,keep_flagged_confident_only,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,18,0.09
+new_rebuilt_summary,keep_flagged_confident_only,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,1,0.005
+new_rebuilt_summary,keep_flagged_confident_only,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,23,0.115
+new_rebuilt_summary,keep_flagged_confident_only,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,6,0.03
+new_rebuilt_summary,keep_flagged_confident_only,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,2,0.1
+new_rebuilt_summary,keep_flagged_confident_only,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,28,0.28
+new_rebuilt_summary,keep_flagged_confident_only,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,4,0.03630769230769231
+old,Matt_no_spectral_screen,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,329,1.645
+old,Matt_no_spectral_screen,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,375,1.875
+old,Matt_no_spectral_screen,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,6,0.03
+old,Matt_no_spectral_screen,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,31,0.155
+old,Matt_no_spectral_screen,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,47,0.235
+old,Matt_no_spectral_screen,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,25,0.125
+old,Matt_no_spectral_screen,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,13,0.065
+old,Matt_no_spectral_screen,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,16,0.08
+old,Matt_no_spectral_screen,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,25,0.125
+old,Matt_no_spectral_screen,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,3,0.15
+old,Matt_no_spectral_screen,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+old,Matt_no_spectral_screen,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,7,0.0639881993006993
+old,Matt_no_spectral_screen,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,15,0.75
+old,Matt_no_spectral_screen,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,14,0.35
+old,Matt_no_spectral_screen,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,94,0.47
+old,Matt_no_spectral_screen,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,211,1.055
+old,Matt_no_spectral_screen,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,436,2.18
+old,Matt_no_spectral_screen,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,213,1.065
+old,Matt_no_spectral_screen,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,5,0.025
+old,Matt_no_spectral_screen,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,45,0.225
+old,Matt_no_spectral_screen,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,4,0.02
+old,Matt_no_spectral_screen,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,8,0.04
+old,Matt_no_spectral_screen,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,3,0.075
+old,Matt_no_spectral_screen,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,15,0.075
+old,Matt_no_spectral_screen,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,17,0.85
+old,Matt_no_spectral_screen,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,10,0.25
+old,Matt_no_spectral_screen,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,46,0.23
+old,Matt_no_spectral_screen,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,7,0.035
+old,Matt_no_spectral_screen,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,293,1.465
+old,Matt_no_spectral_screen,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,381,1.905
+old,Matt_no_spectral_screen,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,28,0.14
+old,Matt_no_spectral_screen,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,101,0.7348403166476638
+old,Matt_no_spectral_screen,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,53,0.265
+old,Matt_no_spectral_screen,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,47,0.235
+old,Matt_no_spectral_screen,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,14,0.07
+old,Matt_no_spectral_screen,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,2,0.01
+old,Matt_no_spectral_screen,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,2,0.1
+old,Matt_no_spectral_screen,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,5,0.25
+old,Matt_no_spectral_screen,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,5,0.2
+old,Matt_no_spectral_screen,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,5,0.25
+old,Matt_no_spectral_screen,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,38,1.9
+old,Matt_no_spectral_screen,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,10,0.25
+old,Matt_no_spectral_screen,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,90,0.45
+old,Matt_no_spectral_screen,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,134,0.67
+old,Matt_no_spectral_screen,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,26,0.13
+old,Matt_no_spectral_screen,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,23,0.115
+old,Matt_no_spectral_screen,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,10,0.16666666666666669
+old,Matt_no_spectral_screen,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,13,0.065
+old,Matt_no_spectral_screen,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,5,0.08333333333333334
+old,Matt_no_spectral_screen,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,108,0.54
+old,Matt_no_spectral_screen,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,35,0.175
+old,Matt_no_spectral_screen,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,3,0.015
+old,Matt_no_spectral_screen,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,26,0.13
+old,Matt_no_spectral_screen,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,10,0.05
+old,Matt_no_spectral_screen,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,6,0.3
+old,Matt_no_spectral_screen,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,78,0.78
+old,Matt_no_spectral_screen,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,9,0.0816923076923077
+new_old_summary,Matt_no_spectral_screen,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,0,0
+new_old_summary,Matt_no_spectral_screen,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,110,0.55
+new_old_summary,Matt_no_spectral_screen,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,5,0.025
+new_old_summary,Matt_no_spectral_screen,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,16,0.08
+new_old_summary,Matt_no_spectral_screen,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,4,0.02
+new_old_summary,Matt_no_spectral_screen,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,10,0.05
+new_old_summary,Matt_no_spectral_screen,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,1,0.005
+new_old_summary,Matt_no_spectral_screen,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,7,0.035
+new_old_summary,Matt_no_spectral_screen,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,11,0.055
+new_old_summary,Matt_no_spectral_screen,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,2,0.1
+new_old_summary,Matt_no_spectral_screen,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+new_old_summary,Matt_no_spectral_screen,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,5,0.04570585664335665
+new_old_summary,Matt_no_spectral_screen,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,3,0.15
+new_old_summary,Matt_no_spectral_screen,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,11,0.275
+new_old_summary,Matt_no_spectral_screen,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,57,0.285
+new_old_summary,Matt_no_spectral_screen,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,28,0.14
+new_old_summary,Matt_no_spectral_screen,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,193,0.965
+new_old_summary,Matt_no_spectral_screen,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,87,0.435
+new_old_summary,Matt_no_spectral_screen,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,4,0.02
+new_old_summary,Matt_no_spectral_screen,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,16,0.08
+new_old_summary,Matt_no_spectral_screen,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,2,0.01
+new_old_summary,Matt_no_spectral_screen,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,3,0.015
+new_old_summary,Matt_no_spectral_screen,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,3,0.075
+new_old_summary,Matt_no_spectral_screen,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,10,0.05
+new_old_summary,Matt_no_spectral_screen,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,9,0.45
+new_old_summary,Matt_no_spectral_screen,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,9,0.225
+new_old_summary,Matt_no_spectral_screen,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,20,0.1
+new_old_summary,Matt_no_spectral_screen,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,4,0.02
+new_old_summary,Matt_no_spectral_screen,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,202,1.01
+new_old_summary,Matt_no_spectral_screen,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,352,1.76
+new_old_summary,Matt_no_spectral_screen,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,7,0.035
+new_old_summary,Matt_no_spectral_screen,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,34,0.24737198778238184
+new_old_summary,Matt_no_spectral_screen,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,15,0.075
+new_old_summary,Matt_no_spectral_screen,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,16,0.08
+new_old_summary,Matt_no_spectral_screen,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,5,0.025
+new_old_summary,Matt_no_spectral_screen,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,0,0
+new_old_summary,Matt_no_spectral_screen,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,1,0.05
+new_old_summary,Matt_no_spectral_screen,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,5,0.25
+new_old_summary,Matt_no_spectral_screen,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,3,0.12
+new_old_summary,Matt_no_spectral_screen,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,4,0.2
+new_old_summary,Matt_no_spectral_screen,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,21,1.05
+new_old_summary,Matt_no_spectral_screen,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,6,0.15
+new_old_summary,Matt_no_spectral_screen,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,138,0.69
+new_old_summary,Matt_no_spectral_screen,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,31,0.155
+new_old_summary,Matt_no_spectral_screen,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,8,0.04
+new_old_summary,Matt_no_spectral_screen,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,11,0.055
+new_old_summary,Matt_no_spectral_screen,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,3,0.05
+new_old_summary,Matt_no_spectral_screen,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,9,0.045
+new_old_summary,Matt_no_spectral_screen,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,1,0.016666666666666666
+new_old_summary,Matt_no_spectral_screen,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,52,0.26
+new_old_summary,Matt_no_spectral_screen,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,18,0.09
+new_old_summary,Matt_no_spectral_screen,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,1,0.005
+new_old_summary,Matt_no_spectral_screen,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,23,0.115
+new_old_summary,Matt_no_spectral_screen,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,6,0.03
+new_old_summary,Matt_no_spectral_screen,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,2,0.1
+new_old_summary,Matt_no_spectral_screen,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,29,0.29
+new_old_summary,Matt_no_spectral_screen,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,4,0.03630769230769231
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20231207SD,Carmel,subsurface,3,3,0.015,1,2023-12-07,Season 1,0,0
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20231207SS,Carmel,surface,241,241,1.205,1,2023-12-07,Season 1,110,0.55
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20240116SS,Carmel,surface,10,10,0.05,1,2024-01-16,Season 1,5,0.025
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20240124SD,Carmel,subsurface,61,61,0.305,1,2024-01-24,Season 1,16,0.08
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20240124SS,Carmel,surface,10,10,0.05,1,2024-01-24,Season 1,4,0.02
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20240206SD,Carmel,subsurface,33,33,0.165,1,2024-02-06,Season 1,10,0.05
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20240206SS,Carmel,surface,5,5,0.025,1,2024-02-06,Season 1,1,0.005
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20240506SD,Carmel,subsurface,12,12,0.06,1,2024-05-06,Season 1,7,0.035
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20240506SS,Carmel,surface,27,27,0.135,1,2024-05-06,Season 1,11,0.055
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20250214SD,Carmel,subsurface,4,40,0.2,10,2025-02-14,Season 2,2,0.1
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20250214SS,Carmel,surface,2,10,0.05,5,2025-02-14,Season 2,1,0.025
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20250313SD,Carmel,subsurface,16,29.251748251748253,0.14625874125874125,1.8282342657342658,2025-03-13,Season 2,5,0.04570585664335665
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20250318SD,Carmel,subsurface,18,180,0.9,10,2025-03-18,Season 2,3,0.15
+new_rebuilt_summary,Matt_no_spectral_screen,CRR20250318SS,Carmel,surface,19,95,0.475,5,2025-03-18,Season 2,11,0.275
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20231218SD,Pajaro,subsurface,129,129,0.645,1,2023-12-18,Season 1,57,0.285
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20231218SS,Pajaro,surface,81,81,0.405,1,2023-12-18,Season 1,28,0.14
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20240123SD,Pajaro,subsurface,463,463,2.315,1,2024-01-23,Season 1,193,0.965
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20240123SS,Pajaro,surface,207,207,1.035,1,2024-01-23,Season 1,87,0.435
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20240208SD,Pajaro,subsurface,6,6,0.03,1,2024-02-08,Season 1,4,0.02
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20240208SS,Pajaro,surface,44,44,0.22,1,2024-02-08,Season 1,16,0.08
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20240501SD,Pajaro,subsurface,3,3,0.015,1,2024-05-01,Season 1,2,0.01
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20240501SS,Pajaro,surface,10,10,0.05,1,2024-05-01,Season 1,3,0.015
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20250207SD,Pajaro,subsurface,5,25,0.125,5,2025-02-07,Season 2,3,0.075
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20250207SS,Pajaro,surface,17,17,0.085,1,2025-02-07,Season 2,10,0.05
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20250218SD,Pajaro,subsurface,20,200,1,10,2025-02-18,Season 2,9,0.45
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20250218SS,Pajaro,surface,17,85,0.425,5,2025-02-18,Season 2,9,0.225
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20250306SD,Pajaro,subsurface,36,36,0.18,1,2025-03-06,Season 2,20,0.1
+new_rebuilt_summary,Matt_no_spectral_screen,PRR20250306SS,Pajaro,surface,16,16,0.08,1,2025-03-06,Season 2,4,0.02
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20231220SD,San Lorenzo,subsurface,478,478,2.39,1,2023-12-20,Season 1,202,1.01
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20231220SS,San Lorenzo,surface,715,715,3.5749999999999997,1,2023-12-20,Season 1,352,1.76
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20240122SD,San Lorenzo,subsurface,21,21,0.105,1,2024-01-22,Season 1,7,0.035
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20240122SS,San Lorenzo,surface,119,173.1603914476673,0.8658019572383365,1.4551293398963638,2024-01-22,Season 1,34,0.24737198778238184
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20240330SD,San Lorenzo,subsurface,44,44,0.22,1,2024-03-30,Season 1,15,0.075
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20240330SS,San Lorenzo,surface,53,53,0.265,1,2024-03-30,Season 1,16,0.08
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20240430SD,San Lorenzo,subsurface,18,18,0.09,1,2024-04-30,Season 1,5,0.025
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20240430SS,San Lorenzo,surface,2,2,0.01,1,2024-04-30,Season 1,0,0
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20250205SD,San Lorenzo,subsurface,4,40,0.2,10,2025-02-05,Season 2,1,0.05
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20250205SS,San Lorenzo,surface,8,80,0.4,10,2025-02-05,Season 2,5,0.25
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20250220SD,San Lorenzo,subsurface,3,24,0.12,8,2025-02-20,Season 2,3,0.12
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20250220SS,San Lorenzo,surface,13,130,0.65,10,2025-02-20,Season 2,4,0.2
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20250308SD,San Lorenzo,subsurface,49,490,2.45,10,2025-03-08,Season 2,21,1.05
+new_rebuilt_summary,Matt_no_spectral_screen,SLR20250308SS,San Lorenzo,surface,12,60,0.3,5,2025-03-08,Season 2,6,0.15
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20231207SD,Salinas,subsurface,287,287,1.435,1,2023-12-07,Season 1,138,0.69
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20231207SS,Salinas,surface,65,65,0.325,1,2023-12-07,Season 1,31,0.155
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20240205SD,Salinas,subsurface,20,20,0.1,1,2024-02-05,Season 1,8,0.04
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20240205SS,Salinas,surface,19,19,0.095,1,2024-02-05,Season 1,11,0.055
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20240221SD,Salinas,subsurface,7,23.333333333333336,0.11666666666666667,3.3333333333333335,2024-02-21,Season 1,3,0.05
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20240221SS,Salinas,surface,14,14,0.07,1,2024-02-21,Season 1,9,0.045
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20240303SD,Salinas,subsurface,3,10,0.05,3.3333333333333335,2024-03-03,Season 1,1,0.016666666666666666
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20240303SS,Salinas,surface,116,116,0.58,1,2024-03-03,Season 1,52,0.26
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20240429SD,Salinas,subsurface,49,49,0.245,1,2024-04-29,Season 1,18,0.09
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20240429SS,Salinas,surface,2,2,0.01,1,2024-04-29,Season 1,1,0.005
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20250303SD,Salinas,subsurface,47,47,0.23500000000000001,1,2025-03-03,Season 2,23,0.115
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20250303SS,Salinas,surface,12,12,0.060000000000000005,1,2025-03-03,Season 2,6,0.03
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20250314SS,Salinas,surface,8,80,0.4,10,2025-03-14,Season 2,2,0.1
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20250403SD,Salinas,subsurface,61,122,0.61,2,2025-04-03,Season 2,29,0.29
+new_rebuilt_summary,Matt_no_spectral_screen,SRR20250403SS,Salinas,surface,13,23.6,0.118,1.8153846153846156,2025-04-03,Season 2,4,0.03630769230769231

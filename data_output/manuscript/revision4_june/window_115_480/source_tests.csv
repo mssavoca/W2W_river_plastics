@@ -1,0 +1,21 @@
+set,n_dates,n_particles,test,statistic_name,statistic,p,detail
+all,21,1320,Silhouette width,mean silhouette width,0.17973788737471189,NA,2 clusters
+all,21,1320,Clusters of dates vs. river,adjusted Rand index,-0.017528858486532697,0.86240000000000006,2 clusters
+all,21,1320,Clusters of dates vs. river,adjusted Rand index,-0.04472661802331089,0.9424,4 clusters
+all,21,1320,Cluster stability,mean adjusted Rand index,0.09295903410718434,NA,2 clusters
+all,21,1320,Variation among dates vs. counting noise,mean Hellinger distance,0.6552100429661609,9.99000999000999e-4,0.528 expected from counting
+all,21,1320,PERMANOVA by river,R2,0.21711417871206962,0.0435,polymer and shape
+all,21,1320,PERMANOVA by river,R2,0.20255857620791853,0.083,"polymer, shape and size"
+all,21,1320,Random forest,share of dates assigned to the right river,0.3571428571428571,0.04239401496259352,0.18 expected by chance
+all,21,1320,Power of the PERMANOVA,power,0.9933333333333333,NA,10% of particles river-specific
+all,21,1320,Power of the PERMANOVA,power,1,NA,20% of particles river-specific
+no_pre,21,1293,Silhouette width,mean silhouette width,0.17870563308848406,NA,2 clusters
+no_pre,21,1293,Clusters of dates vs. river,adjusted Rand index,-0.017528858486532697,0.86240000000000006,2 clusters
+no_pre,21,1293,Clusters of dates vs. river,adjusted Rand index,-0.04472661802331089,0.9424,4 clusters
+no_pre,21,1293,Cluster stability,mean adjusted Rand index,0.10501251276762957,NA,2 clusters
+no_pre,21,1293,Variation among dates vs. counting noise,mean Hellinger distance,0.6556395337951684,9.99000999000999e-4,0.528 expected from counting
+no_pre,21,1293,PERMANOVA by river,R2,0.22074519847555898,0.0348,polymer and shape
+no_pre,21,1293,PERMANOVA by river,R2,0.20723076127220846,0.0648,"polymer, shape and size"
+no_pre,21,1293,Random forest,share of dates assigned to the right river,0.3476190476190476,0.05486284289276808,0.18 expected by chance
+no_pre,21,1293,Power of the PERMANOVA,power,1,NA,10% of particles river-specific
+no_pre,21,1293,Power of the PERMANOVA,power,1,NA,20% of particles river-specific

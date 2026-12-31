@@ -31,3 +31,8 @@ manuscript/*.docx
 
 # Word lock files
 ~$*
+docs/lab_questions/matt_reply.pdf
+
+
+# Python bytecode
+__pycache__/

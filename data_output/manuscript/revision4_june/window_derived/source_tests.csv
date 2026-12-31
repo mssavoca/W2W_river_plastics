@@ -1,0 +1,19 @@
+set,n_dates,n_particles,test,statistic_name,statistic,p,detail
+all,18,907,Silhouette width,mean silhouette width,0.1904722714483451,NA,4 clusters
+all,18,907,Clusters of dates vs. river,adjusted Rand index,0.029443447037702,0.393,4 clusters
+all,18,907,Cluster stability,mean adjusted Rand index,0.4222696329450137,NA,4 clusters
+all,18,907,Variation among dates vs. counting noise,mean Hellinger distance,0.6834950801106627,9.99000999000999e-4,0.576 expected from counting
+all,18,907,PERMANOVA by river,R2,0.19057028408205534,0.3035,polymer and shape
+all,18,907,PERMANOVA by river,R2,0.17302946391954102,0.4682,"polymer, shape and size"
+all,18,907,Random forest,share of dates assigned to the right river,0.16666666666666666,0.6109725685785536,0.18 expected by chance
+all,18,907,Power of the PERMANOVA,power,0.17666666666666667,NA,10% of particles river-specific
+all,18,907,Power of the PERMANOVA,power,0.9933333333333333,NA,20% of particles river-specific
+no_pre,18,892,Silhouette width,mean silhouette width,0.2081746678158634,NA,4 clusters
+no_pre,18,892,Clusters of dates vs. river,adjusted Rand index,0.005571030640668504,0.5279,4 clusters
+no_pre,18,892,Cluster stability,mean adjusted Rand index,0.4240513910554907,NA,4 clusters
+no_pre,18,892,Variation among dates vs. counting noise,mean Hellinger distance,0.6845082970846197,9.99000999000999e-4,0.577 expected from counting
+no_pre,18,892,PERMANOVA by river,R2,0.1932584378118659,0.2783,polymer and shape
+no_pre,18,892,PERMANOVA by river,R2,0.1770356786348106,0.4272,"polymer, shape and size"
+no_pre,18,892,Random forest,share of dates assigned to the right river,0.09999999999999999,0.8229426433915212,0.18 expected by chance
+no_pre,18,892,Power of the PERMANOVA,power,0.2966666666666667,NA,10% of particles river-specific
+no_pre,18,892,Power of the PERMANOVA,power,0.9933333333333333,NA,20% of particles river-specific

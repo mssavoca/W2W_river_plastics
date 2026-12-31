@@ -1,0 +1,14 @@
+source,row,a_psd,lo,hi,interval
+This study,All rivers,-2.2030364175384993,-2.7633097966128326,-1.9078297466181564,95% date-cluster bootstrap CI
+This study,Fragment,-2.996713872872204,-3.6687270106101786,-2.639978892048368,95% date-cluster bootstrap CI
+This study,Fiber,-1.5281873991834531,-2.7509403569579858,-0.7579846336800091,95% date-cluster bootstrap CI
+This study,San Lorenzo,-1.8376171179288068,-3.0959280870341375,-1.7061100208862834,95% date-cluster bootstrap CI
+This study,Pajaro,-2.537094453893319,-3.3577473368472726,-1.8616768208712344,95% date-cluster bootstrap CI
+This study,Salinas,-2.311401922696112,-2.889711637921833,-1.9425046636693841,95% date-cluster bootstrap CI
+This study,Carmel,-2.677625742988853,-4.572425103174967,-2.121736838632144,95% date-cluster bootstrap CI
+Wang et al. 2026 (Dutch rivers),"Rhine, Lobith",-3.89,-4.25,-3.53,±1 SD (as reported)
+Wang et al. 2026 (Dutch rivers),"Meuse, Eijsden",-3.19,-3.77,-2.61,±1 SD (as reported)
+Wang et al. 2026 (Dutch rivers),Combined,-3.65,-3.86,-3.44,±1 SD (as reported)
+Kooi et al. 2021,Freshwater default,-2.64,-2.66,-2.62,95% CI (±1.96 SE)
+Segur et al. 2026 (ocean and air),Fragments,-2.66,-3.34,-1.98,±1 SD (as reported)
+Segur et al. 2026 (ocean and air),Fibers,-1.86,-2.22,-1.5,±1 SD (as reported)

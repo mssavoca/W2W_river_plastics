@@ -1,0 +1,19 @@
+check,expected,observed,pass
+window lower,115,115,TRUE
+window upper,480,480,TRUE
+river samples,57,57,TRUE
+particles,3085,3085,TRUE
+mean per L,0.36,0.36,TRUE
+median per L,0.16,0.16,TRUE
+blanks,9,9,TRUE
+MDA per L,0.4,0.4,TRUE
+below MDA,43,43,TRUE
+flux minimum billion,140,140,TRUE
+flux maximum billion,280,280,TRUE
+Constant concentration,282634385888.8122,282634385888.8122,TRUE
+Without Carmel samples of 7 Dec 2023,244170575735.41156,244170575735.41156,TRUE
+Without scans before density separation,234453370323.00735,234453370323.00735,TRUE
+Both exclusions,216218951355.47183,216218951355.47183,TRUE
+Interpolated between sample dates,138170187834.29932,138170187834.29932,TRUE
+Capped rating curve,204956442526.294,204956442526.29398,TRUE
+Supply-limited curve,249281479895.2467,249281479895.2467,TRUE

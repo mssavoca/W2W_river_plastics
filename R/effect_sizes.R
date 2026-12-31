@@ -272,7 +272,7 @@ effect_buoyancy_table <- function(parts) {
          pooled_subsurface_percent = 100 * pooled$share[match("subsurface", pooled$depth)])
 }
 
-effect_polymer_table <- function(parts, B = 10000L) {
+effect_polymer_table <- function(parts, B = 10000L, all_pairs = FALSE) {
   # Match river_sources.R's polymer groups and pool counts within each river-date.
   # All dates enter equally within a river, and all comparison rivers enter equally.
   dates <- parts |>
@@ -287,7 +287,7 @@ effect_polymer_table <- function(parts, B = 10000L) {
   shares <- lapply(groups, function(x) as.matrix(x[features]))
   centers <- vapply(shares, colMeans, numeric(length(features)))
   draws <- withr::with_seed(EFFECT_SEED, lapply(shares, river_sample_bootstrap, B = B))
-  reference <- read.csv("data_output/manuscript/source_mixed_models.csv", check.names = FALSE)
+  reference <- read.csv(river_output_path("source_mixed_models.csv"), check.names = FALSE)
   pairs <- combn(seq_along(RIVERS), 2)
 
   results <- lapply(seq_along(features), function(i) {
@@ -316,12 +316,13 @@ effect_polymer_table <- function(parts, B = 10000L) {
     a <- ifelse(direction > 0, pairs[1, ], pairs[2, ])
     b <- ifelse(direction > 0, pairs[2, ], pairs[1, ])
     pair_draws <- simulation[a, , drop = FALSE] - simulation[b, , drop = FALSE]
-    largest <- contrast_table("Largest observed pairwise difference", RIVERS[a], RIVERS[b],
-                              abs(pair_effects), pair_draws, "Six river pairs within polymer") |>
-      slice(which.max(abs(pair_effects)))
+    pair_label <- if (all_pairs) "Pairwise difference" else "Largest observed pairwise difference"
+    pairwise <- contrast_table(pair_label, RIVERS[a], RIVERS[b],
+                               abs(pair_effects), pair_draws, "Six river pairs within polymer")
+    if (!all_pairs) pairwise <- slice(pairwise, which.max(abs(pair_effects)))
     source <- reference[tolower(reference$feature) == features[i], ]
     pooled <- setNames(as.numeric(source[source$set == "all", paste0("percent_", RIVERS)]), RIVERS)
-    bind_rows(rest, largest) |>
+    bind_rows(rest, pairwise) |>
       mutate(numerator_percent = unname(center[numerator]),
              denominator_percent = numerator_percent - difference_pp,
              n_dates_numerator = unname(n_dates[numerator]),
@@ -394,8 +395,7 @@ effect_forest_figure <- function(ratios, power) {
 run_effect_sizes <- function() {
   samples <- read_river_samples()
   parts <- read_river_particles(samples)
-  lim <- size_limits(parts)
-  stopifnot(identical(unname(lim), c(115, 480)))
+  lim <- river_analysis_limits(parts)
   concentrations <- sample_concentrations(parts, samples, lim)
   window <- filter(parts, in_limits(length_um, lim))
   fits <- effect_concentration_models(concentrations)
@@ -403,16 +403,16 @@ run_effect_sizes <- function() {
   power <- effect_power_table(fits)
   outputs <- list(effect_ratios = ratios, effect_power = power,
                   effect_equivalence = effect_equivalence_table(fits$estimates),
-                  effect_buoyancy = effect_buoyancy_table(window), effect_polymers = effect_polymer_table(window),
+                  effect_buoyancy = effect_buoyancy_table(window), effect_polymers = effect_polymer_table(window, all_pairs = river_particle_export() == "june"),
                   sampling_dates = effect_sampling_table(concentrations))
   flow <- effect_small_flow_figure(concentrations, lim)
   forest <- effect_forest_figure(ratios, power)
-  out <- "data_output/manuscript/revision1"
+  out <- river_output_path("revision1")
   dir.create(out, recursive = TRUE, showWarnings = FALSE)
   for (name in names(outputs)) readr::write_csv(outputs[[name]], file.path(out, paste0(name, ".csv")))
   save_river_concentration_figure(flow$plot, flow$data,
-                                 "figures/manuscript/main/Fig2_concentration_flow_small.png", 6.5, 3.6)
-  save_river_concentration_figure(forest$plot, forest$data, "figures/manuscript/si/FigS_effects.png", 6.5, 3.5)
+                                 river_figure_path("main", "Fig2_concentration_flow_small.png"), 6.5, 3.6)
+  save_river_concentration_figure(forest$plot, forest$data, river_figure_path("si", "FigS_effects.png"), 6.5, 3.5)
   invisible(outputs)
 }
 

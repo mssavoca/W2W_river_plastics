@@ -188,7 +188,8 @@ hindcast_summary <- function(all) {
     arrange(reach)
 }
 
-extrapolation_figure <- function(choices, all, path = "figures/manuscript/si/FigS_extrapolation.png") {
+extrapolation_figure <- function(choices, all, path = river_figure_path("si", "FigS_extrapolation.png")) {
+  river_check_output(path, "figures")
   methods <- c("Separate slopes for fragments and fibers" = "#D55E00", "Separate river slopes" = "#8B4F9E",
                "One slope for all particles" = "#009E73", "Partially pooled river slopes" = "#0072B2")
   number <- function(x) vapply(x, \(v) format(signif(v, 2), big.mark = ",", scientific = FALSE), "")
@@ -226,10 +227,11 @@ extrapolation_figure <- function(choices, all, path = "figures/manuscript/si/Fig
 if (sys.nframe() == 0L) {
   if (.Platform$OS.type == "windows" && !l10n_info()[["UTF-8"]]) Sys.setlocale("LC_CTYPE", ".UTF-8")
   t0 <- proc.time()[["elapsed"]]
-  out <- "data_output/manuscript/revision1"
+  out <- river_output_path("revision1")
+  dir.create(out, recursive = TRUE, showWarnings = FALSE)
   samples <- read_river_samples()
   parts <- read_river_particles(samples)
-  lim <- size_limits(parts)
+  lim <- river_analysis_limits(parts)
   support <- lattice_support(lattice_measurement(parts$length_um)$length_um)
   choices <- extrapolation_choices(parts, samples, support, lim[["hi"]])
   res <- list(extrapolation_choices = choices,

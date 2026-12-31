@@ -1,0 +1,45 @@
+export,id,records,particle_count,recorded_types,summary_count,water,count_used
+January,CRR20240904_AirBlank,36,4,field blank,4,FALSE,4
+January,20240917_4ozWaterBlank,13,3,field blank,2,TRUE,3
+January,SLR20240903_AirBlank,449,0,field blank,0,FALSE,0
+January,SRR20240904_AirBlank,28,6,field blank,8,FALSE,6
+January,SRR20240904_WaterBlank,177,45,field blank,59,TRUE,45
+January,SLR20240122_WaterBlank,13,0,field blank,0,TRUE,0
+January,CRR20240124_WaterBlank,188,45,field blank,58,TRUE,45
+January,SRR20240205_WaterBlank,12,0,field blank,0,TRUE,0
+January,PRU20241204_WaterBlank,746,6,field blank,5,TRUE,6
+January,CRO20250611 Airblank,,,,2,FALSE,2
+January,CRO20250611_WaterBlank,,,,1,TRUE,1
+January,CRU20250711 Air blank,,,,4,FALSE,4
+January,PRB20250709 Airblank,,,,0,FALSE,0
+January,PRM20251202 Airblank,,,,1,FALSE,1
+January,PRO20250616 Airblank,,,,1,FALSE,1
+January,PRO20251210 Airblank,,,,5,FALSE,5
+January,SLO202501/22 Airblank,,,,4,FALSE,4
+January,SLO20250616 Airblank,,,,4,FALSE,4
+January,SLU20251202 Airblank,,,,1,FALSE,1
+January,SRO20250616 Airblank,,,,0,FALSE,0
+January,SRR20250403_blank,,,,27,FALSE,27
+January,SRU20251203 Airblank,,,,4,FALSE,4
+June,CRR20240904_AirBlank,14,3,field blank,4,FALSE,3
+June,20240917_4ozWaterBlank,6,2,field blank,2,TRUE,2
+June,SLR20240903_AirBlank,703,0,field blank,0,FALSE,0
+June,SRR20240904_AirBlank,16,3,field blank,8,FALSE,3
+June,SRR20240904_WaterBlank,109,24,field blank,59,TRUE,24
+June,SLR20240122_WaterBlank,6,0,river water,0,TRUE,0
+June,CRR20240124_WaterBlank,138,28,field blank,58,TRUE,28
+June,SRR20240205_WaterBlank,4,0,river water,0,TRUE,0
+June,PRU20241204_WaterBlank,332,2,beach sand,5,TRUE,2
+June,SRR20250403_blank,660,8,field blank,27,FALSE,8
+June,CRO20250611_WaterBlank,4,0,field blank,1,TRUE,0
+June,CRO20250611 Airblank,7,2,field blank,2,FALSE,2
+June,CRU20250711 Air blank,10,2,field blank,4,FALSE,2
+June,PRB20250709 Airblank,18,0,field blank,0,FALSE,0
+June,PRM20251202 Airblank,10,1,field blank,1,FALSE,1
+June,PRO20251210 Airblank,12,3,field blank,5,FALSE,3
+June,PRO20250616 Airblank,8,1,field blank,1,FALSE,1
+June,SLO20250616 Airblank,9,1,field blank,4,FALSE,1
+June,SLO202501/22 Airblank,23,3,field blank,4,FALSE,3
+June,SLU20251202 Airblank,6,1,field blank,1,FALSE,1
+June,SRO20250616 Airblank,9,0,field blank,0,FALSE,0
+June,SRU20251203 Airblank,5,0,field blank,4,FALSE,0

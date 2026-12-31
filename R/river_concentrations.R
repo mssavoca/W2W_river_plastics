@@ -25,7 +25,8 @@ read_large_river_samples <- function(path = "data_input/Opt_micro_all_cut.rds") 
     transmute(
       original_id = Sample_ID,
       id = sub("PRR20240209", "PRR20240208", Sample_ID),
-      id = recode(id, "SRR20240205LD_2" = "SRR20240205LD"),
+      id = recode(id, "SRR20240205LD_2" = "SRR20240205LD",
+                  "CRR20240506LS_2" = "CRR20240506LS"),
       river = sample_location,
       depth = if_else(endsWith(id, "S"), "surface", "subsurface"),
       observed_particles = Total_Count
@@ -34,8 +35,9 @@ read_large_river_samples <- function(path = "data_input/Opt_micro_all_cut.rds") 
 }
 
 river_large_variants <- function(rows) {
-  # Compare summing all duplicate IDs with summing only the two named in Util_MSS.R.
-  named_ids <- c("SLR20240122LS", "SRR20240205LD")
+  # The named variant also includes the May 6 Carmel split confirmed by Matt Savoca.
+  # The CSV retains its historical column names for downstream readers.
+  named_ids <- c("SLR20240122LS", "SRR20240205LD", "CRR20240506LS")
   sum_samples <- function(x) {
     x |>
       group_by(id, river, depth, date) |>
@@ -120,12 +122,12 @@ river_blank_inventory <- function(main, raw, main_counts, raw_counts) {
 
 read_river_concentration_bases <- function(
     summary_path = "data_input/Part_dets_summ_final.rds",
-    particle_path = "data_input/Part_dets_comb.rds") {
+    particle_path = river_particle_path()) {
   samples <- read_river_samples(summary_path)
   particles <- read_river_particles(samples, particle_path)
-  lim <- size_limits(particles)
+  lim <- river_analysis_limits(particles)
 
-  raw <- readRDS(summary_path) |>
+  raw <- read_river_records(summary_path) |>
     mutate(id = fix_sample_id(Client_ID_MSSupdate), polymer = material_class) |>
     filter((sample_type == "river water" & sample_or_blank == "sample" &
               !str_detect(id, "Blank") & id %in% samples$id) |
@@ -139,7 +141,7 @@ read_river_concentration_bases <- function(
               .groups = "drop")
 
   # Match normalized scan IDs to the summary when possible, then use the named blank.
-  blank_records <- readRDS(particle_path) |>
+  blank_records <- read_river_records(particle_path) |>
     filter(sample_type %in% RIVER_BLANK_TYPES) |>
     mutate(scan_id = river_blank_id(sample_id),
            client_blank_id = river_blank_id(Client_ID_MSSupdate)) |>
@@ -636,8 +638,10 @@ river_analyze_concentrations <- function(basis, large, matrices, B = 10000L, per
          source_evidence = river_source_evidence(basis, matrices[["river water"]], permutations)))
 }
 
-run_river_concentrations <- function(out_data = "data_output/manuscript",
-                                     out_figures = "figures/manuscript") {
+run_river_concentrations <- function(out_data = river_output_path(),
+                                     out_figures = river_figure_path()) {
+  river_check_output(out_data)
+  river_check_output(out_figures, "figures")
   inputs <- read_river_concentration_bases()
   large <- river_large_variants(read_large_river_samples())
   flow <- read_river_daily_flow()

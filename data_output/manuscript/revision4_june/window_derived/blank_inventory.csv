@@ -1,0 +1,49 @@
+id,type,in_main_basis,in_raw_basis,used,reason,plastic_count_main,plastic_count_raw,is_river_campaign
+20240917_4ozWaterBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,2,2,FALSE
+CRO20250611 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,1,2,FALSE
+CRO20250611_WaterBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,1,FALSE
+CRR20240124_WaterBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,17,58,TRUE
+CRR20240904_AirBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,2,4,TRUE
+CRU20250711 Air blank,field blank,TRUE,TRUE,TRUE,Present in both bases,1,4,FALSE
+PRB20250709 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,0,FALSE
+PRM20251202 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,1,1,FALSE
+PRO20250616 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,1,1,FALSE
+PRO20251210 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,2,5,FALSE
+PRU20241204_WaterBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,1,5,FALSE
+SLO202501/22 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,2,4,FALSE
+SLO20250616 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,4,FALSE
+SLR20240122_WaterBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,0,TRUE
+SLR20240903_AirBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,0,TRUE
+SLU20251202 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,1,FALSE
+SRO20250616 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,0,FALSE
+SRR20240205_WaterBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,0,TRUE
+SRR20240904_AirBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,2,8,TRUE
+SRR20240904_WaterBlank,field blank,TRUE,TRUE,TRUE,Present in both bases,19,59,TRUE
+SRR20250403_blank,field blank,TRUE,TRUE,TRUE,Present in both bases,5,27,TRUE
+SRU20251203 Airblank,field blank,TRUE,TRUE,TRUE,Present in both bases,0,4,FALSE
+MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstDS,lab blank,TRUE,TRUE,TRUE,Present in both bases,0,1,FALSE
+MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,lab blank,TRUE,TRUE,TRUE,Present in both bases,5,11,FALSE
+MIPPR_PB_05AUG25,lab blank,TRUE,TRUE,TRUE,Present in both bases,0,2,FALSE
+MIPPR_PB_06MAY26,lab blank,TRUE,TRUE,TRUE,Present in both bases,4,19,FALSE
+MIPPR_PB_08JAN25_Redo,lab blank,TRUE,TRUE,TRUE,Present in both bases,0,3,FALSE
+MIPPR_PB_13MAR25,lab blank,TRUE,TRUE,TRUE,Present in both bases,0,15,FALSE
+MIPPR_PB_15AUG25,lab blank,TRUE,TRUE,TRUE,Present in both bases,4,4,FALSE
+MIPPR_PB_23JUL24,lab blank,TRUE,TRUE,TRUE,Present in both bases,0,1,FALSE
+MIPPR_PB_24APR26,lab blank,TRUE,TRUE,TRUE,Present in both bases,0,0,FALSE
+MIPPR_PB_27AUG25,lab blank,TRUE,TRUE,TRUE,Present in both bases,0,2,FALSE
+MIPPR_PB_29APR26,lab blank,TRUE,TRUE,TRUE,Present in both bases,4,8,FALSE
+MIPPR_PB_30JAN25_REDO,lab blank,TRUE,TRUE,TRUE,Present in both bases,0,0,FALSE
+MIPPR_PB_7FEB25,lab blank,TRUE,TRUE,TRUE,Present in both bases,4,9,FALSE
+MIPPR_LFB01_28APR26,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,0,1,FALSE
+MIPPR_LFB02_03SEP24_Redo,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,2,59,FALSE
+MIPPR_LFB02_18JUL24,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,12,31,FALSE
+MIPPR_LFB02_28APR26,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,0,0,FALSE
+MIPPR_LFB03_16JUL25,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,4,6,FALSE
+MIPPR_LFB04_15DEC25,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,1,2,FALSE
+MIPPR_LFB04_16JUL25,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,2,7,FALSE
+MIPPR_LFB05_16JUL25,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,0,1,FALSE
+MIPPR_LFB05_31JAN25,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,0,2,FALSE
+MIPPR_LFB06_03SEP24,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,1,2,FALSE
+MIPPR_LFB06_06MAR25,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,0,6,FALSE
+MIPPR_MBMS_LFB3_12MAR24_PstDS,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,10,40,FALSE
+MIPPR_MBMS_LFB4_12MAR24,lab-fortified blank,TRUE,TRUE,FALSE,Lab-fortified spike-recovery blank,8,18,FALSE

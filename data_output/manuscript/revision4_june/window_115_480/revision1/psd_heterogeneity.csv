@@ -1,0 +1,4 @@
+method,estimator,weighting,n_dates,Q,df,p,I2_pct,tau2,tau2_low95,tau2_high95,fraction_boot_zero_tau2,random_effects_center,n_boot,statistic,statistic_name,n_permutations,n_permutations_ge_observed
+"Cochran Q, particle independence (Kish effective n)",atom_interval,weighted,30,8.63234468582613,3,0.03460032051341755,65.246985504114,NA,NA,NA,NA,NA,NA,8.63234468582613,Cochran Q,NA,NA
+"Cochran Q, date-cluster sandwich SE",atom_interval,weighted,30,2.199949613620643,3,0.5319582958242052,0,0,0,0.7630543671762922,0.2444,-2.5455984060952774,2500,2.199949613620643,Cochran Q,NA,NA
+Whole river-date permutation,atom_interval,weighted,30,NA,NA,0.7216556688662268,NA,NA,NA,NA,NA,NA,NA,30.159703272575356,Twice the weighted log likelihood gain,5000,3608

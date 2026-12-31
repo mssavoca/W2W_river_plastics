@@ -1,9 +1,6 @@
 # Chunk-by-chunk validation for the ocean water section (Section 12)
-# Run from R_new/W2W_river_plastics/R directory.
+# Run from the repository root.
 # Each block corresponds to a chunk label in the Rmd.
-
-# Rmd uses knitr root.dir=".." so all paths are relative to project root (W2W_river_plastics/)
-setwd("C:/Users/Scott.Coffin/OneDrive - California OEHHA/R_new/W2W_river_plastics")
 
 # ── Packages ────────────────────────────────────────────────────────────────
 library(tidyverse)

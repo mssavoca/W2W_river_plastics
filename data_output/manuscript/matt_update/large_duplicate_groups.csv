@@ -1,0 +1,12 @@
+reading,river,depth,id,original_ids,row_counts,source_rows,observed_particles,n_all_merged,n_two_named_merged,changes_variant
+current,San Lorenzo,surface,SLR20240122LS,SLR20240122LS | SLR20240122LS,2 | 1,2,3,1,1,FALSE
+current,Salinas,subsurface,SRR20240205LD,SRR20240205LD | SRR20240205LD_2,10 | 5,2,15,1,1,FALSE
+current,Salinas,subsurface,SRR20250403LD,SRR20250403LD | SRR20250403LD,6 | 0,2,6,1,2,TRUE
+current,Salinas,surface,SRR20240221LS,SRR20240221LS | SRR20240221LS,3 | 1,2,4,1,2,TRUE
+current,Salinas,surface,SRR20250403LS,SRR20250403LS | SRR20250403LS,5 | 1,2,6,1,2,TRUE
+corrected,San Lorenzo,surface,SLR20240122LS,SLR20240122LS | SLR20240122LS,2 | 1,2,3,1,1,FALSE
+corrected,Salinas,subsurface,SRR20240205LD,SRR20240205LD | SRR20240205LD_2,10 | 5,2,15,1,1,FALSE
+corrected,Salinas,subsurface,SRR20250403LD,SRR20250403LD | SRR20250403LD,6 | 0,2,6,1,2,TRUE
+corrected,Salinas,surface,SRR20240221LS,SRR20240221LS | SRR20240221LS,3 | 1,2,4,1,2,TRUE
+corrected,Salinas,surface,SRR20250403LS,SRR20250403LS | SRR20250403LS,5 | 1,2,6,1,2,TRUE
+corrected,Carmel,surface,CRR20240506LS,CRR20240506LS | CRR20240506LS_2,2 | 3,2,5,1,2,TRUE

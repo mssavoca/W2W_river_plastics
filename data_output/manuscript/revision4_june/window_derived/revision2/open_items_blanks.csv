@@ -1,0 +1,49 @@
+id,sample_type,medium,stage,date,matches_sampling_date,sample_prop,has_particle_records,has_lab_summary,summary_only_with_plastic,raw_particle_rows,nonplastic_all_sizes,plastic_all_sizes,plastic_not_confident,plastic_bad_spectra,plastic_failing_qc,plastic_window,qc_plastic_all_sizes,qc_plastic_50_to_500_um,particles_in_window,particle_sample_prop,polypropylene,polyethylene,polystyrene,polyamides,polyesters,other_polymer,summary_plastic,summary_sample_prop,window_minus_summary
+20240917_4ozWaterBlank,field blank,water,none,2024-09-17,FALSE,1,TRUE,TRUE,FALSE,6,4,2,0,0,0,2,2,2,2,1,2,0,0,0,0,0,2,1,0
+CRO20250611 Airblank,field blank,air,none,2025-06-11,FALSE,1,TRUE,TRUE,FALSE,7,5,2,0,0,0,1,2,2,1,1,0,0,1,0,0,0,2,1,-1
+CRO20250611_WaterBlank,field blank,water,none,2025-06-11,FALSE,1,TRUE,TRUE,FALSE,4,3,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,1,-1
+CRR20240124_WaterBlank,field blank,water,none,2024-01-24,TRUE,1,TRUE,TRUE,FALSE,138,80,58,0,4,4,19,54,54,17,1,10,0,4,2,0,1,58,1,-41
+CRR20240904_AirBlank,field blank,air,none,2024-09-04,FALSE,1,TRUE,TRUE,FALSE,14,10,4,0,0,0,2,4,3,2,1,0,0,2,0,0,0,4,1,-2
+CRU20250711 Air blank,field blank,air,none,2025-07-11,FALSE,1,TRUE,TRUE,FALSE,10,6,4,0,0,0,1,4,4,1,1,0,0,0,0,0,1,4,1,-3
+PRB20250709 Airblank,field blank,air,none,2025-07-09,FALSE,1,TRUE,TRUE,FALSE,18,18,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+PRM20251202 Airblank,field blank,air,none,2025-12-02,FALSE,1,TRUE,TRUE,FALSE,10,9,1,0,0,0,1,1,1,1,1,0,0,0,1,0,0,1,1,0
+PRO20250616 Airblank,field blank,air,none,2025-06-16,FALSE,1,TRUE,TRUE,FALSE,8,7,1,0,0,0,1,1,1,1,1,1,0,0,0,0,0,1,1,0
+PRO20251210 Airblank,field blank,air,none,2025-12-10,FALSE,1,TRUE,TRUE,FALSE,12,7,5,0,0,0,2,5,5,2,1,2,0,0,0,0,0,5,1,-3
+PRU20241204_WaterBlank,field blank,water,none,2024-12-04,FALSE,1,TRUE,TRUE,FALSE,332,327,5,0,0,0,1,5,4,1,1,0,1,0,0,0,0,5,1,-4
+SLO202501/22 Airblank,field blank,air,none,2025-01-22,FALSE,1,TRUE,TRUE,FALSE,23,19,4,0,0,0,2,4,4,2,1,0,2,0,0,0,0,4,1,-2
+SLO20250616 Airblank,field blank,air,none,2025-06-16,FALSE,1,TRUE,TRUE,FALSE,9,5,4,0,0,0,0,4,4,0,1,0,0,0,0,0,0,4,1,-4
+SLR20240122_WaterBlank,field blank,water,none,2024-01-22,TRUE,1,TRUE,TRUE,FALSE,6,6,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+SLR20240903_AirBlank,field blank,air,none,2024-09-03,FALSE,1,TRUE,TRUE,FALSE,703,703,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+SLU20251202 Airblank,field blank,air,none,2025-12-02,FALSE,1,TRUE,TRUE,FALSE,6,5,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,1,-1
+SRO20250616 Airblank,field blank,air,none,2025-06-16,FALSE,1,TRUE,TRUE,FALSE,9,9,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+SRR20240205_WaterBlank,field blank,water,none,2024-02-05,TRUE,1,TRUE,TRUE,FALSE,4,4,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+SRR20240904_AirBlank,field blank,air,none,2024-09-04,FALSE,1,TRUE,TRUE,FALSE,16,8,8,0,0,0,2,8,8,2,1,1,0,0,0,0,1,8,1,-6
+SRR20240904_WaterBlank,field blank,water,none,2024-09-04,FALSE,1,TRUE,TRUE,FALSE,109,50,59,0,8,8,22,51,46,19,1,5,3,0,6,1,4,59,1,-40
+SRR20250403_blank,field blank,unknown,none,2025-04-03,TRUE,1,TRUE,TRUE,FALSE,660,633,27,0,2,2,5,25,19,5,1,1,2,0,0,0,2,27,1,-22
+SRU20251203 Airblank,field blank,air,none,2025-12-03,FALSE,1,TRUE,TRUE,FALSE,5,1,4,0,0,0,0,4,4,0,1,0,0,0,0,0,0,4,1,-4
+MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstDS,lab blank,procedural,PstDS,2024-02-07,FALSE,1,TRUE,TRUE,FALSE,96,95,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,1,-1
+MIPPR_MBMS_PrcdrlBlnk_7Feb24_PstKOH_Fltr,lab blank,procedural,PstKOH,2024-02-07,FALSE,1,TRUE,TRUE,FALSE,343,332,11,0,1,1,5,10,10,5,1,1,1,2,1,0,0,11,1,-6
+MIPPR_PB_05AUG25,lab blank,procedural,none,2025-08-05,FALSE,1,TRUE,TRUE,FALSE,6,4,2,0,0,0,0,2,2,0,1,0,0,0,0,0,0,2,1,-2
+MIPPR_PB_06MAY26,lab blank,procedural,none,2026-05-06,FALSE,1,TRUE,TRUE,FALSE,43,24,19,0,4,4,5,15,15,4,1,0,0,0,0,2,2,19,1,-15
+MIPPR_PB_08JAN25_Redo,lab blank,procedural,none,2025-01-08,FALSE,1,TRUE,TRUE,FALSE,14,11,3,1,2,2,0,1,1,0,1,0,0,0,0,0,0,3,1,-3
+MIPPR_PB_13MAR25,lab blank,procedural,none,2025-03-13,TRUE,1,TRUE,TRUE,FALSE,43,28,15,5,9,9,2,6,6,0,1,0,0,0,0,0,0,15,1,-15
+MIPPR_PB_15AUG25,lab blank,procedural,none,2025-08-15,FALSE,1,TRUE,TRUE,FALSE,12,8,4,0,0,0,4,4,4,4,1,0,0,0,0,1,3,4,1,0
+MIPPR_PB_23JUL24,lab blank,procedural,none,2024-07-23,FALSE,1,TRUE,TRUE,FALSE,5,4,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,1,-1
+MIPPR_PB_24APR26,lab blank,procedural,none,2026-04-24,FALSE,1,TRUE,TRUE,FALSE,3,3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+MIPPR_PB_27AUG25,lab blank,procedural,none,2025-08-27,FALSE,1,TRUE,TRUE,FALSE,30,28,2,0,0,0,0,2,1,0,1,0,0,0,0,0,0,2,1,-2
+MIPPR_PB_29APR26,lab blank,procedural,none,2026-04-29,FALSE,1,TRUE,TRUE,FALSE,60,52,8,0,0,0,4,8,8,4,1,2,1,0,0,0,1,8,1,-4
+MIPPR_PB_30JAN25_REDO,lab blank,procedural,none,2025-01-30,FALSE,1,TRUE,TRUE,FALSE,3,3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+MIPPR_PB_7FEB25,lab blank,procedural,none,2025-02-07,TRUE,1,TRUE,TRUE,FALSE,18,9,9,0,0,0,4,9,9,4,1,0,0,0,0,3,1,9,1,-5
+MIPPR_LFB01_28APR26,lab-fortified spike recovery,unknown,none,2026-04-28,FALSE,1,TRUE,TRUE,FALSE,16,15,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,1,-1
+MIPPR_LFB02_03SEP24_Redo,lab-fortified spike recovery,unknown,none,2024-09-03,FALSE,1,TRUE,TRUE,FALSE,133,74,59,7,32,32,16,27,27,2,1,0,1,0,0,0,1,59,1,-57
+MIPPR_LFB02_18JUL24,lab-fortified spike recovery,unknown,none,2024-07-18,FALSE,1,TRUE,TRUE,FALSE,45,14,31,1,9,9,16,22,22,12,1,2,10,0,0,0,0,31,1,-19
+MIPPR_LFB02_28APR26,lab-fortified spike recovery,unknown,none,2026-04-28,FALSE,1,TRUE,TRUE,FALSE,1,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0
+MIPPR_LFB03_16JUL25,lab-fortified spike recovery,unknown,none,2025-07-16,FALSE,1,TRUE,TRUE,FALSE,52,46,6,0,0,0,4,6,6,4,1,0,0,0,0,1,3,6,1,-2
+MIPPR_LFB04_15DEC25,lab-fortified spike recovery,unknown,none,2025-12-15,FALSE,1,TRUE,TRUE,FALSE,4,2,2,0,0,0,1,2,2,1,1,1,0,0,0,0,0,2,1,-1
+MIPPR_LFB04_16JUL25,lab-fortified spike recovery,unknown,none,2025-07-16,FALSE,1,TRUE,TRUE,FALSE,31,24,7,1,2,2,3,5,5,2,1,0,0,0,0,0,2,7,1,-5
+MIPPR_LFB05_16JUL25,lab-fortified spike recovery,unknown,none,2025-07-16,FALSE,1,TRUE,TRUE,FALSE,8,7,1,0,0,0,0,1,1,0,1,0,0,0,0,0,0,1,1,-1
+MIPPR_LFB05_31JAN25,lab-fortified spike recovery,unknown,none,2025-01-31,FALSE,1,TRUE,TRUE,FALSE,22,20,2,1,2,2,2,0,0,0,1,0,0,0,0,0,0,2,1,-2
+MIPPR_LFB06_03SEP24,lab-fortified spike recovery,unknown,none,2024-09-03,FALSE,1,TRUE,TRUE,FALSE,92,90,2,0,0,0,1,2,2,1,1,1,0,0,0,0,0,2,1,-1
+MIPPR_LFB06_06MAR25,lab-fortified spike recovery,unknown,none,2025-03-06,TRUE,1,TRUE,TRUE,FALSE,11,5,6,1,4,4,0,2,2,0,1,0,0,0,0,0,0,6,1,-6
+MIPPR_MBMS_LFB3_12MAR24_PstDS,lab-fortified spike recovery,unknown,PstDS,2024-03-12,FALSE,1,TRUE,TRUE,FALSE,300,260,40,0,1,1,11,39,39,10,1,2,5,2,1,0,0,40,1,-30
+MIPPR_MBMS_LFB4_12MAR24,lab-fortified spike recovery,unknown,none,2024-03-12,FALSE,1,TRUE,TRUE,FALSE,210,192,18,0,3,3,8,15,15,8,1,1,4,0,0,2,1,18,1,-10

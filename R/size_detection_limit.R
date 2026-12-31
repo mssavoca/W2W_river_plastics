@@ -70,7 +70,8 @@ lod_plot <- function(slopes, ratios, lim) {
   patchwork::wrap_plots(slope_plot, ratio_plot) + patchwork::plot_annotation(tag_levels = "a")
 }
 
-write_size_limit_figure <- function(length_um, lim, out_fig = "figures/manuscript/si") {
+write_size_limit_figure <- function(length_um, lim, out_fig = river_figure_path("si")) {
+  river_check_output(out_fig, "figures")
   d <- lod_figure_data(length_um, lim)
   dir.create(out_fig, showWarnings = FALSE, recursive = TRUE)
   readr::write_csv(dplyr::bind_rows(a = d$slopes, b = d$ratios, .id = "panel"),
@@ -82,5 +83,5 @@ write_size_limit_figure <- function(length_um, lim, out_fig = "figures/manuscrip
 if (sys.nframe() == 0L) {
   source("R/river_data.R", local = TRUE)
   parts <- read_river_particles()
-  write_size_limit_figure(parts$length_um, size_limits(parts))
+  write_size_limit_figure(parts$length_um, river_analysis_limits(parts))
 }

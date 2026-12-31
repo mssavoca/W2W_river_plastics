@@ -1,0 +1,547 @@
+input,material_class,bad_spectra,acc_analy_conf,under_115_um,rows
+old,acrylonitrile butadiene styrene (abs),FALSE,confident,FALSE,4
+old,acrylonitrile butadiene styrene (abs),FALSE,confident,TRUE,8
+old,acrylonitrile butadiene styrene (abs),TRUE,confident,FALSE,2
+old,acrylonitrile butadiene styrene (abs),TRUE,confident,TRUE,4
+old,acrylonitrile butadiene styrene (abs),TRUE,possible,FALSE,3
+old,acrylonitrile butadiene styrene (abs),TRUE,possible,TRUE,3
+old,cellulose derivatives (ether cellulose),FALSE,confident,FALSE,6
+old,cellulose derivatives (ether cellulose),FALSE,confident,TRUE,12
+old,cellulose derivatives (ether cellulose),TRUE,confident,FALSE,5
+old,cellulose derivatives (ether cellulose),TRUE,confident,TRUE,11
+old,cellulose derivatives (ether cellulose),TRUE,possible,FALSE,10
+old,cellulose derivatives (ether cellulose),TRUE,possible,TRUE,8
+old,ethylene-vinyl acetate,FALSE,confident,FALSE,10
+old,ethylene-vinyl acetate,FALSE,confident,TRUE,10
+old,ethylene-vinyl acetate,TRUE,confident,FALSE,1
+old,ethylene-vinyl acetate,TRUE,confident,TRUE,1
+old,ethylene-vinyl acetate,TRUE,possible,FALSE,3
+old,mineral,FALSE,confident,FALSE,12613
+old,mineral,FALSE,confident,TRUE,15309
+old,mineral,TRUE,confident,FALSE,1939
+old,mineral,TRUE,confident,TRUE,2900
+old,mineral,TRUE,possible,FALSE,747
+old,mineral,TRUE,possible,TRUE,1644
+old,mineral,TRUE,undetermined,TRUE,1
+old,mineral,,,,3
+old,organic matter,FALSE,confident,FALSE,8275
+old,organic matter,FALSE,confident,TRUE,8553
+old,organic matter,TRUE,confident,FALSE,537
+old,organic matter,TRUE,confident,TRUE,658
+old,organic matter,TRUE,possible,FALSE,177
+old,organic matter,TRUE,possible,TRUE,291
+old,organic matter,,,,1
+old,poly(acrylamide/amid)s,FALSE,confident,FALSE,1086
+old,poly(acrylamide/amid)s,FALSE,confident,TRUE,856
+old,poly(acrylamide/amid)s,TRUE,confident,FALSE,155
+old,poly(acrylamide/amid)s,TRUE,confident,TRUE,171
+old,poly(acrylamide/amid)s,TRUE,possible,FALSE,34
+old,poly(acrylamide/amid)s,TRUE,possible,TRUE,34
+old,poly(acrylamide/amid)s,,,,31
+old,poly(esters/ethers/diglycidylethers/terephthalates)s,FALSE,confident,FALSE,716
+old,poly(esters/ethers/diglycidylethers/terephthalates)s,FALSE,confident,TRUE,754
+old,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,confident,FALSE,139
+old,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,confident,TRUE,313
+old,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,possible,FALSE,49
+old,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,possible,TRUE,169
+old,poly(ether)ketones (polyketones),TRUE,confident,TRUE,2
+old,poly(ether)ketones (polyketones),TRUE,possible,FALSE,3
+old,poly(ethylene),FALSE,confident,FALSE,2018
+old,poly(ethylene),FALSE,confident,TRUE,1758
+old,poly(ethylene),TRUE,confident,FALSE,98
+old,poly(ethylene),TRUE,confident,TRUE,118
+old,poly(ethylene),TRUE,possible,FALSE,20
+old,poly(ethylene),TRUE,possible,TRUE,34
+old,poly(propylene),FALSE,confident,FALSE,5520
+old,poly(propylene),FALSE,confident,TRUE,3684
+old,poly(propylene),TRUE,confident,FALSE,282
+old,poly(propylene),TRUE,confident,TRUE,243
+old,poly(propylene),TRUE,possible,FALSE,72
+old,poly(propylene),TRUE,possible,TRUE,55
+old,poly(tetrafluoroethylene),FALSE,confident,FALSE,124
+old,poly(tetrafluoroethylene),FALSE,confident,TRUE,259
+old,poly(tetrafluoroethylene),TRUE,confident,FALSE,5
+old,poly(tetrafluoroethylene),TRUE,confident,TRUE,8
+old,poly(tetrafluoroethylene),TRUE,possible,FALSE,3
+old,poly(tetrafluoroethylene),TRUE,possible,TRUE,12
+old,polyacrylates (propenoates),FALSE,confident,FALSE,8
+old,polyacrylates (propenoates),FALSE,confident,TRUE,9
+old,polyacrylates (propenoates),TRUE,confident,FALSE,2
+old,polyacrylates (propenoates),TRUE,confident,TRUE,7
+old,polyacrylates (propenoates),TRUE,possible,TRUE,1
+old,polyacrylonitriles (nitriles),FALSE,confident,FALSE,3
+old,polyacrylonitriles (nitriles),FALSE,confident,TRUE,8
+old,polyacrylonitriles (nitriles),TRUE,confident,FALSE,1
+old,polyacrylonitriles (nitriles),TRUE,confident,TRUE,25
+old,polyacrylonitriles (nitriles),TRUE,possible,FALSE,1
+old,polyacrylonitriles (nitriles),TRUE,possible,TRUE,17
+old,polycarbonates,TRUE,confident,FALSE,1
+old,polycarbonates,TRUE,confident,TRUE,1
+old,polycarbonates,TRUE,possible,FALSE,1
+old,polycarbonates,TRUE,possible,TRUE,1
+old,"polydienes (butadienes, isoprenes)",FALSE,confident,FALSE,1
+old,"polydienes (butadienes, isoprenes)",TRUE,confident,FALSE,1
+old,polyethersulfones (polysulfone),FALSE,confident,TRUE,3
+old,polyethersulfones (polysulfone),TRUE,confident,FALSE,1
+old,polyethersulfones (polysulfone),TRUE,confident,TRUE,1
+old,polyhaloolefins (vinylhalides),FALSE,confident,FALSE,99
+old,polyhaloolefins (vinylhalides),FALSE,confident,TRUE,58
+old,polyhaloolefins (vinylhalides),TRUE,confident,FALSE,39
+old,polyhaloolefins (vinylhalides),TRUE,confident,TRUE,50
+old,polyhaloolefins (vinylhalides),TRUE,possible,FALSE,18
+old,polyhaloolefins (vinylhalides),TRUE,possible,TRUE,32
+old,polyhydroxy(meth)acrylates,FALSE,confident,FALSE,5
+old,polyhydroxy(meth)acrylates,FALSE,confident,TRUE,8
+old,polyhydroxy(meth)acrylates,TRUE,confident,FALSE,2
+old,polyhydroxy(meth)acrylates,TRUE,confident,TRUE,9
+old,polyhydroxy(meth)acrylates,TRUE,possible,FALSE,1
+old,polyhydroxy(meth)acrylates,TRUE,possible,TRUE,1
+old,polyimides,FALSE,confident,FALSE,3
+old,polyimides,FALSE,confident,TRUE,4
+old,polyimides,TRUE,confident,FALSE,10
+old,polyimides,TRUE,confident,TRUE,6
+old,polyimides,TRUE,possible,FALSE,2
+old,polyimides,TRUE,possible,TRUE,8
+old,polymethacrylates,FALSE,confident,FALSE,29
+old,polymethacrylates,FALSE,confident,TRUE,24
+old,polymethacrylates,TRUE,confident,FALSE,15
+old,polymethacrylates,TRUE,confident,TRUE,16
+old,polymethacrylates,TRUE,possible,FALSE,5
+old,polymethacrylates,TRUE,possible,TRUE,13
+old,polyphenylethers (polyphenyleneoxide),FALSE,confident,FALSE,1
+old,polysiloxanes,FALSE,confident,FALSE,20
+old,polysiloxanes,FALSE,confident,TRUE,12
+old,polysiloxanes,TRUE,confident,FALSE,5
+old,polysiloxanes,TRUE,confident,TRUE,6
+old,polysiloxanes,TRUE,possible,FALSE,3
+old,polysiloxanes,TRUE,possible,TRUE,5
+old,"polystyrenes (polyphenylethylenes, -methylstyrene)",FALSE,confident,FALSE,1583
+old,"polystyrenes (polyphenylethylenes, -methylstyrene)",FALSE,confident,TRUE,1666
+old,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,confident,FALSE,132
+old,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,confident,TRUE,159
+old,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,possible,FALSE,34
+old,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,possible,TRUE,68
+old,polyurethanes (isocyanates),FALSE,confident,FALSE,106
+old,polyurethanes (isocyanates),FALSE,confident,TRUE,106
+old,polyurethanes (isocyanates),TRUE,confident,FALSE,40
+old,polyurethanes (isocyanates),TRUE,confident,TRUE,50
+old,polyurethanes (isocyanates),TRUE,possible,FALSE,15
+old,polyurethanes (isocyanates),TRUE,possible,TRUE,13
+old,polyurethanes (isocyanates),,,,1
+old,polyvinylalcohols,FALSE,confident,FALSE,5
+old,polyvinylalcohols,FALSE,confident,TRUE,12
+old,polyvinylalcohols,TRUE,confident,FALSE,1
+old,polyvinylalcohols,TRUE,possible,FALSE,2
+old,polyvinylalcohols,TRUE,possible,TRUE,3
+old,polyvinylesters,FALSE,confident,FALSE,37
+old,polyvinylesters,FALSE,confident,TRUE,69
+old,polyvinylesters,TRUE,confident,FALSE,2
+old,polyvinylesters,TRUE,confident,TRUE,9
+old,polyvinylesters,TRUE,possible,TRUE,1
+old,polyvinylethers,FALSE,confident,FALSE,12
+old,polyvinylethers,FALSE,confident,TRUE,10
+old,polyvinylethers,TRUE,confident,FALSE,2
+old,polyvinylethers,TRUE,confident,TRUE,10
+old,polyvinylethers,TRUE,possible,FALSE,3
+old,polyvinylethers,TRUE,possible,TRUE,1
+old,styrene-acrylonitrile (san),FALSE,confident,FALSE,2
+old,styrene-acrylonitrile (san),FALSE,confident,TRUE,2
+old,styrene-butadiene,FALSE,confident,FALSE,1
+old,styrene-butadiene,FALSE,confident,TRUE,1
+old,styrene-isoprene,TRUE,possible,FALSE,1
+new,acrylonitrile butadiene styrene (abs),FALSE,confident,FALSE,3
+new,acrylonitrile butadiene styrene (abs),FALSE,confident,TRUE,3
+new,acrylonitrile butadiene styrene (abs),TRUE,confident,FALSE,2
+new,acrylonitrile butadiene styrene (abs),TRUE,confident,TRUE,2
+new,acrylonitrile butadiene styrene (abs),TRUE,possible,FALSE,3
+new,acrylonitrile butadiene styrene (abs),TRUE,possible,TRUE,1
+new,cellulose derivatives (ether cellulose),FALSE,confident,FALSE,5
+new,cellulose derivatives (ether cellulose),FALSE,confident,TRUE,11
+new,cellulose derivatives (ether cellulose),TRUE,confident,FALSE,1
+new,cellulose derivatives (ether cellulose),TRUE,confident,TRUE,3
+new,cellulose derivatives (ether cellulose),TRUE,possible,FALSE,4
+new,cellulose derivatives (ether cellulose),TRUE,possible,TRUE,2
+new,ethylene-vinyl acetate,FALSE,confident,FALSE,11
+new,ethylene-vinyl acetate,FALSE,confident,TRUE,2
+new,ethylene-vinyl acetate,TRUE,confident,FALSE,1
+new,ethylene-vinyl acetate,TRUE,confident,TRUE,3
+new,ethylene-vinyl acetate,TRUE,possible,FALSE,1
+new,mineral,FALSE,confident,FALSE,10911
+new,mineral,FALSE,confident,TRUE,12073
+new,mineral,TRUE,confident,FALSE,1392
+new,mineral,TRUE,confident,TRUE,1566
+new,mineral,TRUE,possible,FALSE,528
+new,mineral,TRUE,possible,TRUE,543
+new,organic matter,FALSE,confident,FALSE,7074
+new,organic matter,FALSE,confident,TRUE,7361
+new,organic matter,TRUE,confident,FALSE,504
+new,organic matter,TRUE,confident,TRUE,470
+new,organic matter,TRUE,possible,FALSE,135
+new,organic matter,TRUE,possible,TRUE,133
+new,poly(acrylamide/amid)s,FALSE,confident,FALSE,1162
+new,poly(acrylamide/amid)s,FALSE,confident,TRUE,848
+new,poly(acrylamide/amid)s,TRUE,confident,FALSE,177
+new,poly(acrylamide/amid)s,TRUE,confident,TRUE,129
+new,poly(acrylamide/amid)s,TRUE,possible,FALSE,30
+new,poly(acrylamide/amid)s,TRUE,possible,TRUE,23
+new,poly(esters/ethers/diglycidylethers/terephthalates)s,FALSE,confident,FALSE,172
+new,poly(esters/ethers/diglycidylethers/terephthalates)s,FALSE,confident,TRUE,178
+new,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,confident,FALSE,62
+new,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,confident,TRUE,91
+new,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,possible,FALSE,17
+new,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,possible,TRUE,39
+new,poly(ether)ketones (polyketones),TRUE,possible,TRUE,1
+new,poly(ethylene),FALSE,confident,FALSE,869
+new,poly(ethylene),FALSE,confident,TRUE,683
+new,poly(ethylene),TRUE,confident,FALSE,42
+new,poly(ethylene),TRUE,confident,TRUE,56
+new,poly(ethylene),TRUE,possible,FALSE,28
+new,poly(ethylene),TRUE,possible,TRUE,11
+new,poly(propylene),FALSE,confident,FALSE,3608
+new,poly(propylene),FALSE,confident,TRUE,2202
+new,poly(propylene),TRUE,confident,FALSE,142
+new,poly(propylene),TRUE,confident,TRUE,90
+new,poly(propylene),TRUE,possible,FALSE,16
+new,poly(propylene),TRUE,possible,TRUE,16
+new,poly(tetrafluoroethylene),FALSE,confident,FALSE,83
+new,poly(tetrafluoroethylene),FALSE,confident,TRUE,187
+new,poly(tetrafluoroethylene),TRUE,confident,FALSE,4
+new,poly(tetrafluoroethylene),TRUE,confident,TRUE,4
+new,poly(tetrafluoroethylene),TRUE,possible,FALSE,1
+new,polyacrylates (propenoates),FALSE,confident,FALSE,82
+new,polyacrylates (propenoates),FALSE,confident,TRUE,105
+new,polyacrylates (propenoates),TRUE,confident,FALSE,26
+new,polyacrylates (propenoates),TRUE,confident,TRUE,28
+new,polyacrylates (propenoates),TRUE,possible,FALSE,5
+new,polyacrylates (propenoates),TRUE,possible,TRUE,9
+new,polyacrylonitriles (nitriles),FALSE,confident,FALSE,2
+new,polyacrylonitriles (nitriles),FALSE,confident,TRUE,3
+new,polyacrylonitriles (nitriles),TRUE,confident,FALSE,1
+new,polyacrylonitriles (nitriles),TRUE,confident,TRUE,1
+new,polycarbonates,TRUE,confident,TRUE,1
+new,"polydienes (butadienes, isoprenes)",FALSE,confident,FALSE,1
+new,polyethersulfones (polysulfone),FALSE,confident,FALSE,1
+new,polyhaloolefins (vinylhalides),FALSE,confident,FALSE,101
+new,polyhaloolefins (vinylhalides),FALSE,confident,TRUE,67
+new,polyhaloolefins (vinylhalides),TRUE,confident,FALSE,21
+new,polyhaloolefins (vinylhalides),TRUE,confident,TRUE,25
+new,polyhaloolefins (vinylhalides),TRUE,possible,FALSE,11
+new,polyhaloolefins (vinylhalides),TRUE,possible,TRUE,12
+new,polyhydroxy(meth)acrylates,FALSE,confident,FALSE,3
+new,polyhydroxy(meth)acrylates,FALSE,confident,TRUE,12
+new,polyhydroxy(meth)acrylates,TRUE,confident,FALSE,1
+new,polyhydroxy(meth)acrylates,TRUE,confident,TRUE,6
+new,polyhydroxy(meth)acrylates,TRUE,possible,TRUE,2
+new,polyimides,FALSE,confident,FALSE,4
+new,polyimides,FALSE,confident,TRUE,2
+new,polyimides,TRUE,confident,FALSE,3
+new,polyimides,TRUE,confident,TRUE,7
+new,polyimides,TRUE,possible,FALSE,3
+new,polyimides,TRUE,possible,TRUE,2
+new,polymethacrylates,FALSE,confident,FALSE,24
+new,polymethacrylates,FALSE,confident,TRUE,22
+new,polymethacrylates,TRUE,confident,FALSE,12
+new,polymethacrylates,TRUE,confident,TRUE,18
+new,polymethacrylates,TRUE,possible,FALSE,4
+new,polymethacrylates,TRUE,possible,TRUE,9
+new,polysiloxanes,FALSE,confident,FALSE,14
+new,polysiloxanes,FALSE,confident,TRUE,11
+new,polysiloxanes,TRUE,confident,FALSE,11
+new,polysiloxanes,TRUE,confident,TRUE,4
+new,polysiloxanes,TRUE,possible,TRUE,4
+new,"polystyrenes (polyphenylethylenes, -methylstyrene)",FALSE,confident,FALSE,436
+new,"polystyrenes (polyphenylethylenes, -methylstyrene)",FALSE,confident,TRUE,481
+new,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,confident,FALSE,50
+new,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,confident,TRUE,59
+new,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,possible,FALSE,26
+new,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,possible,TRUE,11
+new,polyurethanes (isocyanates),FALSE,confident,FALSE,96
+new,polyurethanes (isocyanates),FALSE,confident,TRUE,78
+new,polyurethanes (isocyanates),TRUE,confident,FALSE,35
+new,polyurethanes (isocyanates),TRUE,confident,TRUE,34
+new,polyurethanes (isocyanates),TRUE,possible,FALSE,11
+new,polyurethanes (isocyanates),TRUE,possible,TRUE,3
+new,polyvinylalcohols,FALSE,confident,FALSE,5
+new,polyvinylalcohols,FALSE,confident,TRUE,2
+new,polyvinylalcohols,TRUE,confident,FALSE,3
+new,polyvinylalcohols,TRUE,confident,TRUE,3
+new,polyvinylalcohols,TRUE,possible,FALSE,3
+new,polyvinylesters,FALSE,confident,FALSE,21
+new,polyvinylesters,FALSE,confident,TRUE,49
+new,polyvinylesters,TRUE,confident,FALSE,2
+new,polyvinylesters,TRUE,confident,TRUE,6
+new,polyvinylesters,TRUE,possible,TRUE,1
+new,polyvinylethers,FALSE,confident,FALSE,6
+new,polyvinylethers,FALSE,confident,TRUE,10
+new,polyvinylethers,TRUE,confident,FALSE,7
+new,polyvinylethers,TRUE,confident,TRUE,13
+new,polyvinylethers,TRUE,possible,FALSE,3
+new,polyvinylethers,TRUE,possible,TRUE,2
+new,styrene-acrylonitrile (san),FALSE,confident,FALSE,4
+new,styrene-acrylonitrile (san),FALSE,confident,TRUE,1
+new,styrene-butadiene,FALSE,confident,FALSE,1
+new,styrene-maleic,TRUE,possible,FALSE,1
+raw,acrylonitrile butadiene styrene (abs),FALSE,confident,FALSE,3
+raw,acrylonitrile butadiene styrene (abs),FALSE,confident,TRUE,3
+raw,acrylonitrile butadiene styrene (abs),TRUE,confident,FALSE,2
+raw,acrylonitrile butadiene styrene (abs),TRUE,confident,TRUE,2
+raw,acrylonitrile butadiene styrene (abs),TRUE,possible,FALSE,3
+raw,acrylonitrile butadiene styrene (abs),TRUE,possible,TRUE,1
+raw,cellulose derivatives (ether cellulose),FALSE,confident,FALSE,5
+raw,cellulose derivatives (ether cellulose),FALSE,confident,TRUE,11
+raw,cellulose derivatives (ether cellulose),TRUE,confident,FALSE,1
+raw,cellulose derivatives (ether cellulose),TRUE,confident,TRUE,3
+raw,cellulose derivatives (ether cellulose),TRUE,possible,FALSE,4
+raw,cellulose derivatives (ether cellulose),TRUE,possible,TRUE,2
+raw,ethylene-vinyl acetate,FALSE,confident,FALSE,25
+raw,ethylene-vinyl acetate,FALSE,confident,TRUE,8
+raw,ethylene-vinyl acetate,TRUE,confident,FALSE,4
+raw,ethylene-vinyl acetate,TRUE,confident,TRUE,3
+raw,ethylene-vinyl acetate,TRUE,possible,FALSE,1
+raw,mineral,FALSE,confident,FALSE,11426
+raw,mineral,FALSE,confident,TRUE,12358
+raw,mineral,TRUE,confident,FALSE,1408
+raw,mineral,TRUE,confident,TRUE,1581
+raw,mineral,TRUE,possible,FALSE,530
+raw,mineral,TRUE,possible,TRUE,545
+raw,organic matter,FALSE,confident,FALSE,7122
+raw,organic matter,FALSE,confident,TRUE,7413
+raw,organic matter,TRUE,confident,FALSE,508
+raw,organic matter,TRUE,confident,TRUE,475
+raw,organic matter,TRUE,possible,FALSE,135
+raw,organic matter,TRUE,possible,TRUE,133
+raw,poly(acrylamide/amid)s,FALSE,confident,FALSE,1163
+raw,poly(acrylamide/amid)s,FALSE,confident,TRUE,856
+raw,poly(acrylamide/amid)s,TRUE,confident,FALSE,177
+raw,poly(acrylamide/amid)s,TRUE,confident,TRUE,129
+raw,poly(acrylamide/amid)s,TRUE,possible,FALSE,30
+raw,poly(acrylamide/amid)s,TRUE,possible,TRUE,23
+raw,poly(esters/ethers/diglycidylethers/terephthalates)s,FALSE,confident,FALSE,172
+raw,poly(esters/ethers/diglycidylethers/terephthalates)s,FALSE,confident,TRUE,178
+raw,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,confident,FALSE,62
+raw,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,confident,TRUE,91
+raw,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,possible,FALSE,17
+raw,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,possible,TRUE,39
+raw,poly(ether)ketones (polyketones),TRUE,possible,TRUE,1
+raw,poly(ethylene),FALSE,confident,FALSE,881
+raw,poly(ethylene),FALSE,confident,TRUE,705
+raw,poly(ethylene),TRUE,confident,FALSE,44
+raw,poly(ethylene),TRUE,confident,TRUE,58
+raw,poly(ethylene),TRUE,possible,FALSE,28
+raw,poly(ethylene),TRUE,possible,TRUE,11
+raw,poly(propylene),FALSE,confident,FALSE,3633
+raw,poly(propylene),FALSE,confident,TRUE,2230
+raw,poly(propylene),TRUE,confident,FALSE,144
+raw,poly(propylene),TRUE,confident,TRUE,91
+raw,poly(propylene),TRUE,possible,FALSE,16
+raw,poly(propylene),TRUE,possible,TRUE,16
+raw,poly(tetrafluoroethylene),FALSE,confident,FALSE,83
+raw,poly(tetrafluoroethylene),FALSE,confident,TRUE,187
+raw,poly(tetrafluoroethylene),TRUE,confident,FALSE,4
+raw,poly(tetrafluoroethylene),TRUE,confident,TRUE,4
+raw,poly(tetrafluoroethylene),TRUE,possible,FALSE,1
+raw,polyacrylates (propenoates),FALSE,confident,FALSE,82
+raw,polyacrylates (propenoates),FALSE,confident,TRUE,105
+raw,polyacrylates (propenoates),TRUE,confident,FALSE,26
+raw,polyacrylates (propenoates),TRUE,confident,TRUE,28
+raw,polyacrylates (propenoates),TRUE,possible,FALSE,5
+raw,polyacrylates (propenoates),TRUE,possible,TRUE,9
+raw,polyacrylonitriles (nitriles),FALSE,confident,FALSE,2
+raw,polyacrylonitriles (nitriles),FALSE,confident,TRUE,3
+raw,polyacrylonitriles (nitriles),TRUE,confident,FALSE,1
+raw,polyacrylonitriles (nitriles),TRUE,confident,TRUE,1
+raw,polycarbonates,TRUE,confident,TRUE,1
+raw,"polydienes (butadienes, isoprenes)",FALSE,confident,FALSE,1
+raw,polyethersulfones (polysulfone),FALSE,confident,FALSE,1
+raw,polyhaloolefins (vinylhalides),FALSE,confident,FALSE,101
+raw,polyhaloolefins (vinylhalides),FALSE,confident,TRUE,67
+raw,polyhaloolefins (vinylhalides),TRUE,confident,FALSE,21
+raw,polyhaloolefins (vinylhalides),TRUE,confident,TRUE,25
+raw,polyhaloolefins (vinylhalides),TRUE,possible,FALSE,11
+raw,polyhaloolefins (vinylhalides),TRUE,possible,TRUE,12
+raw,polyhydroxy(meth)acrylates,FALSE,confident,FALSE,3
+raw,polyhydroxy(meth)acrylates,FALSE,confident,TRUE,12
+raw,polyhydroxy(meth)acrylates,TRUE,confident,FALSE,1
+raw,polyhydroxy(meth)acrylates,TRUE,confident,TRUE,6
+raw,polyhydroxy(meth)acrylates,TRUE,possible,TRUE,2
+raw,polyimides,FALSE,confident,FALSE,4
+raw,polyimides,FALSE,confident,TRUE,2
+raw,polyimides,TRUE,confident,FALSE,3
+raw,polyimides,TRUE,confident,TRUE,7
+raw,polyimides,TRUE,possible,FALSE,3
+raw,polyimides,TRUE,possible,TRUE,2
+raw,polymethacrylates,FALSE,confident,FALSE,25
+raw,polymethacrylates,FALSE,confident,TRUE,22
+raw,polymethacrylates,TRUE,confident,FALSE,12
+raw,polymethacrylates,TRUE,confident,TRUE,18
+raw,polymethacrylates,TRUE,possible,FALSE,4
+raw,polymethacrylates,TRUE,possible,TRUE,9
+raw,polysiloxanes,FALSE,confident,FALSE,14
+raw,polysiloxanes,FALSE,confident,TRUE,11
+raw,polysiloxanes,TRUE,confident,FALSE,11
+raw,polysiloxanes,TRUE,confident,TRUE,4
+raw,polysiloxanes,TRUE,possible,TRUE,4
+raw,"polystyrenes (polyphenylethylenes, -methylstyrene)",FALSE,confident,FALSE,475
+raw,"polystyrenes (polyphenylethylenes, -methylstyrene)",FALSE,confident,TRUE,504
+raw,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,confident,FALSE,51
+raw,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,confident,TRUE,61
+raw,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,possible,FALSE,26
+raw,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,possible,TRUE,11
+raw,polyurethanes (isocyanates),FALSE,confident,FALSE,98
+raw,polyurethanes (isocyanates),FALSE,confident,TRUE,78
+raw,polyurethanes (isocyanates),TRUE,confident,FALSE,35
+raw,polyurethanes (isocyanates),TRUE,confident,TRUE,34
+raw,polyurethanes (isocyanates),TRUE,possible,FALSE,11
+raw,polyurethanes (isocyanates),TRUE,possible,TRUE,3
+raw,polyvinylalcohols,FALSE,confident,FALSE,5
+raw,polyvinylalcohols,FALSE,confident,TRUE,2
+raw,polyvinylalcohols,TRUE,confident,FALSE,3
+raw,polyvinylalcohols,TRUE,confident,TRUE,3
+raw,polyvinylalcohols,TRUE,possible,FALSE,3
+raw,polyvinylesters,FALSE,confident,FALSE,21
+raw,polyvinylesters,FALSE,confident,TRUE,49
+raw,polyvinylesters,TRUE,confident,FALSE,2
+raw,polyvinylesters,TRUE,confident,TRUE,6
+raw,polyvinylesters,TRUE,possible,TRUE,1
+raw,polyvinylethers,FALSE,confident,FALSE,6
+raw,polyvinylethers,FALSE,confident,TRUE,10
+raw,polyvinylethers,TRUE,confident,FALSE,7
+raw,polyvinylethers,TRUE,confident,TRUE,13
+raw,polyvinylethers,TRUE,possible,FALSE,3
+raw,polyvinylethers,TRUE,possible,TRUE,2
+raw,styrene-acrylonitrile (san),FALSE,confident,FALSE,4
+raw,styrene-acrylonitrile (san),FALSE,confident,TRUE,1
+raw,styrene-butadiene,FALSE,confident,FALSE,1
+raw,styrene-maleic,TRUE,possible,FALSE,1
+replayed,acrylonitrile butadiene styrene (abs),FALSE,confident,FALSE,3
+replayed,acrylonitrile butadiene styrene (abs),FALSE,confident,TRUE,3
+replayed,acrylonitrile butadiene styrene (abs),TRUE,confident,FALSE,2
+replayed,acrylonitrile butadiene styrene (abs),TRUE,confident,TRUE,2
+replayed,acrylonitrile butadiene styrene (abs),TRUE,possible,FALSE,3
+replayed,acrylonitrile butadiene styrene (abs),TRUE,possible,TRUE,1
+replayed,cellulose derivatives (ether cellulose),FALSE,confident,FALSE,5
+replayed,cellulose derivatives (ether cellulose),FALSE,confident,TRUE,11
+replayed,cellulose derivatives (ether cellulose),TRUE,confident,FALSE,1
+replayed,cellulose derivatives (ether cellulose),TRUE,confident,TRUE,3
+replayed,cellulose derivatives (ether cellulose),TRUE,possible,FALSE,4
+replayed,cellulose derivatives (ether cellulose),TRUE,possible,TRUE,2
+replayed,ethylene-vinyl acetate,FALSE,confident,FALSE,11
+replayed,ethylene-vinyl acetate,FALSE,confident,TRUE,2
+replayed,ethylene-vinyl acetate,TRUE,confident,FALSE,1
+replayed,ethylene-vinyl acetate,TRUE,confident,TRUE,3
+replayed,ethylene-vinyl acetate,TRUE,possible,FALSE,1
+replayed,mineral,FALSE,confident,FALSE,10911
+replayed,mineral,FALSE,confident,TRUE,12073
+replayed,mineral,TRUE,confident,FALSE,1392
+replayed,mineral,TRUE,confident,TRUE,1566
+replayed,mineral,TRUE,possible,FALSE,528
+replayed,mineral,TRUE,possible,TRUE,543
+replayed,organic matter,FALSE,confident,FALSE,7074
+replayed,organic matter,FALSE,confident,TRUE,7361
+replayed,organic matter,TRUE,confident,FALSE,504
+replayed,organic matter,TRUE,confident,TRUE,470
+replayed,organic matter,TRUE,possible,FALSE,135
+replayed,organic matter,TRUE,possible,TRUE,133
+replayed,poly(acrylamide/amid)s,FALSE,confident,FALSE,1162
+replayed,poly(acrylamide/amid)s,FALSE,confident,TRUE,848
+replayed,poly(acrylamide/amid)s,TRUE,confident,FALSE,177
+replayed,poly(acrylamide/amid)s,TRUE,confident,TRUE,129
+replayed,poly(acrylamide/amid)s,TRUE,possible,FALSE,30
+replayed,poly(acrylamide/amid)s,TRUE,possible,TRUE,23
+replayed,poly(esters/ethers/diglycidylethers/terephthalates)s,FALSE,confident,FALSE,172
+replayed,poly(esters/ethers/diglycidylethers/terephthalates)s,FALSE,confident,TRUE,178
+replayed,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,confident,FALSE,62
+replayed,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,confident,TRUE,91
+replayed,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,possible,FALSE,17
+replayed,poly(esters/ethers/diglycidylethers/terephthalates)s,TRUE,possible,TRUE,39
+replayed,poly(ether)ketones (polyketones),TRUE,possible,TRUE,1
+replayed,poly(ethylene),FALSE,confident,FALSE,869
+replayed,poly(ethylene),FALSE,confident,TRUE,683
+replayed,poly(ethylene),TRUE,confident,FALSE,42
+replayed,poly(ethylene),TRUE,confident,TRUE,56
+replayed,poly(ethylene),TRUE,possible,FALSE,28
+replayed,poly(ethylene),TRUE,possible,TRUE,11
+replayed,poly(propylene),FALSE,confident,FALSE,3608
+replayed,poly(propylene),FALSE,confident,TRUE,2202
+replayed,poly(propylene),TRUE,confident,FALSE,142
+replayed,poly(propylene),TRUE,confident,TRUE,90
+replayed,poly(propylene),TRUE,possible,FALSE,16
+replayed,poly(propylene),TRUE,possible,TRUE,16
+replayed,poly(tetrafluoroethylene),FALSE,confident,FALSE,83
+replayed,poly(tetrafluoroethylene),FALSE,confident,TRUE,187
+replayed,poly(tetrafluoroethylene),TRUE,confident,FALSE,4
+replayed,poly(tetrafluoroethylene),TRUE,confident,TRUE,4
+replayed,poly(tetrafluoroethylene),TRUE,possible,FALSE,1
+replayed,polyacrylates (propenoates),FALSE,confident,FALSE,82
+replayed,polyacrylates (propenoates),FALSE,confident,TRUE,105
+replayed,polyacrylates (propenoates),TRUE,confident,FALSE,26
+replayed,polyacrylates (propenoates),TRUE,confident,TRUE,28
+replayed,polyacrylates (propenoates),TRUE,possible,FALSE,5
+replayed,polyacrylates (propenoates),TRUE,possible,TRUE,9
+replayed,polyacrylonitriles (nitriles),FALSE,confident,FALSE,2
+replayed,polyacrylonitriles (nitriles),FALSE,confident,TRUE,3
+replayed,polyacrylonitriles (nitriles),TRUE,confident,FALSE,1
+replayed,polyacrylonitriles (nitriles),TRUE,confident,TRUE,1
+replayed,polycarbonates,TRUE,confident,TRUE,1
+replayed,"polydienes (butadienes, isoprenes)",FALSE,confident,FALSE,1
+replayed,polyethersulfones (polysulfone),FALSE,confident,FALSE,1
+replayed,polyhaloolefins (vinylhalides),FALSE,confident,FALSE,101
+replayed,polyhaloolefins (vinylhalides),FALSE,confident,TRUE,67
+replayed,polyhaloolefins (vinylhalides),TRUE,confident,FALSE,21
+replayed,polyhaloolefins (vinylhalides),TRUE,confident,TRUE,25
+replayed,polyhaloolefins (vinylhalides),TRUE,possible,FALSE,11
+replayed,polyhaloolefins (vinylhalides),TRUE,possible,TRUE,12
+replayed,polyhydroxy(meth)acrylates,FALSE,confident,FALSE,3
+replayed,polyhydroxy(meth)acrylates,FALSE,confident,TRUE,12
+replayed,polyhydroxy(meth)acrylates,TRUE,confident,FALSE,1
+replayed,polyhydroxy(meth)acrylates,TRUE,confident,TRUE,6
+replayed,polyhydroxy(meth)acrylates,TRUE,possible,TRUE,2
+replayed,polyimides,FALSE,confident,FALSE,4
+replayed,polyimides,FALSE,confident,TRUE,2
+replayed,polyimides,TRUE,confident,FALSE,3
+replayed,polyimides,TRUE,confident,TRUE,7
+replayed,polyimides,TRUE,possible,FALSE,3
+replayed,polyimides,TRUE,possible,TRUE,2
+replayed,polymethacrylates,FALSE,confident,FALSE,24
+replayed,polymethacrylates,FALSE,confident,TRUE,22
+replayed,polymethacrylates,TRUE,confident,FALSE,12
+replayed,polymethacrylates,TRUE,confident,TRUE,18
+replayed,polymethacrylates,TRUE,possible,FALSE,4
+replayed,polymethacrylates,TRUE,possible,TRUE,9
+replayed,polysiloxanes,FALSE,confident,FALSE,14
+replayed,polysiloxanes,FALSE,confident,TRUE,11
+replayed,polysiloxanes,TRUE,confident,FALSE,11
+replayed,polysiloxanes,TRUE,confident,TRUE,4
+replayed,polysiloxanes,TRUE,possible,TRUE,4
+replayed,"polystyrenes (polyphenylethylenes, -methylstyrene)",FALSE,confident,FALSE,436
+replayed,"polystyrenes (polyphenylethylenes, -methylstyrene)",FALSE,confident,TRUE,481
+replayed,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,confident,FALSE,50
+replayed,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,confident,TRUE,59
+replayed,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,possible,FALSE,26
+replayed,"polystyrenes (polyphenylethylenes, -methylstyrene)",TRUE,possible,TRUE,11
+replayed,polyurethanes (isocyanates),FALSE,confident,FALSE,96
+replayed,polyurethanes (isocyanates),FALSE,confident,TRUE,78
+replayed,polyurethanes (isocyanates),TRUE,confident,FALSE,35
+replayed,polyurethanes (isocyanates),TRUE,confident,TRUE,34
+replayed,polyurethanes (isocyanates),TRUE,possible,FALSE,11
+replayed,polyurethanes (isocyanates),TRUE,possible,TRUE,3
+replayed,polyvinylalcohols,FALSE,confident,FALSE,5
+replayed,polyvinylalcohols,FALSE,confident,TRUE,2
+replayed,polyvinylalcohols,TRUE,confident,FALSE,3
+replayed,polyvinylalcohols,TRUE,confident,TRUE,3
+replayed,polyvinylalcohols,TRUE,possible,FALSE,3
+replayed,polyvinylesters,FALSE,confident,FALSE,21
+replayed,polyvinylesters,FALSE,confident,TRUE,49
+replayed,polyvinylesters,TRUE,confident,FALSE,2
+replayed,polyvinylesters,TRUE,confident,TRUE,6
+replayed,polyvinylesters,TRUE,possible,TRUE,1
+replayed,polyvinylethers,FALSE,confident,FALSE,6
+replayed,polyvinylethers,FALSE,confident,TRUE,10
+replayed,polyvinylethers,TRUE,confident,FALSE,7
+replayed,polyvinylethers,TRUE,confident,TRUE,13
+replayed,polyvinylethers,TRUE,possible,FALSE,3
+replayed,polyvinylethers,TRUE,possible,TRUE,2
+replayed,styrene-acrylonitrile (san),FALSE,confident,FALSE,4
+replayed,styrene-acrylonitrile (san),FALSE,confident,TRUE,1
+replayed,styrene-butadiene,FALSE,confident,FALSE,1
+replayed,styrene-maleic,TRUE,possible,FALSE,1

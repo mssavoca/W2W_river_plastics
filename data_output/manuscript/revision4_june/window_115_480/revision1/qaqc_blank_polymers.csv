@@ -1,0 +1,55 @@
+"blank_type","polymer","count","n_blanks","n_blanks_in_mean_percent","n_blanks_with_polymer","mean_percent","pooled_percent"
+"field blank","acrylonitrile butadiene styrene (abs)",0,22,15,0,0,0
+"field blank","cellulose derivatives (ether cellulose)",0,22,15,0,0,0
+"field blank","ethylene-vinyl acetate",0,22,15,0,0,0
+"field blank","poly(acrylamide/amid)s",10,22,15,3,9.04761904761905,11.9047619047619
+"field blank","poly(esters/ethers/diglycidylethers/terephthalates)s",5,22,15,4,12.7777777777778,5.95238095238095
+"field blank","poly(ethylene)",11,22,15,5,16.1111111111111,13.0952380952381
+"field blank","poly(propylene)",35,22,15,7,30.952380952381,41.6666666666667
+"field blank","poly(tetrafluoroethylene)",3,22,15,3,6.38888888888889,3.57142857142857
+"field blank","polyacrylates (propenoates)",0,22,15,0,0,0
+"field blank","polyacrylonitriles (nitriles)",0,22,15,0,0,0
+"field blank","polyhaloolefins (vinylhalides)",6,22,15,4,10.5555555555556,7.14285714285714
+"field blank","polyhydroxy(meth)acrylates",0,22,15,0,0,0
+"field blank","polymethacrylates",0,22,15,0,0,0
+"field blank","polysiloxanes",0,22,15,0,0,0
+"field blank","polystyrenes (polyphenylethylenes, -methylstyrene)",10,22,15,3,12.5396825396825,11.9047619047619
+"field blank","polyurethanes (isocyanates)",4,22,15,3,1.62698412698413,4.76190476190476
+"field blank","polyvinylalcohols",0,22,15,0,0,0
+"field blank","polyvinylesters",0,22,15,0,0,0
+"lab blank","acrylonitrile butadiene styrene (abs)",1,13,8,1,2.5,3.84615384615385
+"lab blank","cellulose derivatives (ether cellulose)",0,13,8,0,0,0
+"lab blank","ethylene-vinyl acetate",0,13,8,0,0,0
+"lab blank","poly(acrylamide/amid)s",1,13,8,1,2.08333333333333,3.84615384615385
+"lab blank","poly(esters/ethers/diglycidylethers/terephthalates)s",8,13,8,4,31.875,30.7692307692308
+"lab blank","poly(ethylene)",3,13,8,3,17.7083333333333,11.5384615384615
+"lab blank","poly(propylene)",4,13,8,3,20.8333333333333,15.3846153846154
+"lab blank","poly(tetrafluoroethylene)",0,13,8,0,0,0
+"lab blank","polyacrylates (propenoates)",0,13,8,0,0,0
+"lab blank","polyacrylonitriles (nitriles)",0,13,8,0,0,0
+"lab blank","polyhaloolefins (vinylhalides)",4,13,8,2,12.5,15.3846153846154
+"lab blank","polyhydroxy(meth)acrylates",1,13,8,1,3.125,3.84615384615385
+"lab blank","polymethacrylates",0,13,8,0,0,0
+"lab blank","polysiloxanes",0,13,8,0,0,0
+"lab blank","polystyrenes (polyphenylethylenes, -methylstyrene)",3,13,8,1,6.25,11.5384615384615
+"lab blank","polyurethanes (isocyanates)",1,13,8,1,3.125,3.84615384615385
+"lab blank","polyvinylalcohols",0,13,8,0,0,0
+"lab blank","polyvinylesters",0,13,8,0,0,0
+"pooled","acrylonitrile butadiene styrene (abs)",1,35,23,1,0.869565217391304,0.909090909090909
+"pooled","cellulose derivatives (ether cellulose)",0,35,23,0,0,0
+"pooled","ethylene-vinyl acetate",0,35,23,0,0,0
+"pooled","poly(acrylamide/amid)s",11,35,23,4,6.62525879917184,10
+"pooled","poly(esters/ethers/diglycidylethers/terephthalates)s",13,35,23,8,19.4202898550725,11.8181818181818
+"pooled","poly(ethylene)",14,35,23,8,16.6666666666667,12.7272727272727
+"pooled","poly(propylene)",39,35,23,10,27.4327122153209,35.4545454545455
+"pooled","poly(tetrafluoroethylene)",3,35,23,3,4.16666666666667,2.72727272727273
+"pooled","polyacrylates (propenoates)",0,35,23,0,0,0
+"pooled","polyacrylonitriles (nitriles)",0,35,23,0,0,0
+"pooled","polyhaloolefins (vinylhalides)",10,35,23,6,11.231884057971,9.09090909090909
+"pooled","polyhydroxy(meth)acrylates",1,35,23,1,1.08695652173913,0.909090909090909
+"pooled","polymethacrylates",0,35,23,0,0,0
+"pooled","polysiloxanes",0,35,23,0,0,0
+"pooled","polystyrenes (polyphenylethylenes, -methylstyrene)",13,35,23,4,10.351966873706,11.8181818181818
+"pooled","polyurethanes (isocyanates)",5,35,23,4,2.148033126294,4.54545454545455
+"pooled","polyvinylalcohols",0,35,23,0,0,0
+"pooled","polyvinylesters",0,35,23,0,0,0

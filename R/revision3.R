@@ -3,7 +3,6 @@
 source("R/open_items.R", local = TRUE, encoding = "UTF-8")
 source("R/flux_season.R", local = TRUE, encoding = "UTF-8")
 
-R3_OUT <- "data_output/manuscript/revision3"
 R3_RELABEL <- list(by_number = c(MBMS_11 = "SRR20231207SD", MBMS_16 = "PRR20231218SD"),
                    other_way = c(MBMS_11 = "CRR20231207SD", MBMS_16 = "PRR20231218SS"))
 
@@ -50,7 +49,12 @@ r3_cases <- function(parts) {
 
 #' Concentrations and point estimates of the November-May flux for one reading of the labels.
 r3_effect <- function(parts, samples, lim, mda, hours, gauges, periods) {
-  conc <- sample_concentrations(parts, select(samples, id, river, depth, date, season, aliquot_factor), lim)
+  roster <- select(samples, id, river, depth, date, season, aliquot_factor)
+  conc <- sample_concentrations(parts, roster, lim)
+  if (!river_r3_settings()) {
+    conc <- left_join(roster, select(conc, id, n_window, conc_L), by = "id") |>
+      mutate(n_window = coalesce(n_window, 0L), conc_L = coalesce(conc_L, 0))
+  }
   rivers <- names(gauges)
   by_river <- function(d) split(d, factor(d$river, rivers))
   s1 <- by_river(subset(conc, season == "Season 1"))
@@ -89,7 +93,9 @@ r3_blank_sets <- function(raw, summary, conc, lim) {
     summarise(particle_count = sum(plastic & qc & in_window), .by = Client_ID_MSSupdate)
   blanks <- full_join(lab, counted, by = "Client_ID_MSSupdate") |>
     mutate(water = str_detect(Client_ID_MSSupdate, regex("water", ignore_case = TRUE)))
-  stopifnot(nrow(blanks) == 22L, !anyNA(blanks$summary_count), sum(!is.na(blanks$particle_count)) == 9L)
+  expected_measured <- if (river_particle_export() == "june") 22L else 9L
+  stopifnot(nrow(blanks) == 22L, !anyNA(blanks$summary_count),
+            sum(!is.na(blanks$particle_count)) == expected_measured)
   has <- !is.na(blanks$particle_count)
   river <- summary |> filter(sample_type == "river water", material_simple == "plastic") |>
     mutate(id = fix_sample_id(sub("_[0-9]+$", "", Client_ID_MSSupdate))) |> filter(id %in% conc$id) |>
@@ -101,11 +107,11 @@ r3_blank_sets <- function(raw, summary, conc, lim) {
     tibble(set, n = length(x), mean = mean(x), sd = sd(x), median = median(x), max = max(x),
            mda_particles = m, mda_L = m / SAMPLE_VOLUME_L, n_below = sum(against < m))
   }
-  sets <- bind_rows(row("particle_9", blanks$particle_count[has], whole),
-                    row("particle_water_6", blanks$particle_count[has & blanks$water], whole),
+  sets <- bind_rows(row(paste0("particle_", sum(has)), blanks$particle_count[has], whole),
+                    row(paste0("particle_water_", sum(has & blanks$water)), blanks$particle_count[has & blanks$water], whole),
                     row("mixed_22", coalesce(blanks$particle_count, blanks$summary_count), whole),
-                    row("summary_9", blanks$summary_count[has], river$n), row("summary_22", blanks$summary_count, river$n))
-  list(sets = sets, blanks = arrange(blanks, Client_ID_MSSupdate))
+                    row(paste0("summary_", sum(has)), blanks$summary_count[has], river$n), row("summary_22", blanks$summary_count, river$n))
+  list(sets = distinct(sets), blanks = arrange(blanks, Client_ID_MSSupdate))
 }
 
 r3_shares <- function(parts) {
@@ -114,23 +120,25 @@ r3_shares <- function(parts) {
            percent = 100 * vapply(polymer, function(p) sum(d$weight[d$material_class == p]), numeric(1)) / sum(d$weight))), .id = "case")
 }
 
-run_revision3 <- function(out = R3_OUT, seed = 20261230L) {
+run_revision3 <- function(out = river_output_path("revision3"), seed = 20261230L) {
+  river_check_output(out)
   set.seed(seed)
   bases <- read_river_concentration_bases()
-  raw <- readRDS("data_input/Part_dets_comb.rds")
-  summary <- readRDS("data_input/Part_dets_summ_final.rds")
+  raw <- read_river_records()
+  summary <- read_river_records("data_input/Part_dets_summ_final.rds")
   samples <- bases$main$samples
   parts <- r3_particles(raw, samples, bases$lim)
-  stopifnot(nrow(parts) == 3085L, nrow(samples) == 57L)
+  stopifnot(nrow(samples) == 57L)
+  if (river_r3_settings()) stopifnot(nrow(parts) == 3085L)
   gauges <- read_flux_gauges("data_input/usgs")
   periods <- flux_periods(gauges, samples)
   hours <- lapply(gauges, function(g) g$hourly[[1L]])
   field <- r3_blank_sets(raw, summary, samples, bases$lim)
-  mda <- field$sets$mda_particles[field$sets$set == "particle_9"]
+  mda <- field$sets$mda_particles[1]
   readings <- bind_rows(lapply(r3_cases(parts), r3_effect, samples = samples, lim = bases$lim, mda = mda,
                                hours = hours, gauges = gauges, periods = periods), .id = "case")
   # The first case must reproduce the published scenarios.
-  season <- readr::read_csv("data_output/manuscript/revision2/flux_season.csv", show_col_types = FALSE)
+  season <- readr::read_csv(river_output_path("revision2", "flux_season.csv"), show_col_types = FALSE)
   published <- season$particles[season$river == "Total"]; names(published) <- season$scenario[season$river == "Total"]
   used <- filter(readings, case == "used"); got <- function(m) used$estimate[used$metric == m]
   stopifnot(isTRUE(all.equal(c(got("flux_Total"), got("flux_no_carmel_dec7_Total"), got("flux_interpolated_Total"), got("flux_rating_Total"), got("flux_supply_Total")),
@@ -154,6 +162,7 @@ run_revision3 <- function(out = R3_OUT, seed = 20261230L) {
       mutate(id = fix_sample_id(sub("_[0-9]+$", "", Client_ID_MSSupdate))) |> filter(id %in% samples$id)) |>
     filter(grepl("202312", id)) |> mutate(filter_no = str_extract(sample_id, "^MBMS_[0-9]+")) |>
     summarise(particles_115_480 = sum(n_window), plastic_records = sum(n_plastic), .by = c(filter_no, stage, id, client_ids)) |> arrange(filter_no, stage)
+  if (!identical(bases$lim, RIVER_FIXED_WINDOW)) inventory <- rename(inventory, particles_in_window = particles_115_480)
   # One row per laboratory filter number; later filters have the batch and the number in the prefix.
   numbers <- raw |> filter(sample_type == "river water", str_detect(sample_id, "^MBMS")) |>
     mutate(id = fix_sample_id(sub("_[0-9]+$", "", Client_ID_MSSupdate)),
@@ -167,4 +176,4 @@ run_revision3 <- function(out = R3_OUT, seed = 20261230L) {
   invisible(tables)
 }
 
-if (sys.nframe() == 0L) { t <- system.time(x <- run_revision3())[["elapsed"]]; cat(sprintf("Revision 3 checks written to %s in %.0f seconds.\n", R3_OUT, t)) }
+if (sys.nframe() == 0L) { t <- system.time(x <- run_revision3())[["elapsed"]]; cat(sprintf("Revision 3 checks written to %s in %.0f seconds.\n", river_output_path("revision3"), t)) }

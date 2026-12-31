@@ -1,0 +1,4 @@
+comparison,method,limit,statistic,n_samples,n_dates,n_permutations,n_as_extreme,p,note
+rivers,Peto-Peto weighted rank scores,0.15905972128834722,0.6223834439900922,57,30,9999,5277,0.5278,Omnibus. Whole river-dates relabeled within season.
+seasons,Peto-Peto weighted rank scores,0.15905972128834722,0.002278423331054913,57,30,9999,9283,0.9284,Whole river-dates relabeled within river.
+depths,Peto-Peto weighted rank scores,0.15905972128834722,0.11111111111111166,54,27,9999,9870,0.9871,Surface/subsurface labels swapped within complete river-date pairs.

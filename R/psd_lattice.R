@@ -830,7 +830,7 @@ lattice_size_limit_figure <- function(parts, study, support, nominal) {
     patchwork::plot_annotation(tag_levels = "a",
                                caption = "Slope intervals resample sampling dates within rivers.")
   psd_save_figure(plot, bind_rows(a = slopes, b = ratios, .id = "panel"),
-                  "figures/manuscript/si/FigS_size_limit_lattice.png", 9, 4.2)
+                  river_figure_path("si", "FigS_size_limit_lattice.png"), 9, 4.2)
 }
 
 lattice_figures <- function(parts, slopes, support, stability, study, nominal) {
@@ -841,7 +841,7 @@ lattice_figures <- function(parts, slopes, support, stability, study, nominal) {
   }
   data <- lattice_fig6_data(parts, read_river_samples(), support, unname(nominal))
   main <- lattice_fig6(data)
-  psd_save_figure(main, data, "figures/manuscript/main/Fig6_length_psd_lattice.png", 6.5, 5.6)
+  psd_save_figure(main, data, river_figure_path("main", "Fig6_length_psd_lattice.png"), 6.5, 5.6)
 
   floor <- filter(stability, scenario == "Lower limit")
   estimator_labels <- c("Partially pooled weighted" = "Interval likelihood, partially pooled slopes",
@@ -862,7 +862,7 @@ lattice_figures <- function(parts, slopes, support, stability, study, nominal) {
     labs(caption = "Shading shows the 95% date-bootstrap interval for the partially pooled fit.") +
     ms_theme(10) +
     theme(plot.caption = element_text(size = 8))
-  psd_save_figure(plot, floor, "figures/manuscript/si/FigS_limit_stability.png", 6.5, 3.5)
+  psd_save_figure(plot, floor, river_figure_path("si", "FigS_limit_stability.png"), 6.5, 3.5)
 
   cluster_label <- "95% date-cluster bootstrap CI"
   ours <- slopes |>
@@ -876,11 +876,12 @@ lattice_figures <- function(parts, slopes, support, stability, study, nominal) {
                               c(cluster_label, "95% CI (\u00b11.96 SE)", "\u00b11 SD (as reported)"))
   literature_plot <- suppressMessages(plot_slope_literature(comparison) +
                                         scale_linetype_manual(NULL, values = interval_styles))
-  psd_save_figure(literature_plot, comparison, "figures/manuscript/si/FigS_literature_lattice.png", 8, 4.5)
+  psd_save_figure(literature_plot, comparison, river_figure_path("si", "FigS_literature_lattice.png"), 8, 4.5)
   lattice_size_limit_figure(parts, study, support, nominal)
 }
 
-psd_lattice <- function(out = "data_output/manuscript/revision1", n_boot = LATTICE_BOOT) {
+psd_lattice <- function(out = river_output_path("revision1"), n_boot = LATTICE_BOOT) {
+  river_check_output(out)
   dir.create(out, recursive = TRUE, showWarnings = FALSE)
   samples <- read_river_samples()
   parts <- read_river_particles(samples)
@@ -891,7 +892,7 @@ psd_lattice <- function(out = "data_output/manuscript/revision1", n_boot = LATTI
   stopifnot(length(estimator) == 1L)
   message("Selected estimator from the simulation: ", estimator)
 
-  win <- size_limits(parts)
+  win <- river_analysis_limits(parts)
   main <- lattice_study_window(parts, samples, support, win, estimator, n_boot = n_boot)
   a <- main$pool$slopes
   table <- bind_rows(lapply(names(main$fits), function(river) {

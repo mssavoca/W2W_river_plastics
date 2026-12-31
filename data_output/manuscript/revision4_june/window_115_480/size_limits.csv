@@ -1,0 +1,5 @@
+bin_um,window_lo,window_hi,window,used,failed
+5,115,480,"[115, 480)",TRUE,FALSE
+10,130,510,"[130, 510)",FALSE,FALSE
+25,125,525,"[125, 525)",FALSE,FALSE
+50,1200,2150,"[1200, 2150)",FALSE,TRUE

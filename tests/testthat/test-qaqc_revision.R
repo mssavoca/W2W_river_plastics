@@ -2,7 +2,7 @@ qaqc_old_dir <- setwd(testthat::test_path("../.."))
 withr::defer(setwd(qaqc_old_dir), testthat::teardown_env())
 source("R/qaqc_revision.R", local = TRUE)
 
-qaqc_test_raw <- readRDS(QAQC_PARTICLES)
+qaqc_test_raw <- read_river_records()
 qaqc_test_bases <- read_river_concentration_bases()
 qaqc_test_recon <- qaqc_reconcile(qaqc_test_raw, qaqc_test_bases$raw$samples,
                                  qaqc_test_bases$particles, qaqc_test_bases$lim)

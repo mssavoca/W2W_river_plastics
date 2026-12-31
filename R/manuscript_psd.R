@@ -44,7 +44,7 @@ psd_fit_groups <- function(groups, column, windows, shapes = PSD_SHAPES) {
 
 psd_size_limits <- function(parts) {
   bind_rows(lapply(unique(c(SEGUR_BIN_UM, 5, 10, 25, 50)), function(bin) {
-    lim <- size_limits(parts, bin)
+    lim <- if (bin == SEGUR_BIN_UM) river_analysis_limits(parts) else size_limits(parts, bin)
     failed <- !all(is.finite(lim)) || lim[["lo"]] < 50 || lim[["hi"]] > 1000 ||
       lim[["lo"]] >= lim[["hi"]]
     tibble(bin_um = bin, window_lo = lim[["lo"]], window_hi = lim[["hi"]],
@@ -482,8 +482,10 @@ psd_rescaling_alternatives <- function(parts, concentrations, all_slopes, lim) {
             row("Particles weighted by subsampling factor", weighted$slope[match(RIVERS, weighted$river)], 1))
 }
 
-manuscript_psd <- function(out_data = "data_output/manuscript", out_fig = "figures/manuscript",
+manuscript_psd <- function(out_data = river_output_path(), out_fig = river_figure_path(),
                            literature_path = "data_input/literature_slopes.csv") {
+  river_check_output(out_data)
+  river_check_output(out_fig, "figures")
   samples <- read_river_samples()
   parts <- read_river_particles(samples)
   limits_table <- psd_size_limits(parts)

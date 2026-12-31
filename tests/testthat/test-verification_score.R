@@ -5,21 +5,22 @@ source("R/verification_score.R", local = TRUE)
 verification_test_design <- verification_design()
 verification_test_csv <- verification_read(VERIFICATION_INPUT)
 
-testthat::test_that("the unfilled source writes only a shuffled blind sheet and its key", {
+verification_fixture <- function(name) verification_read(file.path(QAQC_OUTPUT, "..", "revision2", name))
+verification_test_sheet <- verification_fixture("verification_sheet.csv")
+verification_test_key <- verification_fixture("verification_key.csv")
+
+testthat::test_that("the existing blind sheet and key work and no templates are written", {
   out <- withr::local_tempdir()
   testthat::expect_message(run_verification(out = out), "Fill verified_class on all 270 rows")
-  testthat::expect_setequal(list.files(out), c("verification_sheet.csv", "verification_key.csv"))
-  sheet_path <- file.path(out, "verification_sheet.csv")
-  key <- verification_read(file.path(out, "verification_key.csv"))
-  sheet <- verification_read(sheet_path)
+  testthat::expect_length(list.files(out), 0L)
+  sheet <- verification_test_sheet
   testthat::expect_identical(names(sheet)[1:3], VERIFICATION_ANALYST)
   testthat::expect_length(intersect(VERIFICATION_SOFTWARE, names(sheet)), 0L)
   testthat::expect_false(identical(sheet$sample_id, verification_test_csv$sample_id))
-  testthat::expect_null(verification_validate(sheet, verification_test_design, key))
-  sheet$analyst[1] <- "Reviewer"
-  readr::write_csv(sheet, sheet_path, na = "")
-  testthat::expect_message(run_verification(out = out), "No scores were written")
-  testthat::expect_equal(verification_read(sheet_path)$analyst[1], "Reviewer")
+  testthat::expect_null(verification_validate(sheet, verification_test_design, verification_test_key))
+  withr::local_envvar(W2W_PARTICLE_EXPORT = "june")
+  testthat::expect_error(run_verification(out = out), "historical verification design")
+  testthat::expect_length(list.files(out), 0L)
 })
 
 testthat::test_that("missing, changed, duplicated and incompletely reviewed rows are rejected", {
@@ -38,10 +39,8 @@ testthat::test_that("missing, changed, duplicated and incompletely reviewed rows
 })
 
 testthat::test_that("a blind sheet with classes only is scored against the key", {
-  out <- withr::local_tempdir()
-  verification_write_templates(verification_test_design$reference, out)
-  key <- verification_read(file.path(out, "verification_key.csv"))
-  sheet <- verification_read(file.path(out, "verification_sheet.csv"))
+  key <- verification_test_key
+  sheet <- verification_test_sheet
   truth <- key$polymer_group[match(paste(sheet$sample_id, sheet$particle_id, sheet$river_sample_id),
                                    paste(key$sample_id, key$particle_id, key$river_sample_id))]
   sheet$verified_class <- truth
@@ -57,23 +56,26 @@ testthat::test_that("a blind sheet with classes only is scored against the key",
 
 testthat::test_that("full and blind submissions agree, and correction uses finite strata sizes", {
   out <- withr::local_tempdir()
-  verification_write_templates(verification_test_design$reference, out)
-  sheet_path <- file.path(out, "verification_sheet.csv")
-  key <- verification_read(file.path(out, "verification_key.csv"))
-  sheet <- verification_read(sheet_path)
+  sheet_path <- file.path(out, "reviewed.csv")
+  key_path <- file.path(QAQC_OUTPUT, "..", "revision2", "verification_key.csv")
+  key <- verification_test_key
+  sheet <- verification_test_sheet
   reviewed <- mutate(verification_test_csv, verified_ok = "yes")
   pe <- which(reviewed$polymer_group == "PE" & reviewed$length_class == "[115,150)")
   reviewed$verified_ok[pe[1:2]] <- c("no", "uncertain")
   reviewed$verified_class[pe[1]] <- "polypropylene"
   index <- verification_match_ids(sheet, reviewed, "Blind sheet")
   sheet[VERIFICATION_ANALYST] <- reviewed[index, VERIFICATION_ANALYST]
-  readr::write_csv(sheet, sheet_path, na = "")
+  run_scoring <- run_verification
+  read_fixture <- function(path) if (identical(path, sheet_path)) sheet else key
+  environment(run_scoring) <- list2env(list(verification_read = read_fixture),
+                                       parent = environment(run_verification))
   full <- verification_validate(reviewed, verification_test_design)
   blind <- verification_validate(sheet, verification_test_design, key)
   joined <- inner_join(sheet, key, by = VERIFICATION_IDS)
   testthat::expect_equal(blind, verification_validate(joined, verification_test_design))
   testthat::expect_equal(arrange(blind, sample_id, particle_id), arrange(full, sample_id, particle_id))
-  testthat::expect_message(result <- run_verification(sheet_path, out = out, n_boot = 250L),
+  testthat::expect_message(result <- run_scoring(sheet_path, key_path, out = out, n_boot = 250L),
                            "Scored 270 reviewed particles across 18 strata \\(1 uncertain\\)")
   testthat::expect_true(all(file.exists(file.path(out, paste0("verification_", names(result), ".csv")))))
   pe_size <- filter(verification_test_design$strata, polymer_group == "PE",

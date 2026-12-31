@@ -1,0 +1,18 @@
+input,sample_type,rows,scans,client_ids,plastic,qc_plastic,qc_plastic_window,bad_true,bad_false,bad_missing
+raw,,57000,352,180,13366,11852,5897,6829,50171,0
+old,field blank,1662,12,9,260,228,109,144,1518,0
+new,field blank,1767,21,19,185,171,82,76,1691,0
+replayed,field blank,1767,21,19,185,171,82,76,1691,0
+new,beach sand,25916,130,76,7581,6912,3674,3385,22531,0
+old,beach sand,32353,94,30,11644,10623,5530,4424,27929,0
+replayed,beach sand,25916,130,76,7581,6912,3674,3385,22531,0
+new,ocean water,4377,22,17,1379,1253,602,467,3910,0
+old,ocean water,5351,16,6,2356,2217,1069,415,4936,0
+replayed,ocean water,4377,22,17,1379,1253,602,467,3910,0
+old,river water,36355,145,65,8918,7213,3089,6727,29628,0
+new,river water,22201,145,62,3777,3154,1358,2669,19532,0
+replayed,river water,22201,145,62,3777,3154,1358,2669,19532,0
+old,lab spike & recovery,994,5,1,217,168,75,75,883,36
+new,lab blank,1601,30,30,250,181,89,175,1426,0
+replayed,lab blank,1601,30,30,250,181,89,175,1426,0
+old,lab blank,620,8,3,292,283,122,32,588,0

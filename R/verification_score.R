@@ -1,7 +1,6 @@
 # Run from the repository root with Rscript R/verification_score.R [completed.csv] [key.csv].
 source("R/qaqc_revision.R", local = TRUE)
 
-VERIFICATION_OUT <- "data_output/manuscript/revision2"
 VERIFICATION_INPUT <- file.path(QAQC_OUTPUT, "verification_subsample.csv")
 VERIFICATION_IDS <- c("sample_id", "particle_id", "river_sample_id")
 VERIFICATION_ANALYST <- c("verified_class", "verified_ok", "analyst")
@@ -15,8 +14,9 @@ verification_read <- function(path) {
 }
 
 verification_design <- function() {
+  if (!river_r3_settings()) stop("The historical verification design requires the January export and derived window.", call. = FALSE)
   bases <- read_river_concentration_bases()
-  raw <- readRDS(QAQC_PARTICLES)
+  raw <- read_river_records()
   recon <- qaqc_reconcile(raw, bases$raw$samples, bases$particles, bases$lim)
   design <- qaqc_verification(recon$window)
   stopifnot(nrow(design$subsample) == 270L, nrow(design$strata) == 18L,
@@ -225,31 +225,18 @@ verification_score <- function(rows, design, n_boot = 10000L) {
   })
 }
 
-verification_write_templates <- function(reference, out) {
-  shuffled <- withr::with_seed(27024L, reference[sample.int(nrow(reference)), ])
-  sheet <- shuffled |> select(-all_of(VERIFICATION_SOFTWARE)) |> relocate(all_of(VERIFICATION_ANALYST))
-  key <- shuffled |> select(all_of(c(VERIFICATION_IDS, VERIFICATION_SOFTWARE)))
-  files <- c("verification_sheet.csv", "verification_key.csv")
-  for (i in seq_along(files)) {
-    path <- file.path(out, files[i])
-    # Preserve a sheet the analyst may already have started filling out.
-    if (!file.exists(path)) readr::write_csv(list(sheet, key)[[i]], path, na = "")
-  }
-}
-
-run_verification <- function(path = VERIFICATION_INPUT, key_path = NULL, out = VERIFICATION_OUT,
+run_verification <- function(path = VERIFICATION_INPUT, key_path = NULL, out = river_output_path("revision2"),
                              n_boot = 10000L) {
+  design <- verification_design()
   rows <- verification_read(path)
   if (is.null(key_path) && !all(VERIFICATION_SOFTWARE %in% names(rows))) {
     candidates <- file.path(c(dirname(path), out), "verification_key.csv")
     key_path <- candidates[file.exists(candidates)][1]
     if (is.na(key_path)) key_path <- NULL
   }
-  design <- verification_design()
   key <- if (!is.null(key_path)) verification_read(key_path)
   validated <- verification_validate(rows, design, key)
   dir.create(out, recursive = TRUE, showWarnings = FALSE)
-  verification_write_templates(design$reference, out)
   if (is.null(validated)) {
     message("Fill verified_class on all 270 rows of the blind sheet (a polymer group, library class, ",
             "other, nonplastic or uncertain) and leave verified_ok blank. If the software's answer was visible, ",

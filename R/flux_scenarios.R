@@ -341,10 +341,11 @@ flux_without_carmel_dec7 <- function(samples) {
   samples
 }
 
-flux_scan_scenarios <- function(conc, volume, n_draw) {
+flux_scan_scenarios <- function(conc, volume, n_draw, lim = c(lo = 115, hi = 480)) {
   samples <- split(conc, factor(conc$river, names(volume)))
   scenario <- "p90 constant, scans before density separation excluded"
-  note <- "Season 1 sample-weighted mean after excluding pre-density-separation scans at 115 to <480 um."
+  note <- sprintf("Season 1 sample-weighted mean after excluding pre-density-separation scans at %g to <%g um.",
+                  lim[["lo"]], lim[["hi"]])
   dplyr::bind_rows(
     flux_constant_p90(scenario, samples, volume, n_draw, note),
     flux_constant_p90(paste0(scenario, ", Carmel Dec 7 omitted"),
@@ -805,13 +806,12 @@ flux_cq_figure <- function(dates, rating) {
 }
 
 run_flux_scenarios <- function(cache = "data_input/usgs",
-                               blank_file = "data_output/manuscript/blank_sensitivity.csv",
+                               blank_file = river_output_path("blank_sensitivity.csv"),
                                n_draw = 20000L, n_sim = 3000L, seed = 194713L) {
-  source("R/river_data.R", local = TRUE)
   set.seed(seed)
   samples <- read_river_samples()
   particles <- read_river_particles(samples)
-  limits <- size_limits(particles)
+  limits <- river_analysis_limits(particles)
   conc <- sample_concentrations(particles, samples, limits)
   gauges <- read_flux_gauges(cache)
   periods <- flux_periods(gauges, conc)
@@ -828,7 +828,7 @@ run_flux_scenarios <- function(cache = "data_input/usgs",
   # Generate these draws last so the existing seeded intervals stay reproducible.
   tables$flux_scenarios <- dplyr::bind_rows(tables$flux_scenarios,
                                            flux_scan_scenarios(subset(post_ds, season == "Season 1"),
-                                                               estimates$volume, n_draw))
+                                                               estimates$volume, n_draw, limits))
   tables$flux_summary <- flux_summary(tables$flux_scenarios)
   tables$cq_timing <- flux_cq_timing(dates)
   fig5 <- flux_figure_data(gauges, periods$hours[["90"]], tables$flux_scenarios, conc, limits)
@@ -838,15 +838,16 @@ run_flux_scenarios <- function(cache = "data_input/usgs",
 
 if (sys.nframe() == 0L) {
   results <- run_flux_scenarios()
-  output <- "data_output/manuscript/revision1"
+  output <- river_output_path("revision1")
   dir.create(output, recursive = TRUE, showWarnings = FALSE)
   for (name in names(results$tables)) {
     utils::write.csv(results$tables[[name]], file.path(output, paste0(name, ".csv")),
                      row.names = FALSE, na = "", fileEncoding = "UTF-8")
   }
   for (key in c("fig5", "cq")) {
-    stem <- if (key == "fig5") "figures/manuscript/main/Fig5_high_flow_flux" else
-      "figures/manuscript/si/FigS_cq"
+    stem <- if (key == "fig5") river_figure_path("main", "Fig5_high_flow_flux") else
+      river_figure_path("si", "FigS_cq")
+    dir.create(dirname(stem), recursive = TRUE, showWarnings = FALSE)
     utils::write.csv(results[[key]]$data, paste0(stem, "_data.csv"),
                      row.names = FALSE, na = "", fileEncoding = "UTF-8")
     ggplot2::ggsave(paste0(stem, ".png"), results[[key]]$plot, device = ragg::agg_png,

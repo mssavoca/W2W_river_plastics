@@ -1,0 +1,4 @@
+rule,unshared_scan_jan,unshared_scan_jun,unmatched_on_shared_scans_jan,unmatched_on_shared_scans_jun,plastic_to_nonplastic_jan,nonplastic_to_plastic_jun,plastic_to_mineral,plastic_to_organic,mineral_to_plastic,organic_to_plastic,plastic_changed_qc_jan,plastic_changed_qc_jun,plastic_changed_window_jan,plastic_changed_window_jun,eligible_both,eligible_both_same_class,geometry_pairs,pairs_same_material_class,pairs_with_one_candidate_each
+Within one pixel and 25 um in length,195,82,2502,991,140,83,76,64,46,37,11,5,41,1,196,145,3516,2770,3516
+Exact centroid and length,195,82,2889,1275,0,0,0,0,0,0,0,0,0,0,1,1,32,27,32
+"Within one pixel, no length restriction",195,82,853,482,994,221,651,343,117,104,51,27,453,7,539,381,13242,9931,13242

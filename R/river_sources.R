@@ -204,9 +204,11 @@ source_analysis <- function(particles, lim, set) {
        mixed = mutate(source_mixed_models(d), set = set, .before = 1))
 }
 
-run_river_sources <- function(sets = names(SOURCE_SETS), out_data = "data_output/manuscript",
-                              out_figures = "figures/manuscript/si") {
-  particles <- read_river_particles(); lim <- size_limits(particles)
+run_river_sources <- function(sets = names(SOURCE_SETS), out_data = river_output_path(),
+                              out_figures = river_figure_path("si")) {
+  river_check_output(out_data)
+  river_check_output(out_figures, "figures")
+  particles <- read_river_particles(); lim <- river_analysis_limits(particles)
   results <- lapply(setNames(sets, sets), function(s) source_analysis(particles, lim, s))
   dir.create(out_data, recursive = TRUE, showWarnings = FALSE); dir.create(out_figures, recursive = TRUE, showWarnings = FALSE)
   readr::write_csv(bind_rows(lapply(results, `[[`, "tests")), file.path(out_data, "source_tests.csv"))

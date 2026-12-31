@@ -1,0 +1,7 @@
+basis,term,df,f,p,r2,df_residual,n_samples,n_model,n_zero,zero_ids,status
+main,overall,4,1.2674091305843214,0.3113690687162894,0.18060926860605997,23,30,28,2,Salinas 2025-03-14 | Carmel 2025-02-14,Fit on positive concentrations only
+main,river,3,1.1467276389906758,0.35132865523020723,NA,23,30,28,2,Salinas 2025-03-14 | Carmel 2025-02-14,Fit on positive concentrations only
+main,season,1,1.0894570780288049,0.3074386387103941,NA,23,30,28,2,Salinas 2025-03-14 | Carmel 2025-02-14,Fit on positive concentrations only
+raw,overall,4,0.8140648951055324,0.5281972948475018,0.11524029113458065,25,30,30,0,,Complete
+raw,river,3,0.8993629820581533,0.4553618582011162,NA,25,30,30,0,,Complete
+raw,season,1,0.46746754264590434,0.5004431835895158,NA,25,30,30,0,,Complete

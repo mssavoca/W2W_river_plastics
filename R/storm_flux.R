@@ -1,3 +1,5 @@
+source("R/river_data.R", local = TRUE)
+
 # Manuscript Figure 5 and its RAW companion from the local USGS cache.
 
 STORM_TZ <- "America/Los_Angeles"
@@ -453,7 +455,7 @@ storm_basis_results <- function(samples, gauges, hourly, windows, basis, lim, n_
 storm_flux_results <- function(samples, particles, cache = "data_input/usgs",
                                n_boot = 10000L, n_sim = 10000L, seed = 123L) {
   windows <- storm_windows()
-  limits <- size_limits(particles)
+  limits <- river_analysis_limits(particles)
   concentrations <- list(
     MAIN = sample_concentrations(particles, samples, limits),
     RAW = dplyr::mutate(samples, conc_L = conc_raw_L)
@@ -470,7 +472,9 @@ storm_flux_results <- function(samples, particles, cache = "data_input/usgs",
        figures = lapply(results, `[[`, "figure_data"), rivers = windows$river)
 }
 
-write_storm_flux <- function(results, out_data = "data_output/manuscript", out_fig = "figures/manuscript") {
+write_storm_flux <- function(results, out_data = river_output_path(), out_fig = river_figure_path()) {
+  river_check_output(out_data)
+  river_check_output(out_fig, "figures")
   dir.create(out_data, showWarnings = FALSE, recursive = TRUE)
   for (name in names(results$tables)) {
     readr::write_csv(results$tables[[name]], file.path(out_data, paste0(name, ".csv")), na = "")
@@ -488,7 +492,6 @@ write_storm_flux <- function(results, out_data = "data_output/manuscript", out_f
 }
 
 if (sys.nframe() == 0L) {
-  source("R/river_data.R", local = TRUE)
   samples <- read_river_samples()
   particles <- read_river_particles(samples)
   write_storm_flux(storm_flux_results(samples, particles))

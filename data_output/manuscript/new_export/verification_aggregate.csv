@@ -1,0 +1,4 @@
+position_tolerance_um,length_tolerance_um,sheet_particles,no_centroid,exact_scan_position_length,matched,one_candidate_each,still_plastic,plastic_same_class,same_class_qc_window
+25,12.5,270,0,0,8,8,6,3,1
+25,25,270,0,0,31,31,22,17,10
+25,50,270,0,0,118,118,63,48,27

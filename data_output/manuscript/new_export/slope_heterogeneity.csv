@@ -1,0 +1,7 @@
+export,method,estimator,weighting,n_dates,Q,df,p,I2_pct,tau2,tau2_low95,tau2_high95,fraction_boot_zero_tau2,random_effects_center,n_boot,statistic,statistic_name,n_permutations,n_permutations_ge_observed
+January,"Cochran Q, particle independence (Kish effective n)",atom_interval,weighted,30,16.708780357988452,3,8.111999000582151e-4,82.04536814941312,,,,,,,16.708780357988452,Cochran Q,,
+January,"Cochran Q, date-cluster sandwich SE",atom_interval,weighted,30,5.7380673832243705,3,0.12507298300455222,47.71758852517655,0.04257109115498825,0,0.384825572769979,0.1088,-2.3483253573653813,2500,5.7380673832243705,Cochran Q,,
+January,Whole river-date permutation,atom_interval,weighted,30,,,0.5246950609878024,,,,,,,,43.97277892068445,Twice the weighted log likelihood gain,5000,2623
+June,"Cochran Q, particle independence (Kish effective n)",atom_interval,weighted,30,8.63234468582613,3,0.03460032051341755,65.246985504114,,,,,,,8.63234468582613,Cochran Q,,
+June,"Cochran Q, date-cluster sandwich SE",atom_interval,weighted,30,2.199949613620643,3,0.5319582958242052,0,0,0,0.7630543671762922,0.2444,-2.5455984060952774,2500,2.199949613620643,Cochran Q,,
+June,Whole river-date permutation,atom_interval,weighted,30,,,0.7216556688662268,,,,,,,,30.159703272575356,Twice the weighted log likelihood gain,5000,3608

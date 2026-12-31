@@ -2,7 +2,6 @@
 source("R/river_concentrations.R")
 
 QAQC_SEED <- 20261229L
-QAQC_PARTICLES <- "data_input/Part_dets_comb.rds"
 QAQC_SUMMARY <- "data_input/Part_dets_summ_final.rds"
 QAQC_OPTICAL <- "data_input/Opt_micro_all_cut.rds"
 QAQC_OUTPUT <- "data_output/manuscript/revision1"
@@ -53,22 +52,27 @@ qaqc_reconcile <- function(raw, samples, particles, lim) {
              "legacy_possible", "restored_plastic", "restored_qc_pass"),
     n_rows = vapply(list(legacy, legacy_pass, legacy_low, legacy_possible,
                           restored, restored_pass), nrow, integer(1)),
-    expected_rows = c(8840, 7148, 1195, 497, 63, 54),
+    expected_rows = if (river_r3_settings()) c(8840, 7148, 1195, 497, 63, 54) else NA_real_,
     rule = c("Membership using the original year in the particle IDs",
              "Confident and correlation > 0.66",
              "Confident and correlation <= 0.66 (the draft's about 1,200)",
              "Analyst rating possible", "Plastic rows restored by correcting the sample year",
              "QC-passed rows restored by correcting the sample year")
   ) |> mutate(matches_expected = n_rows == expected_rows)
-  stopifnot(nrow(legacy) == nrow(legacy_pass) + nrow(legacy_low) + nrow(legacy_possible),
-            nrow(qc) == nrow(legacy_pass) + nrow(restored_pass))
+  if (river_r3_settings()) {
+    stopifnot(nrow(legacy) == nrow(legacy_pass) + nrow(legacy_low) + nrow(legacy_possible),
+              nrow(qc) == nrow(legacy_pass) + nrow(restored_pass))
+  }
   excluded_ids <- plastic |> filter(!id %in% eligible$id) |>
     count(id, name = "n_rows") |>
     mutate(block = "excluded river plastic IDs", rule = "Outside the eligible river sample set")
 
+  length_labels <- c(sprintf("<%g um", lim[["lo"]]),
+                     sprintf("[%g,%g) um", lim[["lo"]], lim[["hi"]]),
+                     sprintf("[%g,500] um", lim[["hi"]]), ">500 um")
   lengths <- cut(particles$length_um, breaks = c(-Inf, lim, 500, Inf), right = FALSE,
-                 labels = c("<115 um", "[115,480) um", "[480,500] um", ">500 um"))
-  lengths[particles$length_um == 500] <- "[480,500] um"
+                 labels = length_labels)
+  lengths[particles$length_um == 500] <- length_labels[3]
   bin_counts <- tibble(season = particles$season, length_class = lengths) |>
     count(season, length_class, name = "n_rows", .drop = FALSE) |>
     mutate(block = "QC by length and season", rule = "QC-passed river particles")
@@ -137,7 +141,7 @@ qaqc_dropped_samples <- function(raw, summary, optical, conc, lim) {
     summarise(
       n_small_rows = n(), n_plastic_rows = sum(plastic),
       n_qc_all_lengths = sum(qc_plastic), n_qc_window = sum(qc_window),
-      scan_ids = paste(sort(unique(sample_id)), collapse = " | "),
+      scan_ids = paste(sort(unique(sample_id), method = "radix"), collapse = " | "),
       n_sample_props = n_distinct(sample_prop),
       sample_props_observed = paste(sort(unique(sample_prop)), collapse = " | "),
       uniform_sample_prop = if (n_sample_props == 1L) first(sample_prop) else NA_real_,
@@ -533,7 +537,8 @@ qaqc_density_separation <- function(eligible, lim) {
       mutate(position_scope = scope,
              note = "Scan-local centroids; determining particle identity requires registered maps")
   }
-  positions <- bind_rows(compare_stages(in_window, "QC-passed 115-480 um"),
+  scope <- sprintf("QC-passed %g-%g um", lim[["lo"]], lim[["hi"]])
+  positions <- bind_rows(compare_stages(in_window, scope),
                          compare_stages(scans, "All candidate plastic rows"))
   # A suffixed scan with the same base run name is separately auditable.
   suffixed <- scans |> filter(grepl("_(lft|rt)_[0-9]+$", sample_id), in_window) |>
@@ -542,7 +547,7 @@ qaqc_density_separation <- function(eligible, lim) {
     qaqc_density_positions(filter(scans, in_window, sample_id == key$base_run), d)
   }) |>
     ungroup() |>
-    mutate(position_scope = "QC-passed 115-480 um",
+    mutate(position_scope = scope,
            note = "Base and suffixed run comparison; stage is post-separation in both")
   bind_rows(mutate(runs, block = "run inventory"),
             mutate(density, block = "stage summaries"),
@@ -700,15 +705,15 @@ qaqc_library_agreement <- function(path, window) {
             mutate(crosswalk, block = "laboratory-by-library crosswalk"))
 }
 
-run_qaqc_revision <- function(output_dir = QAQC_OUTPUT) {
-  raw <- readRDS(QAQC_PARTICLES)
-  summary <- readRDS(QAQC_SUMMARY)
+run_qaqc_revision <- function(output_dir = river_output_path("revision1")) {
+  river_check_output(output_dir)
+  raw <- read_river_records()
+  summary <- read_river_records(QAQC_SUMMARY)
   optical <- readRDS(QAQC_OPTICAL)
-  inputs <- read_river_concentration_bases(QAQC_SUMMARY, QAQC_PARTICLES)
+  inputs <- read_river_concentration_bases(QAQC_SUMMARY)
   samples <- inputs$raw$samples
   particles <- inputs$particles
   lim <- inputs$lim
-  stopifnot(identical(unname(lim), c(115, 480)))
   recon <- qaqc_reconcile(raw, samples, particles, lim)
   window <- inputs$main$shapes
   conc <- recon$concentrations
@@ -725,7 +730,6 @@ run_qaqc_revision <- function(output_dir = QAQC_OUTPUT) {
     qaqc_headline("Exclude PreDS scans", post_window, conc, polymers, include_locations = TRUE),
     qaqc_joint_sensitivity(post_window, conc, blank_analysis$blanks)
   )
-  verification <- qaqc_verification(recon$window)
   tables <- c(list(reconciliation = recon$table,
                    reconciliation_by_sample = recon$by_sample,
                    dropped_samples = qaqc_dropped_samples(raw, summary, optical, conc, lim),
@@ -738,17 +742,18 @@ run_qaqc_revision <- function(output_dir = QAQC_OUTPUT) {
                    density_separation = qaqc_density_separation(recon$eligible, lim),
                    exclude_preds = exclude_preds,
                    threshold = threshold,
-                   correlation_by_polymer = qaqc_correlation_by_polymer(recon$window),
-                   verification_design = qaqc_verification_design(verification$strata),
-                   library_agreement = qaqc_library_agreement(file.path(QAQC_OUTPUT, "library_identity.csv"),
-                                                              window)))
+                   correlation_by_polymer = qaqc_correlation_by_polymer(recon$window)))
+  if (river_r3_settings()) {
+    # Summarize the historical design in memory. Leave the blinded files alone.
+    verification <- qaqc_verification(recon$window)
+    tables$verification_design <- qaqc_verification_design(verification$strata)
+    tables$library_agreement <- qaqc_library_agreement(file.path(QAQC_OUTPUT, "library_identity.csv"), window)
+  }
   dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
   for (name in names(tables)) {
     write.csv(tables[[name]], file.path(output_dir, paste0("qaqc_", name, ".csv")),
               row.names = FALSE, na = "")
   }
-  write.csv(verification$subsample, file.path(output_dir, "verification_subsample.csv"),
-            row.names = FALSE, na = "")
   invisible(tables)
 }
 

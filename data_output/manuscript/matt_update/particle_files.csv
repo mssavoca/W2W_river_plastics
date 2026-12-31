@@ -1,0 +1,5 @@
+input,rows,columns,scans,clients,client_missing,cleaned_ids,min_length_um,median_length_um,max_length_um,missing_lengths,duplicate_scan_particle_ids,duplicate_full_rows
+old,77335,32,280,69,40754,114,50,104.0569415,18825.03324,36,836,415
+new,55862,35,348,179,1601,204,50,115.1387818866,16180.8425964108,0,0,0
+raw,57000,29,352,180,1601,,50,115.1387818866,16180.8425964108,0,0,0
+replayed,55862,35,348,179,1601,204,50,115.1387818866,16180.8425964108,0,0,0

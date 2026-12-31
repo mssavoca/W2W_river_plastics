@@ -1,0 +1,91 @@
+limit,method,statistic,estimate,low95,high95,n_boot_ok,note
+Field blank MDA,Recorded counts,mean,0.16842342250261352,0.09498960628785091,0.25039807399164754,2000,
+Field blank MDA,Recorded counts,median,0.075,0.05,0.1,2000,
+Field blank MDA,Substitute zero,mean,0.12983412364357783,0.05290186704371646,0.21654377623528162,2000,
+Field blank MDA,Substitute zero,median,0,0,0,2000,
+Field blank MDA,Substitute half limit,mean,0.18843507359191627,0.11959122344565602,0.26784124792135283,2000,
+Field blank MDA,Substitute half limit,median,0.07952986064417361,0.07952986064417361,0.07952986064417361,2000,
+Field blank MDA,Substitute limit,mean,0.24703602354025472,0.18645865199703052,0.3215725345478741,2000,
+Field blank MDA,Substitute limit,median,0.15905972128834722,0.15905972128834722,0.15905972128834722,2000,
+Field blank MDA,Reverse KM,mean lower bound,0.129834123643578,0.0529018670437165,0.21654377623528173,2000,Put unresolved KM mass at zero.
+Field blank MDA,Reverse KM,mean upper bound,0.24703602354025483,0.18645865199703054,0.32157253454787404,2000,Put unresolved KM mass at its last censoring threshold.
+Field blank MDA,Reverse KM,p10,NA,0,0.15905972128834722,2000,Below 0.15905972 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA,Reverse KM,p25,NA,0,0.15905972128834722,2000,Below 0.15905972 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA,Reverse KM,median,NA,0,0.15905972128834722,2000,Below 0.15905972 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA,Reverse KM,p75,0.175,0,0.26,2000,848/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA,Reverse KM,p90,0.41,0.225,0.87,2000,4/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA,Reverse KM,p95,0.87,0.395,1.525,2000,0/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA,Robust ROS,mean,0.16484382949553708,0.09612267178861432,0.2618916755693339,1999,1/2000 draws with fewer than 3 distinct detections. 280 draws over 80% censored. 781 draws with an imputation above its limit.
+Field blank MDA,Robust ROS,p10,0.009052209099886816,0.0024156091139305278,0.038930260212872166,1999,1/2000 draws with fewer than 3 distinct detections. 280 draws over 80% censored. 781 draws with an imputation above its limit.
+Field blank MDA,Robust ROS,p25,0.021546404907394512,0.0070736320143085655,0.06492678922231467,1999,1/2000 draws with fewer than 3 distinct detections. 280 draws over 80% censored. 781 draws with an imputation above its limit.
+Field blank MDA,Robust ROS,median,0.058759513734422106,0.024551557381543784,0.123375982321067,1999,1/2000 draws with fewer than 3 distinct detections. 280 draws over 80% censored. 781 draws with an imputation above its limit.
+Field blank MDA,Robust ROS,p75,0.175,0.08092367146571854,0.26,1999,1/2000 draws with fewer than 3 distinct detections. 280 draws over 80% censored. 781 draws with an imputation above its limit.
+Field blank MDA,Robust ROS,p90,0.40399999999999997,0.223,0.819,1999,1/2000 draws with fewer than 3 distinct detections. 280 draws over 80% censored. 781 draws with an imputation above its limit.
+Field blank MDA,Robust ROS,p95,0.8019999999999996,0.2678883464748047,1.1212499999999994,1999,1/2000 draws with fewer than 3 distinct detections. 280 draws over 80% censored. 781 draws with an imputation above its limit.
+Field blank MDA,Log-normal MLE,mean,0.1802507040375413,0.10312179540891088,0.3052621507518178,2000,0/2000 failed draws.
+Field blank MDA,Log-normal MLE with date effect,mean,0.17521396176446793,0.10256390423096241,0.28897483096032084,2000,Marginal mean and median from the random-intercept model. 0/2000 failed draws. 236 successful draws on the zero date-variance boundary.
+Field blank MDA,Log-normal MLE,median,0.06549123235286342,0.028673131715447234,0.11371123936453674,2000,0/2000 failed draws.
+Field blank MDA,Log-normal MLE with date effect,median,0.06817461183579891,0.03008625952883906,0.11630862205960472,2000,Marginal mean and median from the random-intercept model. 0/2000 failed draws. 236 successful draws on the zero date-variance boundary.
+Field blank MDA excluding highest,Recorded counts,mean,0.16842342250261352,0.09498960628785091,0.25039807399164754,2000,
+Field blank MDA excluding highest,Recorded counts,median,0.075,0.05,0.1,2000,
+Field blank MDA excluding highest,Substitute zero,mean,0.1396586850470866,0.0623699802590668,0.2268295513198179,2000,
+Field blank MDA excluding highest,Substitute zero,median,0,0,0,2000,
+Field blank MDA excluding highest,Substitute half limit,mean,0.178445327226214,0.10672598825324944,0.25976424576993384,2000,
+Field blank MDA excluding highest,Substitute half limit,median,0.05817996326869112,0.05817996326869112,0.05817996326869112,2000,
+Field blank MDA excluding highest,Substitute limit,mean,0.21723196940534142,0.15171843483511288,0.2948080412973589,2000,
+Field blank MDA excluding highest,Substitute limit,median,0.11635992653738224,0.11635992653738224,0.11635992653738224,2000,
+Field blank MDA excluding highest,Reverse KM,mean lower bound,0.13965868504708678,0.062369980259066815,0.22682955131981786,2000,Put unresolved KM mass at zero.
+Field blank MDA excluding highest,Reverse KM,mean upper bound,0.21723196940534156,0.15171843483511283,0.2948080412973589,2000,Put unresolved KM mass at its last censoring threshold.
+Field blank MDA excluding highest,Reverse KM,p10,NA,0,0.11635992653738224,2000,Below 0.11635993 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA excluding highest,Reverse KM,p25,NA,0,0.11635992653738224,2000,Below 0.11635993 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA excluding highest,Reverse KM,median,NA,0,0.11635992653738224,2000,Below 0.11635993 particles/L. 1986/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA excluding highest,Reverse KM,p75,0.175,0,0.26,2000,238/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA excluding highest,Reverse KM,p90,0.41,0.225,0.87,2000,0/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA excluding highest,Reverse KM,p95,0.87,0.395,1.525,2000,0/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Field blank MDA excluding highest,Robust ROS,mean,0.16547365472269207,0.09655548557217943,0.2548886469727103,2000,0/2000 draws with fewer than 3 distinct detections. 49 draws over 80% censored. 831 draws with an imputation above its limit.
+Field blank MDA excluding highest,Robust ROS,p10,0.009057283228480007,0.002578388236213152,0.03207223589553491,2000,0/2000 draws with fewer than 3 distinct detections. 49 draws over 80% censored. 831 draws with an imputation above its limit.
+Field blank MDA excluding highest,Robust ROS,p25,0.021577636920783336,0.007665668456457577,0.055167110129656693,2000,0/2000 draws with fewer than 3 distinct detections. 49 draws over 80% censored. 831 draws with an imputation above its limit.
+Field blank MDA excluding highest,Robust ROS,median,0.05885867135903293,0.026141279462209982,0.11445411285800056,2000,0/2000 draws with fewer than 3 distinct detections. 49 draws over 80% censored. 831 draws with an imputation above its limit.
+Field blank MDA excluding highest,Robust ROS,p75,0.175,0.08468797968754829,0.26,2000,0/2000 draws with fewer than 3 distinct detections. 49 draws over 80% censored. 831 draws with an imputation above its limit.
+Field blank MDA excluding highest,Robust ROS,p90,0.40399999999999997,0.2229943130960492,0.819,2000,0/2000 draws with fewer than 3 distinct detections. 49 draws over 80% censored. 831 draws with an imputation above its limit.
+Field blank MDA excluding highest,Robust ROS,p95,0.8019999999999996,0.2674999999999998,1.1212499999999994,2000,0/2000 draws with fewer than 3 distinct detections. 49 draws over 80% censored. 831 draws with an imputation above its limit.
+Field blank MDA excluding highest,Log-normal MLE,mean,0.1813326458602843,0.09897025931257511,0.31395464401735995,2000,0/2000 failed draws.
+Field blank MDA excluding highest,Log-normal MLE with date effect,mean,0.17698202182450365,0.09803168575930955,0.3053072573057231,2000,Marginal mean and median from the random-intercept model. 0/2000 failed draws. 18 successful draws on the zero date-variance boundary.
+Field blank MDA excluding highest,Log-normal MLE,median,0.06342728673394614,0.02786909406716442,0.10862716665349872,2000,0/2000 failed draws.
+Field blank MDA excluding highest,Log-normal MLE with date effect,median,0.060920793320889836,0.02770994915988401,0.10497409820210438,2000,Marginal mean and median from the random-intercept model. 0/2000 failed draws. 18 successful draws on the zero date-variance boundary.
+Laboratory blank MDA,Recorded counts,mean,0.16842342250261352,0.09498960628785091,0.25039807399164754,2000,
+Laboratory blank MDA,Recorded counts,median,0.075,0.05,0.1,2000,
+Laboratory blank MDA,Substitute zero,mean,0.15623763241550764,0.08081744323641252,0.23975630670656442,2000,
+Laboratory blank MDA,Substitute zero,median,0.075,0,0.1,2000,
+Laboratory blank MDA,Substitute half limit,mean,0.17119938714525748,0.09867978618308378,0.2538225261787642,2000,
+Laboratory blank MDA,Substitute half limit,median,0.075,0.031585926651694074,0.1,2000,
+Laboratory blank MDA,Substitute limit,mean,0.18616114187500732,0.1159382120558889,0.2666087252732102,2000,
+Laboratory blank MDA,Substitute limit,median,0.075,0.06317185330338815,0.1,2000,
+Laboratory blank MDA,Reverse KM,mean lower bound,0.1562376324155078,0.08081744323641252,0.2397563067065644,2000,Put unresolved KM mass at zero.
+Laboratory blank MDA,Reverse KM,mean upper bound,0.18616114187500746,0.1159382120558889,0.2666087252732102,2000,Put unresolved KM mass at its last censoring threshold.
+Laboratory blank MDA,Reverse KM,p10,NA,0,0.06317185330338815,2000,Below 0.063171853 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Laboratory blank MDA,Reverse KM,p25,NA,0,0.06317185330338815,2000,Below 0.063171853 particles/L. 1999/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Laboratory blank MDA,Reverse KM,median,0.075,0,0.1,2000,687/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Laboratory blank MDA,Reverse KM,p75,0.175,0.095,0.26,2000,0/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Laboratory blank MDA,Reverse KM,p90,0.41,0.225,0.87,2000,0/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Laboratory blank MDA,Reverse KM,p95,0.87,0.395,1.525,2000,0/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints.
+Laboratory blank MDA,Robust ROS,mean,0.16753588133379338,0.09677717677042474,0.25257920399788947,2000,0/2000 draws with fewer than 3 distinct detections. 0 draws over 80% censored. 367 draws with an imputation above its limit.
+Laboratory blank MDA,Robust ROS,p10,0.01000232788777456,0.00442435918444676,0.023884205999964075,2000,0/2000 draws with fewer than 3 distinct detections. 0 draws over 80% censored. 367 draws with an imputation above its limit.
+Laboratory blank MDA,Robust ROS,p25,0.023235651239967587,0.01205073162047726,0.04525275106688536,2000,0/2000 draws with fewer than 3 distinct detections. 0 draws over 80% censored. 367 draws with an imputation above its limit.
+Laboratory blank MDA,Robust ROS,median,0.075,0.03688810120485484,0.1,2000,0/2000 draws with fewer than 3 distinct detections. 0 draws over 80% censored. 367 draws with an imputation above its limit.
+Laboratory blank MDA,Robust ROS,p75,0.175,0.095,0.26,2000,0/2000 draws with fewer than 3 distinct detections. 0 draws over 80% censored. 367 draws with an imputation above its limit.
+Laboratory blank MDA,Robust ROS,p90,0.40399999999999997,0.2229943130960492,0.819,2000,0/2000 draws with fewer than 3 distinct detections. 0 draws over 80% censored. 367 draws with an imputation above its limit.
+Laboratory blank MDA,Robust ROS,p95,0.8019999999999996,0.2674999999999998,1.1212499999999994,2000,0/2000 draws with fewer than 3 distinct detections. 0 draws over 80% censored. 367 draws with an imputation above its limit.
+Laboratory blank MDA,Log-normal MLE,mean,0.1776851895538282,0.09967131392709243,0.3051418515813368,2000,0/2000 failed draws.
+Laboratory blank MDA,Log-normal MLE with date effect,mean,0.17111284805696572,0.09955934446118107,0.28289679824217395,2000,Marginal mean and median from the random-intercept model. 0/2000 failed draws. 80 successful draws on the zero date-variance boundary.
+Laboratory blank MDA,Log-normal MLE,median,0.06888435730716305,0.04503155529971527,0.1038736002349824,2000,0/2000 failed draws.
+Laboratory blank MDA,Log-normal MLE with date effect,median,0.07022412258712626,0.047024176040050054,0.10355712021709916,2000,Marginal mean and median from the random-intercept model. 0/2000 failed draws. 80 successful draws on the zero date-variance boundary.
+Field blank MDA scaled by aliquot factor,Reverse KM,mean lower bound,0.11035841791445775,0.023307687756881294,0.213895908557237,2000,Put unresolved KM mass at zero. 1 fully censored draws retained as bounds.
+Field blank MDA scaled by aliquot factor,Reverse KM,mean upper bound,0.23868433872631442,0.16906593609681664,0.3247773166666903,2000,Put unresolved KM mass at its last censoring threshold. 1 fully censored draws retained as bounds.
+Field blank MDA scaled by aliquot factor,Reverse KM,p10,NA,0,0.15905972128834722,2000,Below 0.15905972 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints. 1 fully censored draws retained as bounds.
+Field blank MDA scaled by aliquot factor,Reverse KM,p25,NA,0,0.15905972128834722,2000,Below 0.15905972 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints. 1 fully censored draws retained as bounds.
+Field blank MDA scaled by aliquot factor,Reverse KM,median,NA,0,0.15905972128834722,2000,Below 0.15905972 particles/L. 2000/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints. 1 fully censored draws retained as bounds.
+Field blank MDA scaled by aliquot factor,Reverse KM,p75,NA,0,0.395,2000,Below 0.15905972 particles/L. 1574/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints. 1 fully censored draws retained as bounds.
+Field blank MDA scaled by aliquot factor,Reverse KM,p90,0.41,0,0.785,2000,161/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints. 1 fully censored draws retained as bounds.
+Field blank MDA scaled by aliquot factor,Reverse KM,p95,0.785,0.22,1.525,2000,21/2000 draws with unidentified quantile. Interval uses lower and upper bootstrap endpoints. 1 fully censored draws retained as bounds.
+Field blank MDA scaled by aliquot factor,Robust ROS,mean,0.14802681755813046,0.07581950006858429,0.27951003954534354,1898,2 observed-data ROS imputations above their limits retained. Unreliable at over 80% censoring. 102/2000 draws with fewer than 3 distinct detections. 1737 draws over 80% censored. 1693 draws with an imputation above its limit.

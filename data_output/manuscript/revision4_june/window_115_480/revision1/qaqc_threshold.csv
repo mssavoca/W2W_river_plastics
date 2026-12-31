@@ -1,0 +1,69 @@
+"n_samples","n_window","n_samples_with_zero","corrected_count","mean_concentration_L","median_concentration_L","block","polymer","n_samples_with_composition","n_polymer","mean_sample_share","group","scenario","correlation_strictly_greater_than"
+57,1358,0,1920.02701652979,0.168423422502614,0.075,"concentration",,,,,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","cellulose derivatives (ether cellulose)",54,5,0.000856175576478538,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","ethylene-vinyl acetate",54,5,0.00769316542472035,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","poly(acrylamide/amid)s",54,392,0.21255680822231,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","poly(esters/ethers/diglycidylethers/terephthalates)s",54,27,0.0270512840339703,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","poly(ethylene)",54,171,0.17060132860624,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","poly(propylene)",54,566,0.375132774298096,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","poly(tetrafluoroethylene)",54,5,0.0155186146472761,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polyacrylates (propenoates)",54,35,0.0301542013067823,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polyacrylonitriles (nitriles)",54,1,0.00185185185185185,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polyhaloolefins (vinylhalides)",54,11,0.023115443694261,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polymethacrylates",54,4,0.00441889831486434,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polysiloxanes",54,8,0.00341509213989289,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polystyrenes (polyphenylethylenes, -methylstyrene)",54,108,0.117283284849849,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polyurethanes (isocyanates)",54,14,0.00857636493124331,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polyvinylalcohols",54,2,0.000295128080975767,"Overall","spectral QC threshold",0.66
+,,,,,,"polymer composition","polyvinylesters",54,4,0.00147958402118927,"Overall","spectral QC threshold",0.66
+57,976,0,1406.41416234037,0.123369663363191,0.05,"concentration",,,,,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","cellulose derivatives (ether cellulose)",52,4,0.00112752096230935,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","ethylene-vinyl acetate",52,3,0.00355966371591372,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","poly(acrylamide/amid)s",52,214,0.169849267707503,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","poly(esters/ethers/diglycidylethers/terephthalates)s",52,15,0.0186755896493697,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","poly(ethylene)",52,153,0.19550123830437,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","poly(propylene)",52,448,0.409727342611531,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","poly(tetrafluoroethylene)",52,5,0.019290813622209,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polyacrylates (propenoates)",52,23,0.0327220212620531,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polyacrylonitriles (nitriles)",52,0,0,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polyhaloolefins (vinylhalides)",52,6,0.0218924191750279,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polymethacrylates",52,2,0.00412087912087912,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polysiloxanes",52,6,0.00272323830016138,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polystyrenes (polyphenylethylenes, -methylstyrene)",52,89,0.118006035112085,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polyurethanes (isocyanates)",52,4,0.00192147678955692,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polyvinylalcohols",52,2,0.000469982741617357,"Overall","spectral QC threshold",0.7
+,,,,,,"polymer composition","polyvinylesters",52,2,0.000412510925413124,"Overall","spectral QC threshold",0.7
+57,455,0,679.732066034037,0.0596256198275471,0.03,"concentration",,,,,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","cellulose derivatives (ether cellulose)",48,1,0.000946969696969697,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","ethylene-vinyl acetate",48,3,0.00721153846153846,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","poly(acrylamide/amid)s",48,24,0.0287793425652017,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","poly(esters/ethers/diglycidylethers/terephthalates)s",48,8,0.0215924989948824,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","poly(ethylene)",48,105,0.266323664442869,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","poly(propylene)",48,243,0.481190781144599,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","poly(tetrafluoroethylene)",48,3,0.0189636752136752,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polyacrylates (propenoates)",48,8,0.01756370283156,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polyacrylonitriles (nitriles)",48,0,0,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polyhaloolefins (vinylhalides)",48,4,0.0354166666666667,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polymethacrylates",48,2,0.00694444444444444,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polysiloxanes",48,1,0.00122549019607843,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polystyrenes (polyphenylethylenes, -methylstyrene)",48,51,0.1128818672393,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polyurethanes (isocyanates)",48,1,0.000425170068027211,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polyvinylalcohols",48,0,0,"Overall","spectral QC threshold",0.75
+,,,,,,"polymer composition","polyvinylesters",48,1,0.000534188034188034,"Overall","spectral QC threshold",0.75
+57,234,0,362.63590197497,0.0318101668399097,0.02,"concentration",,,,,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","cellulose derivatives (ether cellulose)",44,0,0,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","ethylene-vinyl acetate",44,2,0.0128787878787879,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","poly(acrylamide/amid)s",44,1,0.00126262626262626,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","poly(esters/ethers/diglycidylethers/terephthalates)s",44,4,0.0124368686868687,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","poly(ethylene)",44,65,0.302537064543643,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","poly(propylene)",44,122,0.505253317588844,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","poly(tetrafluoroethylene)",44,2,0.0284090909090909,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polyacrylates (propenoates)",44,1,0.00126262626262626,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polyacrylonitriles (nitriles)",44,0,0,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polyhaloolefins (vinylhalides)",44,3,0.0284090909090909,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polymethacrylates",44,2,0.0170454545454545,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polysiloxanes",44,0,0,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polystyrenes (polyphenylethylenes, -methylstyrene)",44,31,0.0892424461503409,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polyurethanes (isocyanates)",44,0,0,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polyvinylalcohols",44,0,0,"Overall","spectral QC threshold",0.8
+,,,,,,"polymer composition","polyvinylesters",44,1,0.00126262626262626,"Overall","spectral QC threshold",0.8

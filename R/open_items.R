@@ -7,7 +7,6 @@ if (.Platform$OS.type == "windows" && !l10n_info()[["UTF-8"]]) {
   source("R/blank_correction.R", local = TRUE, encoding = "UTF-8")
 }
 
-OPEN_ITEMS_OUT <- "data_output/manuscript/revision2"
 OPEN_ITEMS_ADDED <- c("CRR20250313SS", "SRR20250314SD")
 OPEN_ITEMS_MDA <- 80.3
 OPEN_ITEMS_POLYMERS <- setNames(
@@ -47,7 +46,7 @@ open_items_scans <- function(river) {
     select(-stage_order)
 }
 
-open_items_effect <- function(parts, samples, spec, gauges, n_boot) {
+open_items_effect <- function(parts, samples, spec, gauges, n_boot, mda = OPEN_ITEMS_MDA) {
   counts <- summarise(parts, whole_sample_particles = sum(weight), .by = id)
   samples <- left_join(samples, counts, by = "id") |>
     mutate(whole_sample_particles = coalesce(whole_sample_particles, 0),
@@ -76,7 +75,7 @@ open_items_effect <- function(parts, samples, spec, gauges, n_boot) {
                         median(samples$conc_L), mean(samples$conc_L[samples$river == "Carmel"]),
                         mean(samples$conc_L[samples$river == "Carmel" &
                                               samples$date == as.Date("2023-12-07")]),
-                        sum(samples$whole_sample_particles < OPEN_ITEMS_MDA), as.numeric(shares),
+                        sum(samples$whole_sample_particles < mda), as.numeric(shares),
                         slope, flux$particles, sum(flux$particles))),
     low95 = case_when(metric == "mean_L" ~ mean_ci[1], metric == "median_L" ~ median_ci[1]),
     high95 = case_when(metric == "mean_L" ~ mean_ci[2], metric == "median_L" ~ median_ci[2]),
@@ -172,10 +171,11 @@ open_items_blank_tables <- function(raw, summary, bases) {
   list(blanks = summary_n, blank_media = media_stats, blank_mda = mda, blank_classes = classes)
 }
 
-run_open_items <- function(out = OPEN_ITEMS_OUT, n_boot = 10000L, cache = "data_input/usgs") {
+run_open_items <- function(out = river_output_path("revision2"), n_boot = 10000L, cache = "data_input/usgs") {
+  river_check_output(out)
   bases <- read_river_concentration_bases()
   samples <- bases$main$samples |> select(id, river, depth, date, season, aliquot_factor)
-  raw <- open_items_raw(readRDS("data_input/Part_dets_comb.rds"), bases$lim)
+  raw <- open_items_raw(read_river_records(), bases$lim)
   river <- raw |> filter(sample_type == "river water") |>
     mutate(id = fix_sample_id(sub("_[0-9]+$", "", Client_ID_MSSupdate)))
   scans <- open_items_scans(filter(river, id %in% samples$id))
@@ -187,8 +187,8 @@ run_open_items <- function(out = OPEN_ITEMS_OUT, n_boot = 10000L, cache = "data_
     left_join(select(scans, id, sample_id, stage, keep_final, keep_unsuffixed, keep_suffixed),
               by = c("id", "sample_id"), relationship = "many-to-one")
   additions <- river |> filter(id %in% added$id, plastic, qc, in_window) |> mutate(weight = 1)
-  stopifnot(nrow(samples) == 57L, n_distinct(scans$id) == 57L, nrow(added) == 2L,
-            identical(unname(bases$lim), c(115, 480)), nrow(main) == 3085L,
+  if (river_r3_settings()) stopifnot(nrow(added) == 2L, nrow(main) == 3085L)
+  stopifnot(nrow(samples) == 57L, n_distinct(scans$id) == 57L,
             identical(main$max_length_um, bases$main$shapes$length_um),
             identical(main$id, bases$main$shapes$id),
             all(is.finite(main$sample_prop) & main$sample_prop > 0 & main$sample_prop <= 1))
@@ -210,13 +210,21 @@ run_open_items <- function(out = OPEN_ITEMS_OUT, n_boot = 10000L, cache = "data_
     d_alt = "Final stage, prefer suffixed runs in matched repeats",
     e = "Add CRR20250313SS and SRR20250314SD, assuming aliquot factor 1 for both",
     f = "Weight each particle by 1/sample_prop from the particle file")
+  if (!river_r3_settings()) {
+    notes[["e"]] <- paste("Add available records for", paste(added$id, collapse = " and "),
+                         "with aliquot factor 1")
+  }
+  mda <- if (river_r3_settings()) OPEN_ITEMS_MDA else {
+    field <- filter(bases$blank_inventory, used, in_main_basis, type == "field blank")
+    blank_mda(field$plastic_count_main)
+  }
   effects <- bind_rows(lapply(names(variants), function(case) {
     roster <- if (case == "e") bind_rows(samples, added) else samples
-    open_items_effect(variants[[case]], roster, spec, gauges, n_boot) |>
+    open_items_effect(variants[[case]], roster, spec, gauges, n_boot, mda) |>
       mutate(case = .env$case, assumption = notes[[.env$case]], .before = 1)
   }))
   base <- filter(effects, case == "a")
-  stopifnot(round(base$estimate[base$metric == "mean_L"], 3) == .361,
+  if (river_r3_settings()) stopifnot(round(base$estimate[base$metric == "mean_L"], 3) == .361,
             round(base$estimate[base$metric == "median_L"], 2) == .16,
             base$estimate[base$metric == "n_river_dates"] == 30L)
   effects <- effects |>
@@ -225,14 +233,19 @@ run_open_items <- function(out = OPEN_ITEMS_OUT, n_boot = 10000L, cache = "data_
     mutate(change_from_base = estimate - base, change_low95_from_base = low95 - base_low95,
            change_high95_from_base = high95 - base_high95,
            method = case_when(
-             grepl("^season_flux", metric) ~ paste("115 to <480 um; 2023-11-01 through 2024-05-31;",
+             grepl("^season_flux", metric) ~ paste(sprintf("%g to <%g um; 2023-11-01 through 2024-05-31;", bases$lim[["lo"]], bases$lim[["hi"]]),
                "100% of November-May discharge at constant Season 1 sample mean concentration;",
                "missing hourly flow filled with daily mean; past the gauges"),
-             metric == "n_below_field_MDA" ~ "Whole-sample extrapolated count below 80.3 particles",
+             metric == "n_below_field_MDA" ~ sprintf("Whole-sample extrapolated count below %.1f particles", mda),
              metric %in% c("mean_L", "median_L") ~ paste(n_boot, "bootstrap draws of dates within rivers"),
              metric == "pooled_length_slope" ~ "Weighted atom-interval likelihood on the fixed R1 lattice",
              TRUE ~ NA_character_))
-  blanks <- open_items_blank_tables(raw, readRDS("data_input/Part_dets_summ_final.rds"), bases)
+  blanks <- open_items_blank_tables(raw, read_river_records("data_input/Part_dets_summ_final.rds"), bases)
+  if (!identical(bases$lim, RIVER_FIXED_WINDOW)) {
+    blanks$blanks <- rename(blanks$blanks, particles_in_window = particles_115_to_480_um)
+    blanks$blank_media$basis[blanks$blank_media$basis == "particles_115_to_480_um"] <- "particles_in_window"
+    blanks$blank_classes <- rename(blanks$blank_classes, qc_in_window = qc_115_to_480_um)
+  }
   tables <- c(list(effects = effects, scans = scans, gauges = gauges), blanks)
   dir.create(out, recursive = TRUE, showWarnings = FALSE)
   for (name in names(tables)) {

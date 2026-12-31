@@ -1,0 +1,21 @@
+scenario,river,particles_without_early_scans,particles_all_scans
+Constant concentration,San Lorenzo,46239684989.09036,46239684989.09036
+Constant concentration,Pajaro,40676854003.112885,41030565777.05299
+Constant concentration,Salinas,27054850290.49839,28646312072.292416
+Constant concentration,Carmel,8589334241.417717,8483293077.943425
+Constant concentration,Total,122560723524.11935,124399855916.3792
+Interpolated between sample dates,San Lorenzo,21001719541.037125,21001719541.037125
+Interpolated between sample dates,Pajaro,15283185657.723763,15320449351.761803
+Interpolated between sample dates,Salinas,17852306076.194347,17854502375.627438
+Interpolated between sample dates,Carmel,4754340037.008424,4434895712.1664095
+Interpolated between sample dates,Total,58891551311.96366,58611566980.59277
+Capped rating curve,San Lorenzo,30439373417.244225,30065979301.98356
+Capped rating curve,Pajaro,24730527869.942146,24966310011.89801
+Capped rating curve,Salinas,30505602430.660145,31150637027.55025
+Capped rating curve,Carmel,9731116633.43548,9082884984.125124
+Capped rating curve,Total,95406620351.282,95265811325.55695
+Supply-limited curve,San Lorenzo,33322946609.738182,31854843858.045277
+Supply-limited curve,Pajaro,24958614498.87979,24497823338.274067
+Supply-limited curve,Salinas,30098993429.132317,29813950602.675495
+Supply-limited curve,Carmel,7396499322.880376,6489308111.8529005
+Supply-limited curve,Total,95777053860.63066,92655925910.84773

@@ -36,6 +36,12 @@ Any new analysis that pairs an exposure with a hazard must follow this rule, or 
 
 `data_input/Part_dets_summ_final.rds` is the data owner's final QC'd per-sample summary. It reproduces manuscript Table 1 exactly (57 river samples, 3,777 particles), and the pipeline asserts this. `monitoring` is collapsed to one row per sample (the sum over polymer classes). Before rescaling, `lod_scope_monitoring_concentrations()` uses the QC-passing particle-level data to calculate each sample's fraction inside the applicable C-PSD fit window, applies that fraction to the reported concentration, and sets the correction-factor denominator to the same window. The canonical river manifest preserves the reported 50–500 µm data and is written to `data_output/sample_manifest_river_v1.csv`. The earlier `Part_dets_summ.rds` is kept only to list the samples excluded from the canonical set. Render budget: `quarto render R/probabilistic_risk_characterization.qmd -P budget:quick` for fast iteration (n_boot = 100); the default `production` budget uses n_boot = 1000.
 
+## Raw lab data
+
+The repository is standalone for the W2W lab data. The raw µFTIR export and optical workbooks are in [data_input/lab_raw](data_input/lab_raw/PROVENANCE.md), with checksums, sample ID rules and known issues. The current pipeline and R3 manuscript use the older `data_input/Part_dets_comb.rds` export.
+
+From the repository root, `Rscript R/build_particle_files.R` compares the June rebuild with the stored files, reports the exact expected differences documented in `data_input/lab_raw/PROVENANCE.md`, and fails for any other difference. With `--write`, the builder puts the rebuilt files in `data_output/manuscript/matt_update/`. Run `Rscript R/matt_update_audit.R` to reproduce the comparison with the older export. The LabGuru worksheet extractor is in `tools/labguru/`.
+
 ## Manuscript provenance
 
 Every number, table and figure in the Savoca et al. main text and SI is traced by `docs/provenance/main_text.qmd` and `docs/provenance/SI.qmd`. After rendering the analysis report, render these two documents: they regenerate the pipeline figures into `figures/manuscript/{main,si}/` (with the data behind each figure and a `MANIFEST.csv`) and flag every sentence in the Word drafts whose number no longer matches the pipeline. Conventions and standing decisions (differential slopes only, no two-segment extrapolation, size ranges instead of W1/W2, µFTIR labels) are in `AGENTS.md`.

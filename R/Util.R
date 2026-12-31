@@ -2,7 +2,6 @@
 
 #Load packages----
 library(tidyverse)
-library(dataRetrieval)
 library(janitor)
 library(ggExtra)
 library(scales)
@@ -23,7 +22,8 @@ custom_palette <- c(
   "other" = "#D55E00"       # Red (for any unexpected categories)
 )
 
-#####Bring in data from other proj----
+##### Project inputs----
+source("R/build_particle_files.R", local = TRUE)
 
 #large microplastics----
 large_MPs_summ <- readRDS("data_input/Opt_micro_all_cut.rds")
@@ -44,7 +44,7 @@ river_MPs_summ <- large_MPs_summ %>%
 large_MPs_river_dets_master <- bind_rows(
   
   # ---- River + field blank detections
-  readRDS("data_input/Opt_micro_river_dets_cut.rds") %>%
+  build_lab_optical_river_details() %>%
     mutate(
       Morphology = case_when(
         Morphology %in% c("Fiber", "Fiber Clump", "fiber", "fiber clump", "Fibers", "fibers") ~ "fiber",
@@ -75,7 +75,7 @@ large_MPs_river_dets_master <- bind_rows(
     ),
   
   # ---- Lab blanks
-  read_xlsx("LabBlanks_10.30.25.xlsx", sheet = 2) %>%
+  read_lab_optical_sheet("lab blank", sheet = 2L) %>%
     rename(
       Sample_ID    = Blank_ID,
       Date_Sampled = Date_Picked
@@ -161,116 +161,10 @@ Part_dets_summ_river <- Part_dets_summ %>%
 
 
 
-###### River flow data---- 
-#from: https://waterdata.usgs.gov/
-
-# Define site and dates
-
-#Carmel river USGS flow data
-site <- "11143250"
-startDate <- "2023-09-01"
-endDate   <- "2025-09-01"
-
-# Parameter code for discharge (cubic feet per second)
-pCode <- "00060"
-
-#Salinas river USGS flow data
-carmel_flow <- readNWISdv(siteNumbers = site,
-                          parameterCd = pCode,
-                          startDate = startDate,
-                          endDate = endDate)
-
-# Clean up column names
-carmel_flow <- renameNWISColumns(carmel_flow)
-
-# View the first rows
-head(carmel_flow)
-
-
-#Salinas river USGS flow data
-site <- "11152500"        # Salinas River at Spreckels, CA
-pCode <- "00060"          # Discharge (cfs)
-
-startDate <- "2023-09-01"
-endDate   <- "2025-09-01"
-
-salinas_flow <- readNWISdv(
-  siteNumbers = site,
-  parameterCd = pCode,
-  startDate = startDate,
-  endDate = endDate
-)
-
-head(salinas_flow)
-
-
-
-#Pajaro river USGS flow data
-site <- "11159500"        # Pajaro River at Chittenden, CA
-pCode <- "00060"          # Discharge (cfs)
-
-startDate <- "2023-09-01"
-endDate   <- "2025-09-01"
-
-pajaro_flow <- readNWISdv(
-  siteNumbers = site,
-  parameterCd = pCode,
-  startDate = startDate,
-  endDate = endDate
-)
-
-head(pajaro_flow)
-
-
-
-#San Lorenzo river USGS flow data
-site <- "11161000"        # San Lorenzo River
-pCode <- "00060"          # Discharge (cfs)
-
-startDate <- "2023-09-01"
-endDate   <- "2025-09-01"
-
-sanlorenzo_flow <- readNWISdv(
-  siteNumbers = site,
-  parameterCd = pCode,
-  startDate = startDate,
-  endDate = endDate
-)
-
-head(sanlorenzo_flow)
-
-
-
-
-
-
-# Add river name to each dataset
-carmel_flow <- carmel_flow %>% 
-  mutate(river = "Carmel")
-
-salinas_flow <- salinas_flow %>% 
-  mutate(river = "Salinas")
-
-pajaro_flow <- pajaro_flow %>% 
-  mutate(river = "Pajaro")
-
-sanlorenzo_flow <- sanlorenzo_flow %>% 
-  mutate(river = "San Lorenzo")
-
-# Combine into one dataframe
-all_rivers_flow <- bind_rows(
-  carmel_flow,
-  salinas_flow,
-  pajaro_flow,
-  sanlorenzo_flow
-) %>%
-  janitor::clean_names() %>%
-  # Combine columns: keep the value that exists (non-NA)
-  mutate(
-    Flow_cfps = coalesce(flow, x_00060_00003),
-    Flow_cd   = coalesce(flow_cd, x_00060_00003_cd)
-  ) %>%
-  select(date, Flow_cfps, Flow_cd, river)
+###### River flow data----
+source("R/legacy_usgs.R", local = TRUE)
+legacy_flows <- read_legacy_usgs()
+all_rivers_flow <- legacy_flows$daily
 
 # Add a new column for cubic meters per second
 all_rivers_flow <- all_rivers_flow %>%
@@ -323,118 +217,15 @@ flow_quantiles <- all_rivers_flow %>%
 
 #View(flow_quantiles)
 
-#select first time in season when it crosses the 90% percentile of flow
+# Unit values in the original first-flush windows, about every 15 minutes.
+flow_hourly_SanLorenzo_clean <- legacy_flows$units_by_river$SanLorenzo
+flow_hourly_Pajaro_clean <- legacy_flows$units_by_river$Pajaro
+flow_hourly_Salinas_clean <- legacy_flows$units_by_river$Salinas
+flow_hourly_Carmel_clean <- legacy_flows$units_by_river$Carmel
+all_FF_flow <- legacy_flows$unit
 
-
-flow_hourly_SanLorenzo <- readNWISuv(
-  siteNumbers = "11161000",
-  parameterCd = "00060",   # Discharge
-  startDate   = "2023-12-24",
-  endDate     = "2024-01-09"
-)
-
-
-flow_hourly_SanLorenzo_clean <- flow_hourly_SanLorenzo %>%
-  rename(
-    Flow_cfs = X_00060_00000
-  ) %>%
-  mutate(
-    date_time = as.POSIXct(dateTime, tz = "UTC"),
-    Flow_m3s  = Flow_cfs * 0.0283168
-  ) %>%
-  select(site_no, date_time, Flow_cfs, Flow_m3s)
-
-
-
-
-flow_hourly_Pajaro <- readNWISuv(
-  siteNumbers = "11159500",
-  parameterCd = "00060",   # Discharge
-  startDate   = "2024-01-16",
-  endDate     = "2024-01-30"
-)
-
-flow_hourly_Pajaro_clean <- flow_hourly_Pajaro %>%
-  rename(
-    Flow_cfs = X_00060_00000
-  ) %>%
-  mutate(
-    date_time = as.POSIXct(dateTime, tz = "UTC"),
-    Flow_m3s  = Flow_cfs * 0.0283168
-  ) %>%
-  select(site_no, date_time, Flow_cfs, Flow_m3s)
-
-
-
-flow_hourly_Salinas <- readNWISuv(
-  siteNumbers = "11152500",
-  parameterCd = "00060",   # Discharge
-  startDate   = "2024-01-30",
-  endDate     = "2024-02-15"
-)
-
-
-flow_hourly_Salinas_clean <- flow_hourly_Salinas %>%
-  rename(
-    Flow_cfs = X_00060_00000
-  ) %>%
-  mutate(
-    date_time = as.POSIXct(dateTime, tz = "UTC"),
-    Flow_m3s  = Flow_cfs * 0.0283168
-  ) %>%
-  select(site_no, date_time, Flow_cfs, Flow_m3s)
-
-
-
-flow_hourly_Carmel <- readNWISuv(
-  siteNumbers = "11143250",
-  parameterCd = "00060",   # Discharge
-  startDate   = "2024-01-26",
-  endDate     = "2024-02-15"
-)
-
-
-flow_hourly_Carmel_clean <- flow_hourly_Carmel %>%
-  rename(
-    Flow_cfs = X_00060_00000
-  ) %>%
-  mutate(
-    date_time = as.POSIXct(dateTime, tz = "UTC"),
-    Flow_m3s  = Flow_cfs * 0.0283168
-  ) %>%
-  select(site_no, date_time, Flow_cfs, Flow_m3s)
-
-
-# Data in super high res, every 15 minutes
-all_FF_flow <- bind_rows(
-  flow_hourly_SanLorenzo_clean %>%
-    mutate(river = "San Lorenzo"),
-  
-  flow_hourly_Pajaro_clean %>%
-    mutate(river = "Pajaro"),
-  
-  flow_hourly_Salinas_clean %>%
-    mutate(river = "Salinas"),
-  
-  flow_hourly_Carmel_clean %>%
-    mutate(river = "Carmel")
-) 
-
-
-# averaging out data to every hour
-all_FF_flow_hourly <- bind_rows(
-  flow_hourly_SanLorenzo_clean %>%
-    mutate(river = "San Lorenzo"),
-  
-  flow_hourly_Pajaro_clean %>%
-    mutate(river = "Pajaro"),
-  
-  flow_hourly_Salinas_clean %>%
-    mutate(river = "Salinas"),
-  
-  flow_hourly_Carmel_clean %>%
-    mutate(river = "Carmel")
-) %>%
+# Average available readings within each hour.
+all_FF_flow_hourly <- all_FF_flow %>%
   mutate(
     date_hour = floor_date(date_time, unit = "hour"),
     river = factor(
